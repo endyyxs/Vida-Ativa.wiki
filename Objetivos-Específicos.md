@@ -1,5 +1,3 @@
-# Objetivos Específicos 
-
 Esta seção apresenta os objetivos específicos da “Vida ativa”, que tem como finalidade apoiar o cuidado familiar compartilhado da saúde de idosos, com foco no acompanhamento e incentivo à prática de atividades físicas. O sistema permitirá que familiares acompanhem o progresso do idoso enquanto profissionais de saúde disponibilizam orientações e atividades de forma simples e acessível.
 
 ---
