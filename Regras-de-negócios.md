@@ -59,6 +59,43 @@ Exemplo:
 
 ---
 
+# Regras de Negócio – Administração (MVP)
+
+## RN-A01 – Gerenciamento de exercícios
+
+O administrador deve ser responsável por cadastrar, editar e remover exercícios disponíveis para composição das rotinas.
+
+Cada exercício cadastrado deve conter informações suficientes para garantir execução segura.
+
+**Objetivo:** garantir que os exercícios disponibilizados no aplicativo sejam adequados ao público idoso.
+
+---
+
+## RN-A02 – Gerenciamento de rotinas de treino
+
+O administrador deve poder criar e gerenciar rotinas de treino compostas por um conjunto de exercícios.
+
+Cada rotina deve definir:
+
+- lista de exercícios  
+- ordem de execução  
+- duração total da rotina  
+- perfil de usuário recomendado (sedentário, ativo leve, ativo moderado)
+
+**Objetivo:** disponibilizar rotinas de treino organizadas e adequadas ao perfil dos usuários.
+
+---
+
+## RN-A03 – Acompanhamento de uso pelos usuários
+
+O administrador deve ter acesso a informações gerais de uso pelos usuários, incluindo indicadores básicos como:
+
+- quantidade de usuários cadastrados  
+- número de treinos realizados  
+- nível médio de atividade dos usuários  
+
+**Objetivo:** permitir o acompanhamento do uso das rotinas pelos usuários.
+
 # Restrições
 
 Cada exercício deve conter informações suficientes para garantir execução segura, incluindo:
