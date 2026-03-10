@@ -2,25 +2,6 @@
 
 Esta seção descreve as funcionalidades que o sistema **Vida Ativa** deverá oferecer para permitir o acompanhamento das atividades físicas de idosos, bem como a interação entre familiares e profissionais de saúde.
 
-## Índice
-
-- [RF01 – Cadastro de usuários idosos](#rf01--cadastro-de-usuários-idosos)
-- [RF02 – Cadastro de familiares responsáveis](#rf02--cadastro-de-familiares-responsáveis)
-- [RF03 – Cadastro de profissionais de saúde](#rf03--cadastro-de-profissionais-de-saúde)
-- [RF04 – Realização da avaliação inicial](#rf04--realização-da-avaliação-inicial)
-- [RF05 – Classificação do perfil de atividade](#rf05--classificação-do-perfil-de-atividade)
-- [RF06 – Cadastro de exercícios](#rf06--cadastro-de-exercícios)
-- [RF07 – Gerenciamento de rotinas de treino](#rf07--gerenciamento-de-rotinas-de-treino)
-- [RF08 – Disponibilização de planos de atividades](#rf08--disponibilização-de-planos-de-atividades)
-- [RF09 – Visualização de exercícios e materiais](#rf09--visualização-de-exercícios-e-materiais)
-- [RF10 – Registro de atividades realizadas](#rf10--registro-de-atividades-realizadas)
-- [RF11 – Registro de dificuldade do treino](#rf11--registro-de-dificuldade-do-treino)
-- [RF12 – Histórico de atividades](#rf12--histórico-de-atividades)
-- [RF13 – Acompanhamento de progresso](#rf13--acompanhamento-de-progresso)
-- [RF14 – Compartilhamento de informações com familiares](#rf14--compartilhamento-de-informações-com-familiares)
-- [RF15 – Envio de lembretes de atividades](#rf15--envio-de-lembretes-de-atividades)
-- [RF16 – Acompanhamento geral pelo administrador](#rf16--acompanhamento-geral-pelo-administrador)
-
 ---
 
 ## RF01 – Cadastro de usuários idosos
