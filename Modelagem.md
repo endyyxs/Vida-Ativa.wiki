@@ -1,5 +1,5 @@
 # T1 — Partição de Equivalência
-(Foco na RN06 – Feedback do usuário)
+**(Foco na RN06 – Feedback do usuário)**
 Cenário: O idoso terminou o treino e o sistema pede para ele avaliar a dificuldade.
 
 * Entrada válida: Selecionar "Fácil", "Moderado" ou "Difícil".
