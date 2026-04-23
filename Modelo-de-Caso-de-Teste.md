@@ -136,7 +136,7 @@ Descrever o comportamento correto do sistema.
 
 ---
 
-T5 – Perfil da Rotina
+**T5 – Perfil da Rotina**
 - Técnica: Partição  
 - Responsável: Enã Araújo  
 - Objetivo: Validar vínculo de perfil  
@@ -146,7 +146,7 @@ T5 – Perfil da Rotina
 
 ---
 
-T6 – Status do Treino
+**T6 – Status do Treino**
 - Técnica: Partição  
 - Responsável: Enã Araújo  
 - Objetivo: Validar status (RN05)  
@@ -155,7 +155,7 @@ T6 – Status do Treino
 
 ---
 
-T7 – Questionário Inicial
+**T7 – Questionário Inicial**
 - Técnica: Partição  
 - Responsável: Eduardo Lopes  
 - Objetivo: Validar preenchimento (RN01)  
@@ -164,7 +164,7 @@ T7 – Questionário Inicial
 
 ---
 
-T8 – Vínculo Familiar
+**T8 – Vínculo Familiar**
 - Técnica: Partição  
 - Responsável: Eduardo Lopes  
 - Objetivo: Validar vínculo (US07)  
@@ -173,7 +173,7 @@ T8 – Vínculo Familiar
 
 ---
 
-T9 – Lembrete
+**T9 – Lembrete**
 - Técnica: Partição  
 - Responsável: Eduardo Luciano  
 - Objetivo: Validar formato de horário  
@@ -182,7 +182,7 @@ T9 – Lembrete
 
 ---
 
-T10 – Aviso Médico
+**T10 – Aviso Médico**
 - Técnica: Partição  
 - Responsável: Eduardo Luciano  
 - Objetivo: Validar aceite obrigatório  
@@ -191,7 +191,7 @@ T10 – Aviso Médico
 
 ---
 
-T11 – Ordem da Rotina
+**T11 – Ordem da Rotina**
 - Técnica: Partição  
 - Responsável: Henrique Medeiros  
 - Objetivo: Validar ordem  
@@ -200,7 +200,7 @@ T11 – Ordem da Rotina
 
 ---
 
-T12 – Tempo Total
+**T12 – Tempo Total**
 - Técnica: Partição  
 - Responsável: Henrique Medeiros  
 - Objetivo: Validar tempo  
@@ -210,7 +210,7 @@ T12 – Tempo Total
 ---
 
 # VALOR DE BORDA
-T13 – Limite Inferior (10 min)
+**T13 – Limite Inferior (10 min)**
 - Técnica: Valor de Borda  
 - Responsável: Brenda Leal  
 - Objetivo: Validar limite mínimo (RN04)  
@@ -223,7 +223,7 @@ T13 – Limite Inferior (10 min)
 
 ---
 
-T14 – Abaixo do Limite (9 min)
+**T14 – Abaixo do Limite (9 min)**
 - Técnica: Valor de Borda  
 - Responsável: Brenda Leal  
 - Objetivo: Validar violação  
@@ -233,7 +233,7 @@ T14 – Abaixo do Limite (9 min)
 
 ---
 
-T15 – Limite Superior (30 min)
+**T15 – Limite Superior (30 min)**
 - Técnica: Valor de Borda  
 - Responsável: Douglas S.  
 - Objetivo: Validar limite máximo  
@@ -243,7 +243,7 @@ T15 – Limite Superior (30 min)
 
 ---
 
-T16 – Acima do Limite (31 min)
+**T16 – Acima do Limite (31 min)**
 - Técnica: Valor de Borda  
 - Responsável: Douglas S.  
 - Objetivo: Validar violação  
@@ -253,7 +253,7 @@ T16 – Acima do Limite (31 min)
 
 ---
 
-T17 – Mínimo Exercícios (1)
+**T17 – Mínimo Exercícios (1)**
 - Técnica: Valor de Borda  
 - Responsável: Enã Araújo  
 - Objetivo: Validar mínimo  
@@ -263,7 +263,7 @@ T17 – Mínimo Exercícios (1)
 
 ---
 
-T18 – Lista Vazia (0)
+**T18 – Lista Vazia (0)**
 - Técnica: Valor de Borda  
 - Responsável: Enã Araújo  
 - Objetivo: Validar erro  
@@ -273,7 +273,7 @@ T18 – Lista Vazia (0)
 
 ---
 
-T19 – Dias Ativos (0)
+**T19 – Dias Ativos (0)**
 - Técnica: Valor de Borda  
 - Responsável: Eduardo Lopes  
 - Objetivo: Estado inicial  
@@ -282,7 +282,7 @@ T19 – Dias Ativos (0)
 
 ---
 
-T20 – Dias Ativos (1)
+**T20 – Dias Ativos (1)**
 - Técnica: Valor de Borda  
 - Responsável: Eduardo Lopes  
 - Objetivo: Incremento  
@@ -291,7 +291,7 @@ T20 – Dias Ativos (1)
 
 ---
 
-T21 – Treinos (0)
+**T21 – Treinos (0)**
 - Técnica: Valor de Borda  
 - Responsável: Eduardo Luciano  
 - Objetivo: Estado inicial  
@@ -300,7 +300,7 @@ T21 – Treinos (0)
 
 ---
 
-T22 – Treinos (1)
+**T22 – Treinos (1)**
 - Técnica: Valor de Borda  
 - Responsável: Eduardo Luciano  
 - Objetivo: Incremento  
@@ -309,7 +309,7 @@ T22 – Treinos (1)
 
 ---
 
-T23 – Usuários (0)
+**T23 – Usuários (0)**
 - Técnica: Valor de Borda  
 - Responsável: Henrique Medeiros  
 - Objetivo: Estado inicial  
@@ -318,7 +318,7 @@ T23 – Usuários (0)
 
 ---
 
-T24 – Usuários (1)
+**T24 – Usuários (1)**
 - Técnica: Valor de Borda  
 - Responsável: Henrique Medeiros  
 - Objetivo: Incremento  
@@ -329,7 +329,7 @@ T24 – Usuários (1)
 
 # TABELA DE DECISÃO
 
-T25 – Acesso Inicial
+**T25 – Acesso Inicial**
 - Responsável: Brenda Leal  
 - Objetivo: Validar acesso (RN01)  
 
@@ -341,7 +341,7 @@ T25 – Acesso Inicial
 
 ---
 
-T26 – Perfil Sedentário
+**T26 – Perfil Sedentário**
 - Responsável: Brenda Leal  
 
 | Perfil | Contraindicação | Resultado |
@@ -351,7 +351,7 @@ T26 – Perfil Sedentário
 
 ---
 
-T27 – Ativo Leve
+**T27 – Ativo Leve**
 - Responsável: Douglas S.  
 
 | Perfil | Compatível | Resultado |
@@ -361,7 +361,7 @@ T27 – Ativo Leve
 
 ---
 
-T28 – Moderado
+**T28 – Moderado**
 - Responsável: Douglas S.  
 
 | Perfil | Contraindicação | Resultado |
@@ -371,7 +371,7 @@ T28 – Moderado
 
 ---
 
-T29 – Registro Treino
+**T29 – Registro Treino**
 - Responsável: Enã Araújo  
 
 | Finalizado | Feedback | Resultado |
@@ -381,7 +381,7 @@ T29 – Registro Treino
 
 ---
 
-T30 – Cadastro Exercício
+**T30 – Cadastro Exercício**
 - Responsável: Enã Araújo  
 
 | Dados | Dificuldade | Resultado |
@@ -392,7 +392,7 @@ T30 – Cadastro Exercício
 
 ---
 
-T31 – Criação Rotina
+**T31 – Criação Rotina**
 - Responsável: Eduardo Lopes  
 
 | Duração | Exercícios | Perfil | Resultado |
@@ -402,7 +402,7 @@ T31 – Criação Rotina
 
 ---
 
-T32 – Familiar
+**T32 – Familiar**
 - Responsável: Eduardo Lopes  
 
 | Conta | Vínculo | Resultado |
@@ -412,7 +412,7 @@ T32 – Familiar
 
 ---
 
-T33 – Lembrete
+**T33 – Lembrete**
 - Responsável: Eduardo Luciano  
 
 | Horário | Treino | Resultado |
@@ -422,7 +422,7 @@ T33 – Lembrete
 
 ---
 
-T34 – Dashboard
+**T34 – Dashboard**
 - Responsável: Eduardo Luciano  
 
 | Sistema | Admin | Resultado |
@@ -432,7 +432,7 @@ T34 – Dashboard
 
 ---
 
-T35 – Restrição
+**T35 – Restrição**
 - Responsável: Henrique Medeiros  
 
 | Limitação | Contraindicação | Resultado |
@@ -442,7 +442,7 @@ T35 – Restrição
 
 ---
 
-T36 – Progresso
+**T36 – Progresso**
 - Responsável: Henrique Medeiros  
 
 | Ativo | Treinos | Resultado |
