@@ -6,15 +6,15 @@ Documentação de testes de caixa-preta baseada em RN, RF e US do MVP.
 
 # Índice
 
-Partição de Equivalência
+**Partição de Equivalência**
 
 T1 a T12
 
-Análise de Valor de Borda
+**Análise de Valor de Borda**
 
 T13 a T24
 
-Tabela de Decisão
+**Tabela de Decisão**
 
 T25 a T36
 
