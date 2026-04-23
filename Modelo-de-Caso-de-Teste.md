@@ -1,10 +1,10 @@
-# 🧪 Modelagem de Testes – Projeto Vida Ativa
+# Modelagem de Testes – Projeto Vida Ativa
 
 Documentação de testes de caixa-preta baseada em RN, RF e US do MVP.
 
 ---
 
-# 📑 Índice
+# Índice
 
 ## 🔹 Partição de Equivalência
 T1 a T12
@@ -17,9 +17,9 @@ T25 a T36
 
 ---
 
-# 📄 Modelo de Caso de Teste
+# Modelo de Caso de Teste
 
-## 📌 Identificação
+## Identificação
 - ID do Teste:
 - Técnica:
   - ( ) Partição de Equivalência
@@ -29,37 +29,37 @@ T25 a T36
 
 ---
 
-## 🎯 Objetivo
+## Objetivo
 Descrever o objetivo do teste.
 
 ---
 
-## 🔗 Referências
+## Referências
 - RN:
 - RF:
 - US:
 
 ---
 
-## 📥 Entradas
+## Entradas
 - Válidas:
 - Inválidas:
 
 ---
 
-## ▶️ Passos
+## Passos
 1.
 2.
 3.
 
 ---
 
-## ✅ Resultado Esperado
+## Resultado Esperado
 Descrever o comportamento correto do sistema.
 
 ---
 
-## 🔁 Tipo
+## Tipo
 - ( ) Aceite
 - ( ) Falha
 
