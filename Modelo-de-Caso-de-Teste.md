@@ -6,13 +6,13 @@ Documentação de testes de caixa-preta baseada em RN, RF e US do MVP.
 
 # Índice
 
-## 🔹 Partição de Equivalência
+## Partição de Equivalência
 T1 a T12
 
-## 🔹 Análise de Valor de Borda
+## Análise de Valor de Borda
 T13 a T24
 
-## 🔹 Tabela de Decisão
+## Tabela de Decisão
 T25 a T36
 
 ---
@@ -66,7 +66,7 @@ Descrever o comportamento correto do sistema.
 ---
 
 
-# 🔹 PARTIÇÃO DE EQUIVALÊNCIA
+# PARTIÇÃO DE EQUIVALÊNCIA
 
 ## T1 – Feedback do Usuário
 - Técnica: Partição de Equivalência  
@@ -203,7 +203,7 @@ Descrever o comportamento correto do sistema.
 
 ---
 
-# 🔹 VALOR DE BORDA
+# VALOR DE BORDA
 
 ## T13 – Limite Inferior (10 min)
 - Técnica: Valor de Borda  
@@ -322,7 +322,7 @@ Descrever o comportamento correto do sistema.
 
 ---
 
-# 🔹 TABELA DE DECISÃO
+# TABELA DE DECISÃO
 
 ## T25 – Acesso Inicial
 - Responsável: Brenda Leal  
