@@ -1,390 +1,330 @@
-# Modelagem de Testes
+# Modelagem de Testes - Projeto Vida Ativa
 
-Bem-vindo à documentação de testes de caixa-preta do projeto Vida Ativa. Utilize o índice abaixo para navegar pelas especificações.
-
----
-
-## 📋 Modelo de Caso de Teste
-*(Padrão utilizado para documentação dos testes nesta página)*
-
-Para garantir a rastreabilidade e o entendimento, todos os testes a seguir estão estruturados no seguinte formato:
-* **ID do Teste:** Identificador único (ex: T1, T2).
-* **Foco / Cenário:** A Regra de Negócio (RN) associada e o contexto do usuário.
-* **Entradas:** Os dados inseridos ou as condições do sistema.
-* **Resultado Esperado:** O comportamento exato que o sistema deve apresentar em caso de sucesso ou falha.
+Documentação de testes de caixa-preta elaborada com base nas Regras de Negócio (RN), Requisitos Funcionais (RF) e Histórias de Usuário (US) homologadas no escopo do MVP.
 
 ---
 
-## 🗂️ Índice Central de Testes
+## Índice Central de Testes
 
-### 🔀 Técnica 1: Partição de Equivalência
-* [T1 — Feedback do Usuário (Dificuldade)](#t1)
-* [T2 — Cadastro de Novo Exercício (Admin)](#t2)
-* [T3 — Validação de Idade no Cadastro de Idosos](#t3)
-* [T4 — Inserção de Peso para Cálculo de IMC](#t4)
-* [T5 — Inserção de Altura para Cálculo de IMC](#t5)
-* [T6 — Formato de E-mail no Login](#t6)
-* [T7 — Validação de Força da Senha](#t7)
-* [T8 — Frequência Semanal de Treinos (Meta)](#t8)
-* [T9 — Filtro de Busca de Exercícios](#t9)
-* [T10 — Seleção de Categoria de Mobilidade](#t10)
-* [T11 — Inserção de CPF do Cuidador](#t11)
-* [T12 — Avaliação do App na Loja (Feedback)](#t12)
+### Técnica 1: Partição de Equivalência
+* [T1 — Feedback do Usuário (Responsável: Brenda Leal)](#t1)
+* [T2 — Classificação de Perfil (Responsável: Brenda Leal)](#t2)
+* [T3 — Preenchimento de Dados do Exercício (Responsável: Douglas S.)](#t3)
+* [T4 — Definição de Nível de Dificuldade (Responsável: Douglas S.)](#t4)
+* [T5 — Definição de Perfil da Rotina (Responsável: Enã Araújo)](#t5)
+* [T6 — Status de Conclusão do Treino (Responsável: Enã Araújo)](#t6)
+* [T7 — Questionário Inicial de Avaliação (Responsável: Eduardo Lopes)](#t7)
+* [T8 — Vínculo de Conta Familiar (Responsável: Eduardo Lopes)](#t8)
+* [T9 — Configuração de Lembrete (Responsável: Eduardo Luciano)](#t9)
+* [T10 — Aceite do Aviso Médico (Responsável: Eduardo Luciano)](#t10)
+* [T11 — Ordem de Execução da Rotina (Responsável: Henrique Medeiros)](#t11)
+* [T12 — Registro de Tempo Total (Responsável: Henrique Medeiros)](#t12)
 
-### 📏 Técnica 2: Análise de Valor de Borda
-* [T13 — Duração da Rotina de Treino (Limites)](#t13)
-* [T14 — Quantidade de Exercícios por Rotina](#t14)
-* [T15 — Tempo de Descanso entre Séries](#t15)
-* [T16 — Limite de Idade para Perfil "Ativo Avançado"](#t16)
-* [T17 — Tamanho da Fonte (Acessibilidade)](#t17)
-* [T18 — Peso Máximo Suportado (IMC)](#t18)
-* [T19 — Histórico de Treinos Offline](#t19)
-* [T20 — Duração do Aquecimento](#t20)
-* [T21 — Deslogamento por Inatividade](#t21)
-* [T22 — Tamanho do Upload de Laudo Médico](#t22)
-* [T23 — Meta de Hidratação Diária](#t23)
-* [T24 — Caracteres da Descrição do Exercício (Admin)](#t24)
+### Técnica 2: Análise de Valor de Borda
+* [T13 — Limite Inferior de Duração da Rotina (Responsável: Brenda Leal)](#t13)
+* [T14 — Violação do Limite Inferior da Rotina (Responsável: Brenda Leal)](#t14)
+* [T15 — Limite Superior de Duração da Rotina (Responsável: Douglas S.)](#t15)
+* [T16 — Violação do Limite Superior da Rotina (Responsável: Douglas S.)](#t16)
+* [T17 — Limite Mínimo de Exercícios por Rotina (Responsável: Enã Araújo)](#t17)
+* [T18 — Violação de Lista de Exercícios Vazia (Responsável: Enã Araújo)](#t18)
+* [T19 — Contagem de Dias Ativos: Estado Inicial (Responsável: Eduardo Lopes)](#t19)
+* [T20 — Contagem de Dias Ativos: Primeiro Incremento (Responsável: Eduardo Lopes)](#t20)
+* [T21 — Contagem de Treinos Realizados: Estado Inicial (Responsável: Eduardo Luciano)](#t21)
+* [T22 — Contagem de Treinos Realizados: Primeiro Incremento (Responsável: Eduardo Luciano)](#t22)
+* [T23 — Indicador do Admin: Nenhum Usuário (Responsável: Henrique Medeiros)](#t23)
+* [T24 — Indicador do Admin: Primeiro Usuário (Responsável: Henrique Medeiros)](#t24)
 
-### 📊 Técnica 3: Tabela de Decisão
-* [T25 — Acesso aos Treinos (Termo Médico)](#t25)
-* [T26 — Sugestão de Rotinas Seguras](#t26)
-* [T27 — Emissão de Alerta de Frequência Cardíaca](#t27)
-* [T28 — Desbloqueio de Conquista (Gamificação)](#t28)
-* [T29 — Envio de SMS de Emergência (Cuidador)](#t29)
-* [T30 — Disparo de Alerta de Sedentarismo](#t30)
-* [T31 — Validação de Login no Sistema](#t31)
-* [T32 — Geração de Relatório de Saúde Mensal](#t32)
-* [T33 — Permissão para Pular Aquecimento](#t33)
-* [T34 — Lembrete de Hidratação Baseado no Clima](#t34)
-* [T35 — Vínculo de Conta com Cuidador/Familiar](#t35)
-* [T36 — Acesso a Conteúdo de Treino Avançado](#t36)
+### Técnica 3: Tabela de Decisão
+* [T25 — Acesso Inicial ao Sistema (Responsável: Brenda Leal)](#t25)
+* [T26 — Sugestão de Rotina: Perfil Sedentário (Responsável: Brenda Leal)](#t26)
+* [T27 — Sugestão de Rotina: Perfil Ativo Leve (Responsável: Douglas S.)](#t27)
+* [T28 — Sugestão de Rotina: Perfil Ativo Moderado (Responsável: Douglas S.)](#t28)
+* [T29 — Registro Completo de Treino (Responsável: Enã Araújo)](#t29)
+* [T30 — Cadastro de Exercício pelo Admin (Responsável: Enã Araújo)](#t30)
+* [T31 — Criação de Rotina pelo Admin (Responsável: Eduardo Lopes)](#t31)
+* [T32 — Visualização de Dados pelo Familiar (Responsável: Eduardo Lopes)](#t32)
+* [T33 — Disparo de Lembrete de Atividade (Responsável: Eduardo Luciano)](#t33)
+* [T34 — Exibição de Dashboard Administrativo (Responsável: Eduardo Luciano)](#t34)
+* [T35 — Exibição de Restrição por Condição (Responsável: Henrique Medeiros)](#t35)
+* [T36 — Exibição de Indicadores de Progresso (Responsável: Henrique Medeiros)](#t36)
 
 ---
 
-## 📝 Especificações dos Testes
+## Especificações dos Testes
 
-### 🔀 Partição de Equivalência
+### Partição de Equivalência
 
 <a id="t1"></a>
-#### T1 — Partição de Equivalência: Feedback do Usuário
-* **Foco:** RN06 – Feedback do usuário após o treino.
-* **Cenário:** O idoso terminou o treino e avalia a dificuldade.
+**T1 — Feedback do Usuário** (Responsável: Brenda Leal)
+* **Foco:** RN06 – Feedback do usuário.
 * **Entrada Válida:** "Fácil", "Moderado" ou "Difícil".
-* **Entrada Inválida:** Formulário vazio ou texto livre.
-* **Resultado Esperado:** O sistema conclui o registro apenas com entradas válidas.
+* **Entrada Inválida:** Formulário vazio ou texto digitado livremente.
+* **Resultado Esperado:** O registro do treino só é concluído se a opção pertencer à partição válida.
 
 <a id="t2"></a>
-#### T2 — Partição de Equivalência: Cadastro de Novo Exercício (Admin)
-* **Foco:** RN-A01 – Restrições de Cadastro de Exercício.
-* **Cenário:** Administrador cadastrando exercício.
-* **Entrada Válida:** Nome + Descrição + Nível de dificuldade preenchidos.
-* **Entrada Inválida:** Qualquer campo obrigatório em branco.
-* **Resultado Esperado:** Bloqueia o cadastro e exige preenchimento.
+**T2 — Classificação de Perfil** (Responsável: Brenda Leal)
+* **Foco:** RN02 – Classificação baseada no questionário.
+* **Entrada Válida:** "Sedentário", "Ativo Leve" ou "Ativo Moderado".
+* **Entrada Inválida:** Qualquer outra string (ex: "Atleta") ou campo nulo.
+* **Resultado Esperado:** O sistema exige uma das três classificações válidas para atribuir as rotinas.
 
 <a id="t3"></a>
-#### T3 — Partição de Equivalência: Validação de Idade
-* **Foco:** RN07 – Público-alvo do sistema.
-* **Cenário:** Novo usuário no cadastro.
-* **Entrada Válida:** Inteiros entre 60 e 120.
-* **Entrada Inválida:** Menores que 60, texto ou números negativos.
-* **Resultado Esperado:** Recusa o cadastro informando a idade mínima de 60 anos.
+**T3 — Preenchimento de Dados do Exercício** (Responsável: Douglas S.)
+* **Foco:** RN-A01 e Restrições – Cadastro de exercícios pelo Admin.
+* **Entrada Válida:** Campos "Nome" e "Descrição" preenchidos com texto.
+* **Entrada Inválida:** Campos obrigatórios em branco.
+* **Resultado Esperado:** O sistema bloqueia o salvamento e exige informações para garantir a execução segura.
 
 <a id="t4"></a>
-#### T4 — Partição de Equivalência: Inserção de Peso para IMC
-* **Foco:** RN08 – Atualização de medidas físicas.
-* **Cenário:** Usuário atualizando peso no perfil.
-* **Entrada Válida:** Numéricos positivos > 0.
-* **Entrada Inválida:** 0, negativos ou caracteres especiais.
-* **Resultado Esperado:** Rejeita atualização e exibe erro de formato.
+**T4 — Definição de Nível de Dificuldade** (Responsável: Douglas S.)
+* **Foco:** Restrições de Exercício – Nível de dificuldade obrigatório.
+* **Entrada Válida:** Seleção de um nível de dificuldade no cadastro.
+* **Entrada Inválida:** Nenhuma seleção.
+* **Resultado Esperado:** O botão de salvar exercício permanece inativo.
 
 <a id="t5"></a>
-#### T5 — Partição de Equivalência: Inserção de Altura para IMC
-* **Foco:** RN08 – Atualização de medidas físicas.
-* **Cenário:** Usuário preenchendo a altura em metros.
-* **Entrada Válida:** Decimais entre 1.00 e 2.50.
-* **Entrada Inválida:** Valores irreais (ex: 0.50, 3.00) ou texto.
-* **Resultado Esperado:** Exibe mensagem solicitando uma altura válida.
+**T5 — Definição de Perfil da Rotina** (Responsável: Enã Araújo)
+* **Foco:** RN-A02 – Perfil recomendado da rotina.
+* **Entrada Válida:** Vincular a rotina a "Sedentário", "Ativo Leve" ou "Ativo Moderado".
+* **Entrada Inválida:** Tentar salvar a rotina sem vincular a um perfil.
+* **Resultado Esperado:** Alerta solicitando a seleção do público-alvo da rotina.
 
 <a id="t6"></a>
-#### T6 — Partição de Equivalência: Formato de E-mail no Login
-* **Foco:** RN14 – Autenticação de usuários.
-* **Cenário:** Preenchimento do campo e-mail.
-* **Entrada Válida:** Formato padrão com "@" e domínio (ex: usuario@email.com).
-* **Entrada Inválida:** Ausência de "@", domínio incompleto (ex: usuario.com).
-* **Resultado Esperado:** Bloqueia a tentativa de login e pede formato correto.
+**T6 — Status de Conclusão do Treino** (Responsável: Enã Araújo)
+* **Foco:** RN05 – Registro de atividades.
+* **Entrada Válida:** Status "Concluído" ou "Pendente/Incompleto".
+* **Entrada Inválida:** Status vazio no log.
+* **Resultado Esperado:** O banco de dados exige um status válido para gravar o registro de execução.
 
 <a id="t7"></a>
-#### T7 — Partição de Equivalência: Validação de Força da Senha
-* **Foco:** RN15 – Segurança de conta.
-* **Cenário:** Criação de senha no cadastro.
-* **Entrada Válida:** Mínimo de 8 caracteres, contendo letras e números.
-* **Entrada Inválida:** Menos de 8 caracteres ou apenas números (ex: 12345).
-* **Resultado Esperado:** Impede a criação e indica as regras de senha.
+**T7 — Questionário Inicial de Avaliação** (Responsável: Eduardo Lopes)
+* **Foco:** RN01 e US01 – Avaliação inicial obrigatória.
+* **Entrada Válida:** Todas as perguntas obrigatórias respondidas.
+* **Entrada Inválida:** Pular perguntas obrigatórias.
+* **Resultado Esperado:** Bloqueia a submissão e o acesso às rotinas até que o perfil seja identificado.
 
 <a id="t8"></a>
-#### T8 — Partição de Equivalência: Frequência Semanal de Treinos
-* **Foco:** RN16 – Definição de metas.
-* **Cenário:** Idoso escolhendo quantos dias quer treinar na semana.
-* **Entrada Válida:** Inteiros de 1 a 7.
-* **Entrada Inválida:** 0, ou números maiores que 7.
-* **Resultado Esperado:** Aceita apenas dias correspondentes a uma semana real.
+**T8 — Vínculo de Conta Familiar** (Responsável: Eduardo Lopes)
+* **Foco:** US07 – Cadastro e vínculo familiar.
+* **Entrada Válida:** ID/E-mail de um idoso já cadastrado no banco de dados.
+* **Entrada Inválida:** ID/E-mail inexistente ou erro de digitação.
+* **Resultado Esperado:** Erro informando "Usuário não encontrado para vínculo".
 
 <a id="t9"></a>
-#### T9 — Partição de Equivalência: Filtro de Busca de Exercícios
-* **Foco:** RN17 – Navegação na biblioteca.
-* **Cenário:** Usuário buscando exercícios por categoria.
-* **Entrada Válida:** Categorias existentes ("Força", "Alongamento", "Equilíbrio").
-* **Entrada Inválida:** Termos não catalogados ou caracteres especiais.
-* **Resultado Esperado:** Para entradas inválidas, exibe "Nenhum exercício encontrado".
+**T9 — Configuração de Lembrete** (Responsável: Eduardo Luciano)
+* **Foco:** RF15 e US04 – Envio de lembretes.
+* **Entrada Válida:** Formato de hora válido (HH:MM).
+* **Entrada Inválida:** Formato incorreto (ex: 25:99) ou texto.
+* **Resultado Esperado:** O sistema não agenda a notificação e pede horário válido.
 
 <a id="t10"></a>
-#### T10 — Partição de Equivalência: Seleção de Categoria de Mobilidade
-* **Foco:** RN18 – Acessibilidade de perfil.
-* **Cenário:** Configuração de auxílio de locomoção.
-* **Entrada Válida:** "Cadeirante", "Usa Bengala", "Mobilidade Total".
-* **Entrada Inválida:** Textos soltos que fujam da seleção.
-* **Resultado Esperado:** O sistema adapta as rotinas sugeridas com base na entrada válida selecionada.
+**T10 — Aceite do Aviso Médico** (Responsável: Eduardo Luciano)
+* **Foco:** Premissas – Aviso informando que o app não substitui orientação.
+* **Entrada Válida:** Checkbox de ciência "Aceito" marcado.
+* **Entrada Inválida:** Checkbox desmarcado.
+* **Resultado Esperado:** Acesso às rotinas de treino bloqueado.
 
 <a id="t11"></a>
-#### T11 — Partição de Equivalência: Inserção de CPF do Cuidador
-* **Foco:** RN19 – Vínculo familiar.
-* **Cenário:** Idoso adicionando CPF do seu cuidador no app.
-* **Entrada Válida:** 11 dígitos numéricos válidos.
-* **Entrada Inválida:** Letras, < 11 dígitos ou CPF com dígito verificador incorreto.
-* **Resultado Esperado:** Retorna erro de "CPF Inválido".
+**T11 — Ordem de Execução da Rotina** (Responsável: Henrique Medeiros)
+* **Foco:** RN-A02 – Ordem de execução.
+* **Entrada Válida:** Numeração sequencial inteira (1, 2, 3...).
+* **Entrada Inválida:** Letras ou duplicidade (ex: dois exercícios marcados como nº 1).
+* **Resultado Esperado:** O Admin é impedido de salvar a rotina com ordem inválida.
 
 <a id="t12"></a>
-#### T12 — Partição de Equivalência: Avaliação do App na Loja
-* **Foco:** RN20 – Feedback da plataforma.
-* **Cenário:** Modal interno pedindo nota ao app.
-* **Entrada Válida:** 1 a 5 estrelas.
-* **Entrada Inválida:** 0 estrelas (não selecionou nenhuma).
-* **Resultado Esperado:** O botão de "Enviar Avaliação" permanece desabilitado até receber entrada válida.
+**T12 — Registro de Tempo Total** (Responsável: Henrique Medeiros)
+* **Foco:** RN07 – Indicadores de evolução.
+* **Entrada Válida:** Valores numéricos positivos de tempo armazenado.
+* **Entrada Inválida:** Valores negativos em caso de erro de timer.
+* **Resultado Esperado:** O sistema ignora métricas de tempo negativas para os indicadores.
 
 ---
 
-### 📏 Análise de Valor de Borda
+### Análise de Valor de Borda
 
 <a id="t13"></a>
-#### T13 — Valor de Borda: Duração da Rotina de Treino
-* **Foco:** RN04 e RN-A02 – Limites de segurança do treino (10 a 30 min).
-* **Testes:**
-  * 9 min → **Inválido** (Erro: Mínimo 10 min).
-  * 10 min → **Válido**.
-  * 30 min → **Válido**.
-  * 31 min → **Inválido** (Erro: Máximo 30 min).
+**T13 — Limite Inferior de Duração da Rotina** (Responsável: Brenda Leal)
+* **Foco:** RN04 e RN-A02 – Limite de 10 a 30 minutos.
+* **Teste:** Configurar duração total da rotina para 10 minutos.
+* **Resultado Esperado:** Válido. O sistema permite salvar.
 
 <a id="t14"></a>
-#### T14 — Valor de Borda: Quantidade de Exercícios por Rotina
-* **Foco:** RN09 – Uma rotina deve ter de 3 a 8 exercícios.
-* **Testes:**
-  * 2 exercícios → **Inválido** (Botão desabilitado).
-  * 3 exercícios → **Válido**.
-  * 8 exercícios → **Válido**.
-  * 9 exercícios → **Inválido** (Bloqueia adição).
+**T14 — Violação do Limite Inferior da Rotina** (Responsável: Brenda Leal)
+* **Foco:** RN04 e RN-A02 – Limite de 10 a 30 minutos.
+* **Teste:** Configurar duração total da rotina para 9 minutos.
+* **Resultado Esperado:** Inválido. Sistema bloqueia criação por segurança.
 
 <a id="t15"></a>
-#### T15 — Valor de Borda: Tempo de Descanso entre Séries
-* **Foco:** RN10 – Tempo entre 45 e 120 segundos.
-* **Testes:**
-  * 44s → **Inválido** (Descanso insuficiente).
-  * 45s → **Válido**.
-  * 120s → **Válido**.
-  * 121s → **Inválido** (Excede limite).
+**T15 — Limite Superior de Duração da Rotina** (Responsável: Douglas S.)
+* **Foco:** RN04 e RN-A02 – Limite de 10 a 30 minutos.
+* **Teste:** Configurar duração total da rotina para 30 minutos.
+* **Resultado Esperado:** Válido. O sistema permite salvar.
 
 <a id="t16"></a>
-#### T16 — Valor de Borda: Limite de Idade para Perfil "Ativo Avançado"
-* **Foco:** RN11 – Perfil sem laudo extra mantido até 75 anos.
-* **Testes:**
-  * 75 anos → **Válido** (Mantém status).
-  * 76 anos → **Inválido/Condicional** (Rebaixa para Ativo Leve).
+**T16 — Violação do Limite Superior da Rotina** (Responsável: Douglas S.)
+* **Foco:** RN04 e RN-A02 – Limite de 10 a 30 minutos.
+* **Teste:** Configurar duração total da rotina para 31 minutos.
+* **Resultado Esperado:** Inválido. Sistema emite erro alertando o limite de 30 minutos para idosos.
 
 <a id="t17"></a>
-#### T17 — Valor de Borda: Tamanho da Fonte (Acessibilidade)
-* **Foco:** RN21 – Escala de zoom (1.0x a 2.0x).
-* **Testes:**
-  * 0.9x → **Inválido** (Fora do range).
-  * 1.0x → **Válido**.
-  * 2.0x → **Válido**.
-  * 2.1x → **Inválido** (Interface bloqueia ampliação extra).
+**T17 — Limite Mínimo de Exercícios por Rotina** (Responsável: Enã Araújo)
+* **Foco:** RN-A02 – Lista de exercícios.
+* **Teste:** Admin adiciona 1 exercício na lista da rotina.
+* **Resultado Esperado:** Válido. A rotina pode existir com no mínimo um exercício.
 
 <a id="t18"></a>
-#### T18 — Valor de Borda: Peso Máximo Suportado (IMC)
-* **Foco:** RN08 – Limite do banco de dados para peso (300kg).
-* **Testes:**
-  * 300kg → **Válido** (Salva perfil).
-  * 301kg → **Inválido** (Exige contato com suporte).
+**T18 — Violação de Lista de Exercícios Vazia** (Responsável: Enã Araújo)
+* **Foco:** RN-A02 – Lista de exercícios.
+* **Teste:** Admin tenta salvar uma rotina com 0 exercícios na lista.
+* **Resultado Esperado:** Inválido. Sistema exige pelo menos um exercício.
 
 <a id="t19"></a>
-#### T19 — Valor de Borda: Histórico de Treinos Offline
-* **Foco:** RN22 – Armazenamento local sem internet (Máx 30 dias).
-* **Testes:**
-  * 30 dias sem sync → **Válido** (Dados armazenados).
-  * 31 dias sem sync → **Inválido/Condicional** (Exclui dados do dia 1 para gravar o novo).
+**T19 — Contagem de Dias Ativos: Estado Inicial** (Responsável: Eduardo Lopes)
+* **Foco:** RN07 e RF13 – Acompanhamento de progresso.
+* **Teste:** Usuário recém-cadastrado (0 dias ativos).
+* **Resultado Esperado:** O painel exibe "0" sem erros de cálculo.
 
 <a id="t20"></a>
-#### T20 — Valor de Borda: Duração do Aquecimento
-* **Foco:** RN23 – Regra médica de aquecimento (3 a 10 minutos).
-* **Testes:**
-  * 2 min → **Inválido** (Risco de lesão).
-  * 3 min → **Válido**.
-  * 10 min → **Válido**.
-  * 11 min → **Inválido** (Muito longo para aquecimento).
+**T20 — Contagem de Dias Ativos: Primeiro Incremento** (Responsável: Eduardo Lopes)
+* **Foco:** RN07 e RF13 – Acompanhamento de progresso.
+* **Teste:** Usuário completa atividades no primeiro dia.
+* **Resultado Esperado:** O contador altera de 0 para 1.
 
 <a id="t21"></a>
-#### T21 — Valor de Borda: Deslogamento por Inatividade
-* **Foco:** RN24 – Segurança de sessão (15 minutos inativo).
-* **Testes:**
-  * 14m 59s → **Válido** (Sessão mantida).
-  * 15m 00s → **Inválido/Condicional** (Encerra sessão e pede senha).
+**T21 — Contagem de Treinos Realizados: Estado Inicial** (Responsável: Eduardo Luciano)
+* **Foco:** RN07 e RF13 – Número de treinos.
+* **Teste:** Verificação da dashboard com 0 treinos realizados.
+* **Resultado Esperado:** O painel exibe o contador zerado.
 
 <a id="t22"></a>
-#### T22 — Valor de Borda: Tamanho do Upload de Laudo Médico
-* **Foco:** RN25 – Limite de arquivo (Máx 5MB).
-* **Testes:**
-  * 5.0 MB → **Válido** (Upload concluído).
-  * 5.1 MB → **Inválido** (Erro: "Arquivo excede 5MB").
+**T22 — Contagem de Treinos Realizados: Primeiro Incremento** (Responsável: Eduardo Luciano)
+* **Foco:** RN07 e RF13 – Número de treinos.
+* **Teste:** Finalização com status de conclusão (RN05) do primeiro treino.
+* **Resultado Esperado:** O contador de treinos realizados altera de 0 para 1.
 
 <a id="t23"></a>
-#### T23 — Valor de Borda: Meta de Hidratação Diária
-* **Foco:** RN26 – Consumo máximo seguro (5000ml).
-* **Testes:**
-  * 5000 ml → **Válido** (Registra consumo).
-  * 5001 ml → **Inválido** (Dispara alerta de consumo hídrico excessivo).
+**T23 — Indicador do Admin: Nenhum Usuário** (Responsável: Henrique Medeiros)
+* **Foco:** RN-A03 e RF16 – Quantidade de usuários cadastrados.
+* **Teste:** Acesso ao painel do admin com o banco de dados de usuários vazio (0).
+* **Resultado Esperado:** Painel exibe 0 usuários cadastrados sem falhas de carregamento.
 
 <a id="t24"></a>
-#### T24 — Valor de Borda: Caracteres da Descrição do Exercício
-* **Foco:** RN-A03 – Banco de dados (Admin - Máx 500 caracteres).
-* **Testes:**
-  * 500 chars → **Válido** (Salva exercício).
-  * 501 chars → **Inválido** (Trava digitação / Erro de limite).
+**T24 — Indicador do Admin: Primeiro Usuário** (Responsável: Henrique Medeiros)
+* **Foco:** RN-A03 e RF16 – Quantidade de usuários cadastrados.
+* **Teste:** Inserção do primeiro cadastro de idoso.
+* **Resultado Esperado:** O dashboard atualiza o limite inferior, indo de 0 para 1.
 
 ---
 
-### 📊 Tabela de Decisão
+### Tabela de Decisão
 
 <a id="t25"></a>
-#### T25 — Tabela de Decisão: Acesso aos Treinos (Termo Médico)
-* **Foco:** RN01 e RN02 – Fluxo de triagem.
+**T25 — Acesso Inicial ao Sistema** (Responsável: Brenda Leal)
+* **Foco:** RN01 e Premissas.
 
-| Questionário (RN01) | Aceitou Aviso | Resultado Esperado do Sistema |
+| Questionário (RN01) | Aceite do Aviso Médico | Resultado Esperado |
 | :--- | :--- | :--- |
-| Realizado | Sim | **Acesso Liberado** |
-| Realizado | Não | **Bloqueado:** Exibe termo. |
-| Pendente | Sim | **Bloqueado:** Exibe questionário. |
-| Pendente | Não | **Bloqueado:** Exibe aviso e questionário. |
+| Realizado | Aceito | **Acesso Liberado** às rotinas. |
+| Pendente | Aceito | **Bloqueado:** Redireciona ao questionário. |
+| Realizado | Rejeitado | **Bloqueado:** Exige aceite para prosseguir. |
 
 <a id="t26"></a>
-#### T26 — Tabela de Decisão: Sugestão de Rotinas Seguras
-* **Foco:** RN02 e RN03 – Restrições físicas.
+**T26 — Sugestão de Rotina: Perfil Sedentário** (Responsável: Brenda Leal)
+* **Foco:** RN02 e RN03.
 
-| Perfil (RN02) | Tem Contraindicação? | Resultado Esperado do Sistema |
-| :--- | :--- | :--- |
-| Sedentário | Não | **Exibir Rotina** de nível sedentário. |
-| Sedentário | Sim | **Ocultar Rotina** (Segurança). |
-| Ativo Leve | Não | **Exibir Rotina** de ativo leve. |
-| Qualquer | Sim | **Ocultar Rotina** (Restrição anula perfil). |
+| Perfil do Idoso | Rotina é para Sedentário? | Rotina tem Contraindicação? | Resultado Esperado |
+| :--- | :--- | :--- | :--- |
+| Sedentário | Sim | Não | **Exibe Rotina.** |
+| Sedentário | Sim | Sim | **Oculta Rotina** (RN03 bloqueia). |
 
 <a id="t27"></a>
-#### T27 — Tabela de Decisão: Emissão de Alerta de Frequência Cardíaca
-* **Foco:** RN12 – Monitoramento em tempo real.
+**T27 — Sugestão de Rotina: Perfil Ativo Leve** (Responsável: Douglas S.)
+* **Foco:** RN02 e RN03.
 
-| Relógio Conectado | BPM > 120? | Resultado Esperado do Sistema |
-| :--- | :--- | :--- |
-| Sim | Sim | **Alerta Crítico:** Pausa o treino. |
-| Sim | Não | **Sem Alerta:** Treino normal. |
-| Não | N/A | **Aviso:** "Dispositivo não conectado." |
+| Perfil do Idoso | Rotina é para Ativo Leve? | Rotina tem Contraindicação? | Resultado Esperado |
+| :--- | :--- | :--- | :--- |
+| Ativo Leve | Sim | Não | **Exibe Rotina.** |
+| Ativo Leve | Não | Não | **Oculta Rotina.** |
 
 <a id="t28"></a>
-#### T28 — Tabela de Decisão: Desbloqueio de Conquista (Gamificação)
-* **Foco:** RN13 – Incentivo de uso.
+**T28 — Sugestão de Rotina: Perfil Ativo Moderado** (Responsável: Douglas S.)
+* **Foco:** RN02 e RN03.
 
-| Treino 100% | Avaliou Dificuldade? | 3 dias seguidos? | Resultado Esperado do Sistema |
+| Perfil do Idoso | Rotina é para Moderado? | Rotina tem Contraindicação? | Resultado Esperado |
 | :--- | :--- | :--- | :--- |
-| Sim | Sim | Sim | **Ganha Medalha** de Sequência. |
-| Sim | Sim | Não | **Salva Treino** sem medalha. |
-| Sim | Não | Sim | **Pendente:** Pede feedback. |
-| Não | N/A | N/A | **Sem Ação.** |
+| Ativo Moderado | Sim | Não | **Exibe Rotina.** |
+| Ativo Moderado | Sim | Sim | **Oculta Rotina.** |
 
 <a id="t29"></a>
-#### T29 — Tabela de Decisão: Envio de SMS de Emergência
-* **Foco:** RN27 – Segurança do Idoso.
+**T29 — Registro Completo de Treino** (Responsável: Enã Araújo)
+* **Foco:** RN05 e RN06.
 
-| BPM > 130 (2 min)? | Clicou "Estou Bem"? | Cuidador Cadastrado? | Resultado Esperado |
-| :--- | :--- | :--- | :--- |
-| Sim | Não | Sim | **Envia SMS** com localização. |
-| Sim | Sim | Sim | **Cancela Alerta.** |
-| Sim | Não | Não | **Alerta Sonoro** no celular do idoso. |
+| Treino Finalizado? | Dificuldade Avaliada? | Resultado Esperado |
+| :--- | :--- | :--- |
+| Sim | Sim | **Registra** data, rotina e status (RN05). |
+| Sim | Não | **Bloqueia** e exige feedback. |
 
 <a id="t30"></a>
-#### T30 — Tabela de Decisão: Disparo de Alerta de Sedentarismo
-* **Foco:** RN28 – Retenção de usuários.
+**T30 — Cadastro de Exercício pelo Admin** (Responsável: Enã Araújo)
+* **Foco:** RN-A01 e Restrições.
 
-| Dias Inativo | Notificações Ativas? | Resultado Esperado |
+| Nome/Desc. Preenchidos? | Dificuldade Inserida? | Resultado Esperado |
 | :--- | :--- | :--- |
-| > 3 dias | Sim | **Dispara Push:** "Sentimos sua falta". |
-| > 3 dias | Não | **Apenas registra** no log interno. |
-| < 3 dias | Sim/Não | **Nenhuma ação.** |
+| Sim | Sim | **Cadastro Salvo.** |
+| Sim | Não | **Erro:** Dificuldade obrigatória. |
+| Não | Sim | **Erro:** Nome/Desc obrigatórios. |
 
 <a id="t31"></a>
-#### T31 — Tabela de Decisão: Validação de Login no Sistema
-* **Foco:** RN14 – Autenticação.
+**T31 — Criação de Rotina pelo Admin** (Responsável: Eduardo Lopes)
+* **Foco:** RN-A02 e RN04.
 
-| E-mail Correto? | Senha Correta? | Conta Bloqueada? | Resultado Esperado |
+| Duração entre 10 e 30m? | Possui Exercícios? | Perfil Definido? | Resultado Esperado |
 | :--- | :--- | :--- | :--- |
-| Sim | Sim | Não | **Login Aprovado.** |
-| Sim | Não | Não | **Erro:** "Credenciais Inválidas". |
-| Sim | Sim | Sim | **Erro:** "Conta Suspensa. Contate o Suporte". |
+| Sim | Sim | Sim | **Rotina Publicada.** |
+| Não | Sim | Sim | **Bloqueio:** Violação de duração (RN04). |
+| Sim | Não | Sim | **Bloqueio:** Sem exercícios. |
 
 <a id="t32"></a>
-#### T32 — Tabela de Decisão: Geração de Relatório Mensal
-* **Foco:** RN29 – Exportação de dados médicos.
+**T32 — Visualização de Dados pelo Familiar** (Responsável: Eduardo Lopes)
+* **Foco:** RF14 e US07.
 
-| Completou 1 mês? | Fez >1 Treino? | Resultado Esperado |
+| Conta Cadastrada? | Vinculada ao Idoso? | Resultado Esperado |
 | :--- | :--- | :--- |
-| Sim | Sim | **Gera PDF** e libera download. |
-| Sim | Não | **Gera Aviso:** "Dados insuficientes". |
-| Não | Sim/Não | **Botão Desabilitado.** |
+| Sim | Sim | **Acesso Liberado** ao progresso e histórico. |
+| Sim | Não | **Sem Acesso** a dados de terceiros. |
 
 <a id="t33"></a>
-#### T33 — Tabela de Decisão: Permissão para Pular Aquecimento
-* **Foco:** RN30 – Segurança climática e etária.
+**T33 — Disparo de Lembrete de Atividade** (Responsável: Eduardo Luciano)
+* **Foco:** RF15 e US04.
 
-| Idade > 75 anos? | Temperatura Local < 15°C? | Resultado Esperado |
+| Horário Configurado Atingido? | Treino do Dia Concluído? | Resultado Esperado |
 | :--- | :--- | :--- |
-| Sim | Sim | **Bloqueia Botão** "Pular Aquecimento". |
-| Sim | Não | **Bloqueia Botão** (Regra de idade impera). |
-| Não | Não | **Permite Pular** (Exibe aviso de risco). |
+| Sim | Não | **Envia Notificação** de incentivo. |
+| Sim | Sim | **Não envia** (Já realizou). |
 
 <a id="t34"></a>
-#### T34 — Tabela de Decisão: Lembrete de Hidratação Baseado no Clima
-* **Foco:** RN31 – Prevenção de desidratação.
+**T34 — Exibição de Dashboard Administrativo** (Responsável: Eduardo Luciano)
+* **Foco:** RN-A03, RF16 e US10.
 
-| Finalizou Treino? | Clima Local > 30°C? | Resultado Esperado |
+| Sistema Ativo? | Usuário é Admin? | Resultado Esperado |
 | :--- | :--- | :--- |
-| Sim | Sim | **Notificação Extra:** "Beba 500ml agora". |
-| Sim | Não | **Notificação Padrão:** "Beba 250ml". |
-| Não | Sim/Não | **Sem notificação** (Segue timer diário). |
+| Sim | Sim | **Mostra Dashboard** (Nº Usuários, Treinos, etc). |
+| Sim | Não | **Acesso Negado.** |
 
 <a id="t35"></a>
-#### T35 — Tabela de Decisão: Vínculo de Conta com Cuidador
-* **Foco:** RN19 – Autorização de compartilhamento de dados.
+**T35 — Exibição de Restrição por Condição** (Responsável: Henrique Medeiros)
+* **Foco:** RN01 e RN03.
 
-| Cuidador Aceitou Convite? | Idoso Confirmou no App? | Resultado Esperado |
+| Usuário relatou limitação? | Exercício possui a contraindicação? | Resultado Esperado |
 | :--- | :--- | :--- |
-| Sim | Sim | **Vínculo Ativo:** Compartilha dados. |
-| Sim | Não | **Pendente:** Aguardando idoso. |
-| Não | N/A | **Vínculo Inativo.** |
+| Sim | Sim | **Oculta Exercício** (Incompatível). |
+| Sim | Não | **Exibe Exercício.** |
 
 <a id="t36"></a>
-#### T36 — Tabela de Decisão: Acesso a Conteúdo Premium
-* **Foco:** RN32 – Monetização/Plano Avançado.
+**T36 — Exibição de Indicadores de Progresso** (Responsável: Henrique Medeiros)
+* **Foco:** RN07, RF13 e US05.
 
-| Plano Ativo? | Perfil é "Ativo"? | Resultado Esperado |
+| Possui Dias Ativos? | Realizou Treinos? | Resultado Esperado |
 | :--- | :--- | :--- |
-| Sim (Premium) | Sim | **Libera Acesso** aos vídeos avançados. |
-| Sim (Premium) | Não (Sedentário)| **Bloqueia Treinos,** libera apenas Dicas Nutricionais. |
-| Não (Grátis) | Sim/Não | **Exibe Paywall** (Tela de compra). |
-
----
-*[Voltar ao topo](#modelagem-de-testes)*
+| Sim | Sim | **Gera Gráficos/Estatísticas** (Dias, Treinos, Tempo). |
+| Não | Não | **Exibe Painel Zerado** ("Comece seu primeiro treino"). |
