@@ -30,11 +30,13 @@ T25 a T36
 ---
 
 **Objetivo**
+
 Descrever o objetivo do teste.
 
 ---
 
 **Referências**
+
 - RN:
 - RF:
 - US:
@@ -42,24 +44,28 @@ Descrever o objetivo do teste.
 ---
 
 **Entradas**
+
 - Válidas:
 - Inválidas:
 
 ---
 
 **Passos**
-1.
-2.
-3.
+
+1. 
+2. 
+3. 
 
 ---
 
 **Resultado Esperado**
+
 Descrever o comportamento correto do sistema.
 
 ---
 
 **Tipo**
+
 - ( ) Aceite
 - ( ) Falha
 
@@ -68,7 +74,7 @@ Descrever o comportamento correto do sistema.
 
 # PARTIÇÃO DE EQUIVALÊNCIA
 
-T1 – Feedback do Usuário
+**T1 – Feedback do Usuário**
 - Técnica: Partição de Equivalência  
 - Responsável: Brenda Leal  
 - Objetivo: Validar feedback (RN06)  
@@ -85,7 +91,7 @@ T1 – Feedback do Usuário
 
 ---
 
-T2 – Classificação de Perfil
+**T2 – Classificação de Perfil**
 - Técnica: Partição de Equivalência  
 - Responsável: Brenda Leal  
 - Objetivo: Validar perfil (RN02)  
@@ -101,7 +107,7 @@ T2 – Classificação de Perfil
 
 ---
 
-T3 – Dados do Exercício
+**T3 – Dados do Exercício**
 - Técnica: Partição  
 - Responsável: Douglas S.  
 - Objetivo: Validar cadastro (RN-A01)  
@@ -117,7 +123,7 @@ T3 – Dados do Exercício
 
 ---
 
-T4 – Nível de Dificuldade
+**T4 – Nível de Dificuldade**
 - Técnica: Partição  
 - Responsável: Douglas S.  
 - Objetivo: Validar obrigatoriedade  
