@@ -1,6 +1,39 @@
 Esta página descreve os principais modos de falha identificados no sistema e as ações de controle baseadas em testes, com o objetivo de reduzir riscos e garantir o funcionamento adequado do sistema de acompanhamento de atividades físicas de idosos.
 
-#
+# Tabela FMEA
+
+| ID | Modo de Falha | Efeito | S | O | D | RPN |
+| :--- | :----: | :----: | :----: | :----: | :----: | ---: |
+| 1 | Cadastro inválido | Dados incorretos | 6 | 5 | 3 | 90 |
+| 2 | Idade inválida | Dados incoerentes | 7 | 4 | 3 | 84 |
+| 3 | Cadastro duplicado | Dados redundantes | 5 | 6 | 4 | 120 |
+| 4 | Falha no login | Acesso bloqueado | 7 | 5 | 3 | 120 |
+| 5 | Sessão expira | Interrupção uso | 6 | 5 | 5 | 120 |
+| 6 | Exercício não exibido | Usuário sem acesso | 8 | 4 | 4 | 120 |
+| 7 | Vídeo não carrega | Perda de orientação | 7 | 5 | 4 | 120 |
+| 8 | Conteúdo incorreto | Exercício errado | 9 | 3 | 5 | 120 |
+| 9 | Atualização falha | Dados desatualizados | 6 | 5 | 4 | 120 |
+| 10 | Exclusão incorreta | Perda indevida | 8 | 3 | 6 | 120 |
+| 11 | Registro não salvo | Perda de dados | 9 | 5 | 4 | 120 |
+| 12 | Registro duplicado | Dados incorretos | 5 | 6 | 4 | 120 |
+| 13 | Dados inconsistentes | Informação errada | 8 | 4 | 5 | 120 |
+| 14 | Histórico não atualiza | Dados antigos | 6 | 5 | 4 | 120 |
+| 15 | Perda de dados | Impacto crítico | 10 | 4 | 5 | 120 |
+| 16 | Acesso indevido | Violação segurança | 10 | 3 | 6 | 120 |
+| 17 | Sem criptografia | Dados expostos | 10 | 3 | 7 | 120 |
+| 18 | Sem fraca | Vulnerabilidade | 8 | 5 | 5 | 120 |
+| 19 | Dados expostos | Falha privacidade | 10 | 3 | 6 | 120 |
+| 20 | Sessão não expira | Risco acesso | 9 | 4 | 6 | 120 |
+| 21 | Lentidão | Má experiência | 6 | 6 | 4 | 120 |
+| 22 | Travamento | Sistema inutilizável | 9 | 4 | 5 | 120 |
+| 23 | Erro mobile | Uso limitado | 7 | 5 | 4 | 120 |
+| 24 | Incompatibilidade | Falha navegador | 6 | 5 | 4 | 120 |
+| 25 | Interface confusa | Baixa usabilidade | 5 | 7 | 5 | 120 |
+| 26 | Notificação falha  | Usuário desinformado | 6 | 5 | 5 | 120 |
+| 27 | Notificação duplicada | Incômodo | 4 | 6 | 5 | 120 |
+| 28 | Falha comunicação | Dados não sincronizam | 8 | 4 | 5 | 120 |
+| 29 | Cadastro profissional falha | Uso bloqueado | 7 | 4 | 4 | 120 |
+| 30 | Sistema fora do ar | Indisponibilidade | 10 | 3 | 6 | 120 |
 
 ## Integrante 1 - Brenda Leal
 
