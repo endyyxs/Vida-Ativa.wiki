@@ -15,8 +15,8 @@ Documentação de testes de caixa-preta elaborada com base nas Regras de Negóci
 * [T6 — Status de Conclusão do Treino (Responsável: Enã Araújo)](#t6)
 * [T7 — Questionário Inicial de Avaliação (Responsável: Eduardo Lopes)](#t7)
 * [T8 — Vínculo de Conta Familiar (Responsável: Eduardo Lopes)](#t8)
-* [T9 — Configuração de Lembrete (Responsável: Eduardo Luciano)](#t9)
-* [T10 — Aceite do Aviso Médico (Responsável: Eduardo Luciano)](#t10)
+* [T9 — Configuração de Lembrete](#t9)
+* [T10 — Aceite do Aviso Médico](#t10)
 * [T11 — Ordem de Execução da Rotina (Responsável: Henrique Medeiros)](#t11)
 * [T12 — Registro de Tempo Total (Responsável: Henrique Medeiros)](#t12)
 
@@ -29,8 +29,8 @@ Documentação de testes de caixa-preta elaborada com base nas Regras de Negóci
 * [T18 — Violação de Lista de Exercícios Vazia (Responsável: Enã Araújo)](#t18)
 * [T19 — Contagem de Dias Ativos: Estado Inicial (Responsável: Eduardo Lopes)](#t19)
 * [T20 — Contagem de Dias Ativos: Primeiro Incremento (Responsável: Eduardo Lopes)](#t20)
-* [T21 — Contagem de Treinos Realizados: Estado Inicial (Responsável: Eduardo Luciano)](#t21)
-* [T22 — Contagem de Treinos Realizados: Primeiro Incremento (Responsável: Eduardo Luciano)](#t22)
+* [T21 — Contagem de Treinos Realizados: Estado Inicial](#t21)
+* [T22 — Contagem de Treinos Realizados: Primeiro Incremento](#t22)
 * [T23 — Indicador do Admin: Nenhum Usuário (Responsável: Henrique Medeiros)](#t23)
 * [T24 — Indicador do Admin: Primeiro Usuário (Responsável: Henrique Medeiros)](#t24)
 
@@ -43,8 +43,8 @@ Documentação de testes de caixa-preta elaborada com base nas Regras de Negóci
 * [T30 — Cadastro de Exercício pelo Admin (Responsável: Enã Araújo)](#t30)
 * [T31 — Criação de Rotina pelo Admin (Responsável: Eduardo Lopes)](#t31)
 * [T32 — Visualização de Dados pelo Familiar (Responsável: Eduardo Lopes)](#t32)
-* [T33 — Disparo de Lembrete de Atividade (Responsável: Eduardo Luciano)](#t33)
-* [T34 — Exibição de Dashboard Administrativo (Responsável: Eduardo Luciano)](#t34)
+* [T33 — Disparo de Lembrete de Atividade](#t33)
+* [T34 — Exibição de Dashboard Administrativo](#t34)
 * [T35 — Exibição de Restrição por Condição (Responsável: Henrique Medeiros)](#t35)
 * [T36 — Exibição de Indicadores de Progresso (Responsável: Henrique Medeiros)](#t36)
 
@@ -111,14 +111,14 @@ Documentação de testes de caixa-preta elaborada com base nas Regras de Negóci
 * **Resultado Esperado:** Erro informando "Usuário não encontrado para vínculo".
 
 <a id="t9"></a>
-**T9 — Configuração de Lembrete** (Responsável: Eduardo Luciano)
+**T9 — Configuração de Lembrete**
 * **Foco:** RF15 e US04 – Envio de lembretes.
 * **Entrada Válida:** Formato de hora válido (HH:MM).
 * **Entrada Inválida:** Formato incorreto (ex: 25:99) ou texto.
 * **Resultado Esperado:** O sistema não agenda a notificação e pede horário válido.
 
 <a id="t10"></a>
-**T10 — Aceite do Aviso Médico** (Responsável: Eduardo Luciano)
+**T10 — Aceite do Aviso Médico**
 * **Foco:** Premissas – Aviso informando que o app não substitui orientação.
 * **Entrada Válida:** Checkbox de ciência "Aceito" marcado.
 * **Entrada Inválida:** Checkbox desmarcado.
@@ -191,13 +191,13 @@ Documentação de testes de caixa-preta elaborada com base nas Regras de Negóci
 * **Resultado Esperado:** O contador altera de 0 para 1.
 
 <a id="t21"></a>
-**T21 — Contagem de Treinos Realizados: Estado Inicial** (Responsável: Eduardo Luciano)
+**T21 — Contagem de Treinos Realizados: Estado Inicial**
 * **Foco:** RN07 e RF13 – Número de treinos.
 * **Teste:** Verificação da dashboard com 0 treinos realizados.
 * **Resultado Esperado:** O painel exibe o contador zerado.
 
 <a id="t22"></a>
-**T22 — Contagem de Treinos Realizados: Primeiro Incremento** (Responsável: Eduardo Luciano)
+**T22 — Contagem de Treinos Realizados: Primeiro Incremento** 
 * **Foco:** RN07 e RF13 – Número de treinos.
 * **Teste:** Finalização com status de conclusão (RN05) do primeiro treino.
 * **Resultado Esperado:** O contador de treinos realizados altera de 0 para 1.
@@ -294,7 +294,7 @@ Documentação de testes de caixa-preta elaborada com base nas Regras de Negóci
 | Sim | Não | **Sem Acesso** a dados de terceiros. |
 
 <a id="t33"></a>
-**T33 — Disparo de Lembrete de Atividade** (Responsável: Eduardo Luciano)
+**T33 — Disparo de Lembrete de Atividade**
 * **Foco:** RF15 e US04.
 
 | Horário Configurado Atingido? | Treino do Dia Concluído? | Resultado Esperado |
@@ -303,7 +303,7 @@ Documentação de testes de caixa-preta elaborada com base nas Regras de Negóci
 | Sim | Sim | **Não envia** (Já realizou). |
 
 <a id="t34"></a>
-**T34 — Exibição de Dashboard Administrativo** (Responsável: Eduardo Luciano)
+**T34 — Exibição de Dashboard Administrativo**
 * **Foco:** RN-A03, RF16 e US10.
 
 | Sistema Ativo? | Usuário é Admin? | Resultado Esperado |
