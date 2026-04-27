@@ -2,7 +2,7 @@ Esta página descreve os principais modos de falha identificados no sistema e as
 
 ----
 
-## F1: Exercício incompatível com condição do idoso
+## MF1: Exercício incompatível com condição do idoso
 
 **Descrição:** O sistema permite o cadastro de exercícios inadequados para a condição clínica do idoso.
 
@@ -10,7 +10,7 @@ Esta página descreve os principais modos de falha identificados no sistema e as
 
 **Teste:** Verificar se o sistema bloqueia exercícios incompatíveis com idade e condição do paciente.
 
-## F2: Vídeo corrompido ou indisponível
+## MF2: Vídeo corrompido ou indisponível
 
 **Descrição:** O sistema não exibe corretamente vídeos de exercícios.
 
@@ -18,7 +18,7 @@ Esta página descreve os principais modos de falha identificados no sistema e as
 
 **Teste:** Enviar vídeos e verificar se são reproduzidos corretamente.
 
-## F3: Exercício realizado não é salvo
+## MF3: Exercício realizado não é salvo
 
 **Descrição:** Atividades realizadas não são registradas no sistema.
 
@@ -26,7 +26,7 @@ Esta página descreve os principais modos de falha identificados no sistema e as
 
 **Teste:** Registrar atividade e verificar armazenamento no banco.
 
-## F4: Mensagem não enviada no chat
+## MF4: Mensagem não enviada no chat
 
 **Descrição:** Mensagens entre profissional e paciente não são entregues.
 
@@ -34,7 +34,7 @@ Esta página descreve os principais modos de falha identificados no sistema e as
 
 **Teste:** Enviar mensagens e verificar envio e recebimento.
 
-## F5: Acesso indevido a área restrita
+## MF5: Acesso indevido a área restrita
 
 **Descrição:** Usuário acessa funcionalidades sem permissão.
 
@@ -42,7 +42,7 @@ Esta página descreve os principais modos de falha identificados no sistema e as
 
 **Teste:** Tentar acessar áreas restritas sem permissão.
 
-## F6: Idoso não consegue acessar conta
+## MF6: Idoso não consegue acessar conta
 
 Descrição: Falha no login impede acesso ao sistema.
 
@@ -50,7 +50,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Validar login com dados corretos e incorretos.
 
-## F7: Lembrete não enviado
+## MF7: Lembrete não enviado
 
 **Descrição:** Notificações de exercícios não chegam ao usuário.
 
@@ -58,7 +58,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Configurar lembretes e verificar envio.
 
-## F8: Imagem incorreta vinculada
+## MF8: Imagem incorreta vinculada
 
 **Descrição:** Imagem exibida não corresponde ao exercício.
 
@@ -66,7 +66,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Comparar imagem com exercício cadastrado.
 
-## F9: Histórico não carregado
+## MF9: Histórico não carregado
 
 **Descrição:** Histórico clínico não é exibido.
 
@@ -74,7 +74,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Acessar histórico e verificar exibição.
 
-## F10: Exercício agendado incorretamente
+## MF10: Exercício agendado incorretamente
 
 **Descrição:** Exercícios são agendados em datas erradas.
 
@@ -82,7 +82,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Criar agendamento e validar datas.
 
-## F11: Tempo de execução incorreto
+## MF11: Tempo de execução incorreto
 
 **Descrição:** Tempo do exercício é registrado de forma errada.
 
@@ -90,7 +90,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Executar atividade e validar tempo salvo.
 
-## F12: Exercício duplicado
+## MF12: Exercício duplicado
 
 **Descrição:** Sistema permite cadastro duplicado.
 
@@ -98,7 +98,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Cadastrar exercício repetido.
 
-## F13: Exclusão sem confirmação
+## MF13: Exclusão sem confirmação
 
 **Descrição:** Dados são apagados sem aviso.
 
@@ -106,7 +106,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Excluir item e verificar confirmação.
 
-## F14: Profissional incorreto associado
+## MF14: Profissional incorreto associado
 
 **Descrição:** Vínculo errado entre profissional e paciente.
 
@@ -114,7 +114,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Verificar vínculo após cadastro.
 
-## F15: Imagem não carregada
+## MF15: Imagem não carregada
 
 **Descrição:** Falha no upload de imagem.
 
@@ -122,7 +122,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Enviar imagem e validar exibição.
 
-## F16: Campo obrigatório ignorado
+## MF16: Campo obrigatório ignorado
 
 **Descrição:** Sistema aceita formulário incompleto.
 
@@ -130,7 +130,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Enviar formulário incompleto.
 
-## F17: Redefinição de senha incorreta
+## MF17: Redefinição de senha incorreta
 
 **Descrição:** Usuário não consegue redefinir senha corretamente.
 
@@ -138,7 +138,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Executar fluxo de redefinição.
 
-## F18: Logout inesperado
+## MF18: Logout inesperado
 
 **Descrição:** Sistema encerra sessão indevidamente.
 
@@ -146,7 +146,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Permanecer logado e verificar comportamento.
 
-## F19: Dados exibidos incorretamente
+## MF19: Dados exibidos incorretamente
 
 **Descrição:** Informações do paciente estão erradas.
 
@@ -154,7 +154,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Comparar dados exibidos com banco.
 
-## F20: Dados inconsistentes entre dispositivos
+## MF20: Dados inconsistentes entre dispositivos
 
 **Descrição:** Informações diferem entre web e mobile.
 
@@ -162,7 +162,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Acessar com dispositivos diferentes.
 
-## F21: Sequência incorreta de exercícios
+## MF21: Sequência incorreta de exercícios
 
 **Descrição:** Exercícios aparecem fora de ordem.
 
@@ -170,7 +170,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Verificar sequência exibida.
 
-## F22: Paciente não localizado
+## MF22: Paciente não localizado
 
 **Descrição:** Sistema não encontra paciente na busca.
 
@@ -178,7 +178,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Buscar paciente cadastrado.
 
-## F23: Pesquisa de exercícios falha
+## MF23: Pesquisa de exercícios falha
 
 **Descrição:** Busca não retorna resultados.
 
@@ -186,7 +186,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Pesquisar exercícios existentes.
 
-## F24: Lentidão no sistema
+## MF24: Lentidão no sistema
 
 **Descrição:** Sistema demora para responder.
 
@@ -194,7 +194,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Medir tempo de carregamento.
 
-## F25: Relatório incompleto
+## MF25: Relatório incompleto
 
 **Descrição:** Relatórios não apresentam todos os dados.
 
@@ -202,7 +202,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Gerar relatório e validar conteúdo.
 
-## F26: Histórico apagado indevidamente
+## MF26: Histórico apagado indevidamente
 
 **Descrição:** Dados históricos são perdidos.
 
@@ -210,7 +210,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Verificar exclusão e recuperação.
 
-## F27: Backup não realizado
+## MF27: Backup não realizado
 
 **Descrição:** Sistema não realiza backup automático.
 
@@ -218,7 +218,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Verificar execução e restauração.
 
-## F28: Notificação enviada ao usuário errado
+## MF28: Notificação enviada ao usuário errado
 
 **Descrição:** Informações são enviadas ao destinatário incorreto.
 
@@ -226,7 +226,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Enviar notificação e verificar receptor.
 
-## F29: Histórico do chat não salvo
+## MF29: Histórico do chat não salvo
 
 **Descrição:** Conversas não são armazenadas.
 
@@ -234,7 +234,7 @@ Descrição: Falha no login impede acesso ao sistema.
 
 **Teste:** Enviar mensagens e reabrir sistema.
 
-## F30: Cadastro inicial incorreto
+## MF30: Cadastro inicial incorreto
 
 **Descrição:** Dados do paciente são cadastrados de forma errada.
 
