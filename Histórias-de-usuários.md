@@ -1,4 +1,4 @@
-# Histórico de Usuário - Projeto Vida Ativa
+# História de Usuário - Projeto Vida Ativa
 
 ### 1.  Persona: Idoso / Usuário Final
    Foco: Autonomia, segurança e saúde.
