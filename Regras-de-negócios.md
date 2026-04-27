@@ -8,7 +8,7 @@ Objetivo: identificar limitações físicas e nível de atividade.
 ---
 
 ## RN02 – Classificação do perfil do usuário
-Com base na avaliação inicial, o usuário será classificado em um perfil de atividade.
+Com base na avaliação inicial, o usuário será classificado em um perfil de atividade
 
 Exemplo:
 - sedentário
