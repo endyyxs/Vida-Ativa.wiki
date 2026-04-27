@@ -164,19 +164,19 @@ Esta seção apresenta os Requisitos Funcionais (RF) correlacionados às Histór
 
 | ID | Requisito Funcional | Descrição Técnica | Justificativa (HU / RN) |
 | :--- | :--- | :--- | :--- |
-| **RF01** | Cadastro de Idosos | O sistema deve capturar dados básicos e limitações físicas no registro inicial. | **US01** / **RN01** |
-| **RF02** | Cadastro de Familiares | Permitir vínculo entre a conta do familiar e o perfil do idoso. | **US07** |
+| **RF01** | Cadastro de Idosos | O sistema deve capturar dados básicos e limitações físicas no registro inicial. | **HU01** / **RN01** |
+| **RF02** | Cadastro de Familiares | Permitir vínculo entre a conta do familiar e o perfil do idoso. | **HU07** |
 | **RF03** | Cadastro de Profissionais | Módulo de registro para especialistas em saúde e administradores. | **Persona 3** |
-| **RF04** | Avaliação Inicial | Interface de questionário obrigatório antes do acesso ao primeiro treino. | **US01** / **RN01** |
+| **RF04** | Avaliação Inicial | Interface de questionário obrigatório antes do acesso ao primeiro treino. | **HU01** / **RN01** |
 | **RF05** | Classificação Automática | Algoritmo que define o perfil (Sedentário, Ativo, etc.) via respostas. | **RN02** |
-| **RF06** | Gestão de Exercícios | Interface para upload de vídeos, descrições e contraindicações. | **US08** / **RN-A01** |
-| **RF07** | Gestão de Rotinas | Ferramenta para agrupar exercícios em sequências de 10 a 30 min. | **US09** / **RN04** / **RN-A02** |
-| **RF08** | Recomendação de Planos | Filtragem de treinos baseada no perfil e limitações do usuário. | **US02** / **RN03** |
-| **RF09** | Player de Exercícios | Exibição de vídeos e instruções durante a execução do treino. | **US02** / **US06** |
-| **RF10** | Log de Execução | Gravação de data, hora e status de conclusão após o treino. | **US03** / **RN05** |
-| **RF11** | Feedback de Esforço | Coleta da percepção de dificuldade (Escala de percepção subjetiva). | **US03** / **RN06** |
-| **RF12** | Histórico de Atividades | Listagem cronológica de treinos para idosos e familiares. | **US05** / **RN07** |
-| **RF13** | Dashboard de Progresso | Exibição visual de dias ativos e tempo total acumulado. | **US05** / **RN07** |
-| **RF14** | Painel do Familiar | Acesso restrito aos dados do idoso vinculado para supervisão. | **US05** / **US06** |
-| **RF15** | Sistema de Notificações | Disparo de alertas push baseados em horários pré-definidos. | **US04** |
-| **RF16** | Relatórios Adm | Visão macro de engajamento e métricas globais para gestão técnica. | **US10** / **RN-A03** |
+| **RF06** | Gestão de Exercícios | Interface para upload de vídeos, descrições e contraindicações. | **HU08** / **RN-A01** |
+| **RF07** | Gestão de Rotinas | Ferramenta para agrupar exercícios em sequências de 10 a 30 min. | **HU09** / **RN04** / **RN-A02** |
+| **RF08** | Recomendação de Planos | Filtragem de treinos baseada no perfil e limitações do usuário. | **HU02** / **RN03** |
+| **RF09** | Player de Exercícios | Exibição de vídeos e instruções durante a execução do treino. | **HU02** / **HU06** |
+| **RF10** | Log de Execução | Gravação de data, hora e status de conclusão após o treino. | **HU03** / **RN05** |
+| **RF11** | Feedback de Esforço | Coleta da percepção de dificuldade (Escala de percepção subjetiva). | **HU03** / **RN06** |
+| **RF12** | Histórico de Atividades | Listagem cronológica de treinos para idosos e familiares. | **HU05** / **RN07** |
+| **RF13** | Dashboard de Progresso | Exibição visual de dias ativos e tempo total acumulado. | **HU05** / **RN07** |
+| **RF14** | Painel do Familiar | Acesso restrito aos dados do idoso vinculado para supervisão. | **HU05** / **HU06** |
+| **RF15** | Sistema de Notificações | Disparo de alertas push baseados em horários pré-definidos. | **HU04** |
+| **RF16** | Relatórios Adm | Visão macro de engajamento e métricas globais para gestão técnica. | **HU10** / **RN-A03** |
