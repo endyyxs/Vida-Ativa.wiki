@@ -6,7 +6,7 @@ Esta página documenta a rastreabilidade dos testes do sistema "Vida Ativa", div
 
 **Requisitos (R):**
 
-* **R1:** Cadastro de perfis (Idoso, Familiar, Profissional) e vinculação (RF01 a RF03).
+* **R1:** Cadastro de perfis (Idoso, Familiar, Profissional) e vinculação (RF01 a RF03)
 * **R2:** Avaliação inicial obrigatória e classificação de perfil (RN01, RN02).
 * **R3:** Cadastro de exercícios garantindo dados de segurança (RN-A01).
 * **R4:** Criação de rotinas com duração entre 10 e 30 minutos (RN04, RN-A02).
