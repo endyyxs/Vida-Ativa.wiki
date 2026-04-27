@@ -158,7 +158,7 @@ Exemplos:
 - número de treinos realizados  
 - nível médio de atividade dos usuários  
 
-# 📋 Matriz de Rastreabilidade: Requisitos x Justificativas (HU/RN)
+# Matriz de Rastreabilidade: Requisitos x Justificativas (HU/RN)
 
 Esta seção apresenta os Requisitos Funcionais (RF) correlacionados às Histórias de Usuário (US) e Regras de Negócio (RN) que justificam sua existência no sistema **Vida Ativa**.
 
