@@ -1,6 +1,6 @@
 # Modelagem de Testes – Projeto Vida Ativa
 
-Documentação de testes de caixa-preta baseada em RN, RF e US do MVP.
+Documentação de testes de caixa-preta baseada em RN, RF e US do MVP
 
 ---
 
