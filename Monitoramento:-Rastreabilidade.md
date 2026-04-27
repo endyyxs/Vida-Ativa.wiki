@@ -1,5 +1,7 @@
 Esta página documenta a rastreabilidade dos testes do sistema "Vida Ativa", dividida conforme a contribuição individual de cada membro do grupo para a validação dos requisitos e segurança do software.
 
+----
+
 ### 1. Requisitos do Sistema (R) e Modos de Falha (F)
 
 **Requisitos (R):**
@@ -32,8 +34,6 @@ Esta página documenta a rastreabilidade dos testes do sistema "Vida Ativa", div
 
 ### 2. Testes de Aceite (T1 a T30)
 
-**Responsável: Brenda Leal**
-
 * **T1:** Cadastrar Idoso com todos os dados obrigatórios com sucesso.
 * **T2:** Cadastrar Familiar e vincular ao CPF de um Idoso existente.
 * **T3:** Cadastrar Profissional de Saúde com CRM/CREF válido.
@@ -47,9 +47,6 @@ Esta página documenta a rastreabilidade dos testes do sistema "Vida Ativa", div
 * **T8:** Editar a descrição de um exercício já existente no banco de dados.
 * **T9:** Cadastrar exercício marcando a opção "Sem contraindicações".
 * **T10:** Criar e salvar uma rotina com exatos 10 minutos de duração.
-
-**Responsável: Enã de Araújo**
-
 * **T11:** Criar e salvar uma rotina com exatos 20 minutos de duração.
 * **T12:** Criar e salvar uma rotina com exatos 30 minutos de duração.
 * **T13:** Acessar sistema como Sedentário e visualizar rotinas condizentes.
@@ -84,8 +81,6 @@ Esta página documenta a rastreabilidade dos testes do sistema "Vida Ativa", div
 
 ### 3. Testes de Controle de Falha (TF1 a TF30)
 
-**Responsável: Brenda Leal**
-
 * **TF1:** Tentar cadastrar Idoso informando CPF inválido.
 * **TF2:** Tentar vincular Familiar a um Idoso inexistente.
 * **TF3:** Tentar cadastrar dois Profissionais de saúde com o mesmo e-mail.
@@ -99,9 +94,6 @@ Esta página documenta a rastreabilidade dos testes do sistema "Vida Ativa", div
 * **TF8:** Salvar exercício deixando a "Descrição de execução" em branco.
 * **TF9:** Salvar exercício sem definir "Nível de dificuldade".
 * **TF10:** Tentar salvar rotina de treino com 9 minutos.
-
-**Responsável: Enã de Araújo**
-
 * **TF11:** Tentar salvar rotina de treino com 31 minutos.
 * **TF12:** Tentar salvar rotina de treino sem nenhum exercício.
 * **TF13:** Alterar limitação médica do Idoso para testar revogação de rotina.
