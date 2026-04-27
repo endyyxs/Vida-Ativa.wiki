@@ -61,7 +61,6 @@ Esta página documenta a rastreabilidade dos testes do sistema "Vida Ativa", div
 * **T19:** Selecionar feedback "Fácil" e registrar com sucesso.
 * **T20:** Selecionar feedback "Moderado" e registrar com sucesso.
 
-**Responsável: Eduardo Luciano**
 
 * **T21:** Selecionar feedback "Difícil" e registrar com sucesso.
 * **T22:** Painel do familiar atualiza dias ativos ao abrir a tela.
@@ -108,7 +107,6 @@ Esta página documenta a rastreabilidade dos testes do sistema "Vida Ativa", div
 * **TF19:** Tentar enviar feedback de dificuldade vazio.
 * **TF20:** Tentar enviar texto livre no feedback.
 
-**Responsável: Eduardo Luciano**
 
 * **TF21:** Interceptor requisição e enviar número no feedback de dificuldade.
 * **TF22:** Dois familiares acessando o painel do mesmo idoso simultaneamente.
