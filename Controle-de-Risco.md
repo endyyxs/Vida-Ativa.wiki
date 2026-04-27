@@ -2,129 +2,242 @@ Esta página descreve os principais modos de falha identificados no sistema e as
 
 ----
 
-## Integrante 1
-###  F1: Cadastro com dados inválidos
-Descrição do modo de falha: O sistema permite cadastro com dados incompletos ou inválidos.
-Ação de controle (teste): Teste de validação de formulário.
-Descrição sucinta do teste: Inserir campos vazios e dados inválidos para verificar bloqueio.
-### F2: Idade do idoso não validada
-Descrição: Sistema aceita idades incoerentes (ex: negativas).
-Ação de controle: Teste de validação de regras.
-Teste: Inserir idades inválidas e verificar rejeição.
-### F3: Duplicação de cadastro
-Descrição: Mesmo usuário pode ser cadastrado mais de uma vez.
-Ação: Teste de unicidade.
-Teste: Tentar cadastrar com mesmo CPF/email.
-### F4: Falha no login
-Descrição: Usuário válido não consegue acessar.
-Ação: Teste de autenticação.
-Teste: Login com credenciais corretas e incorretas.
-### F5: Sessão expira incorretamente
-Descrição: Sistema desloga usuário inesperadamente.
-Ação: Teste de sessão.
-Teste: Permanecer logado por tempo prolongado.
-## Integrante 2
-### F6: Exercícios não são exibidos
-Descrição: Planos não aparecem para usuários.
-Ação: Teste de integração.
-Teste: Cadastrar plano e verificar exibição.
-### F7: Vídeos não carregam
-Descrição: Conteúdo multimídia não é exibido.
-Ação: Teste de mídia.
-Teste: Acessar vídeos em diferentes dispositivos.
-### F8: Conteúdo errado exibido
-Descrição: Exercícios incorretos são mostrados.
-Ação: Teste funcional.
-Teste: Validar correspondência entre plano e usuário.
-### F9: Falha ao atualizar plano
-Descrição: Alterações não são salvas.
-Ação: Teste de persistência.
-Teste: Editar plano e recarregar página.
-### F10: Exclusão incorreta de planos
-Descrição: Plano errado é removido.
-Ação: Teste de exclusão.
-Teste: Excluir e verificar impacto.
-## Integrante 3
-### F11: Registro de atividade não salvo
-Descrição: Atividade realizada não é registrada.
-Ação: Teste de banco de dados.
-Teste: Registrar e verificar armazenamento.
-### F12: Registro duplicado
-Descrição: Sistema registra atividade mais de uma vez.
-Ação: Teste de repetição.
-Teste: Enviar múltiplos cliques.
-### F13: Dados inconsistentes
-Descrição: Informações exibidas não batem com banco.
-Ação: Teste de consistência.
-Teste: Comparar dados front/back-end.
-### F14: Histórico não atualizado
-Descrição: Novos dados não aparecem.
-Ação: Teste de atualização.
-Teste: Atualizar e verificar tela.
-### F15: Perda de dados
-Descrição: Dados desaparecem após uso.
-Ação: Teste de persistência.
-Teste: Reiniciar sistema e validar dados.
-## Integrante 4
-### F16: Acesso não autorizado
-Descrição: Usuário acessa dados restritos.
-Ação: Teste de autorização.
-Teste: Acessar áreas sem permissão.
-### F17: Falha na criptografia
-Descrição: Dados trafegam sem segurança.
-Ação: Teste de segurança.
-Teste: Verificar uso de HTTPS.
-### F18: Senhas fracas aceitas
-Descrição: Sistema aceita senha insegura.
-Ação: Teste de validação.
-Teste: Criar senha simples.
-### F19: Exposição de dados sensíveis
-Descrição: Dados aparecem sem proteção.
-Ação: Teste de segurança.
-Teste: Verificar logs e respostas.
-### F20: Sessão não expira
-Descrição: Usuário permanece logado indefinidamente.
-Ação: Teste de sessão.
-Teste: Inatividade prolongada.
-## Integrante 5
-### F21: Lentidão no carregamento
-Descrição: Sistema demora para responder.
-Ação: Teste de desempenho.
-Teste: Medir tempo de resposta.
-### F22: Travamento do sistema
-Descrição: Sistema congela durante uso.
-Ação: Teste de carga.
-Teste: Simular múltiplos acessos.
-### F23: Erro em dispositivos móveis
-Descrição: Sistema não funciona corretamente no celular.
-Ação: Teste responsivo.
-Teste: Acessar em diferentes telas.
-### F24: Incompatibilidade de navegador
-Descrição: Sistema falha em navegadores diferentes.
-Ação: Teste cross-browser.
-Teste: Testar Chrome, Edge, etc.
-### F25: Interface confusa
-Descrição: Usuário não entende como usar.
-Ação: Teste de usabilidade.
-Teste: Observar usuários executando tarefas.
-## Integrante 6
-### F26: Notificações não enviadas
-Descrição: Usuário não recebe lembretes.
-Ação: Teste de notificação.
-Teste: Configurar e verificar envio.
-### F27: Notificações duplicadas
-Descrição: Usuário recebe mensagens repetidas.
-Ação: Teste de repetição.
-Teste: Monitorar envios.
-### F28: Falha na comunicação familiar
-Descrição: Dados não são compartilhados corretamente.
-Ação: Teste de sincronização.
-Teste: Acessar com múltiplos usuários.
-### F29: Erro ao cadastrar profissional
-Descrição: Profissional não consegue se registrar.
-Ação: Teste funcional.
-Teste: Simular cadastro completo.
-### F30: Sistema indisponível
-Descrição: Sistema fica fora do ar.
-Ação: Teste de disponibilidade.
-Teste: Monitorar uptime.
+## F1: Exercício incompatível com condição do idoso
+
+**Descrição:** O sistema permite o cadastro de exercícios inadequados para a condição clínica do idoso.
+
+**Ação:** Teste de validação clínica.
+
+**Teste:** Verificar se o sistema bloqueia exercícios incompatíveis com idade e condição do paciente.
+
+## F2: Vídeo corrompido ou indisponível
+
+**Descrição:** O sistema não exibe corretamente vídeos de exercícios.
+
+**Ação:** Teste de upload e reprodução de mídia.
+
+**Teste:** Enviar vídeos e verificar se são reproduzidos corretamente.
+
+## F3: Exercício realizado não é salvo
+
+**Descrição:** Atividades realizadas não são registradas no sistema.
+
+**Ação:** Teste de persistência.
+
+**Teste:** Registrar atividade e verificar armazenamento no banco.
+
+## F4: Mensagem não enviada no chat
+
+**Descrição:** Mensagens entre profissional e paciente não são entregues.
+
+**Ação:** Teste de comunicação.
+
+**Teste:** Enviar mensagens e verificar envio e recebimento.
+
+## F5: Acesso indevido a área restrita
+
+**Descrição:** Usuário acessa funcionalidades sem permissão.
+
+**Ação:** Teste de autorização.
+
+**Teste:** Tentar acessar áreas restritas sem permissão.
+
+## F6: Idoso não consegue acessar conta
+
+Descrição: Falha no login impede acesso ao sistema.
+
+**Ação:** Teste de autenticação.
+
+**Teste:** Validar login com dados corretos e incorretos.
+
+## F7: Lembrete não enviado
+
+**Descrição:** Notificações de exercícios não chegam ao usuário.
+
+**Ação:** Teste de notificações.
+
+**Teste:** Configurar lembretes e verificar envio.
+
+## F8: Imagem incorreta vinculada
+
+**Descrição:** Imagem exibida não corresponde ao exercício.
+
+**Ação:** Teste de validação de conteúdo.
+
+**Teste:** Comparar imagem com exercício cadastrado.
+
+## F9: Histórico não carregado
+
+**Descrição:** Histórico clínico não é exibido.
+
+**Ação:** Teste de recuperação de dados.
+
+**Teste:** Acessar histórico e verificar exibição.
+
+## F10: Exercício agendado incorretamente
+
+**Descrição:** Exercícios são agendados em datas erradas.
+
+**Ação:** Teste de agendamento.
+
+**Teste:** Criar agendamento e validar datas.
+
+## F11: Tempo de execução incorreto
+
+**Descrição:** Tempo do exercício é registrado de forma errada.
+
+**Ação:** Teste de cálculo.
+
+**Teste:** Executar atividade e validar tempo salvo.
+
+## F12: Exercício duplicado
+
+**Descrição:** Sistema permite cadastro duplicado.
+
+**Ação:** Teste de unicidade.
+
+**Teste:** Cadastrar exercício repetido.
+
+## F13: Exclusão sem confirmação
+
+**Descrição:** Dados são apagados sem aviso.
+
+**Ação:** Teste de confirmação.
+
+**Teste:** Excluir item e verificar confirmação.
+
+## F14: Profissional incorreto associado
+
+**Descrição:** Vínculo errado entre profissional e paciente.
+
+**Ação:** Teste de associação.
+
+**Teste:** Verificar vínculo após cadastro.
+
+## F15: Imagem não carregada
+
+**Descrição:** Falha no upload de imagem.
+
+**Ação:** Teste de upload.
+
+**Teste:** Enviar imagem e validar exibição.
+
+## F16: Campo obrigatório ignorado
+
+**Descrição:** Sistema aceita formulário incompleto.
+
+**Ação:** Teste de validação.
+
+**Teste:** Enviar formulário incompleto.
+
+## F17: Redefinição de senha incorreta
+
+**Descrição:** Usuário não consegue redefinir senha corretamente.
+
+**Ação:** Teste de recuperação de senha.
+
+**Teste:** Executar fluxo de redefinição.
+
+## F18: Logout inesperado
+
+**Descrição:** Sistema encerra sessão indevidamente.
+
+**Ação:** Teste de sessão.
+
+**Teste:** Permanecer logado e verificar comportamento.
+
+## F19: Dados exibidos incorretamente
+
+**Descrição:** Informações do paciente estão erradas.
+
+**Ação:** Teste de integridade.
+
+**Teste:** Comparar dados exibidos com banco.
+
+## F20: Dados inconsistentes entre dispositivos
+
+**Descrição:** Informações diferem entre web e mobile.
+
+**Ação:** Teste de sincronização.
+
+**Teste:** Acessar com dispositivos diferentes.
+
+## F21: Sequência incorreta de exercícios
+
+**Descrição:** Exercícios aparecem fora de ordem.
+
+**Ação:** Teste de ordenação.
+
+**Teste:** Verificar sequência exibida.
+
+## F22: Paciente não localizado
+
+**Descrição:** Sistema não encontra paciente na busca.
+
+**Ação:** Teste de filtro.
+
+**Teste:** Buscar paciente cadastrado.
+
+## F23: Pesquisa de exercícios falha
+
+**Descrição:** Busca não retorna resultados.
+
+**Ação:** Teste de busca.
+
+**Teste:** Pesquisar exercícios existentes.
+
+## F24: Lentidão no sistema
+
+**Descrição:** Sistema demora para responder.
+
+**Ação:** Teste de desempenho.
+
+**Teste:** Medir tempo de carregamento.
+
+## F25: Relatório incompleto
+
+**Descrição:** Relatórios não apresentam todos os dados.
+
+**Ação:** Teste de geração.
+
+**Teste:** Gerar relatório e validar conteúdo.
+
+## F26: Histórico apagado indevidamente
+
+**Descrição:** Dados históricos são perdidos.
+
+**Ação:** Teste de proteção de dados.
+
+**Teste:** Verificar exclusão e recuperação.
+
+## F27: Backup não realizado
+
+**Descrição:** Sistema não realiza backup automático.
+
+**Ação:** Teste de backup.
+
+**Teste:** Verificar execução e restauração.
+
+## F28: Notificação enviada ao usuário errado
+
+**Descrição:** Informações são enviadas ao destinatário incorreto.
+
+**Ação:** Teste de validação de destinatário.
+
+**Teste:** Enviar notificação e verificar receptor.
+
+## F29: Histórico do chat não salvo
+
+**Descrição:** Conversas não são armazenadas.
+
+**Ação:** Teste de persistência.
+
+**Teste:** Enviar mensagens e reabrir sistema.
+
+## F30: Cadastro inicial incorreto
+
+**Descrição:** Dados do paciente são cadastrados de forma errada.
+
+**Ação:** Teste de validação de cadastro.
+
+**Teste:** Inserir dados e validar consistência.
