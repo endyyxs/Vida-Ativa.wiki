@@ -1,125 +1,60 @@
-Este plano de qualidade define os atributos de qualidade relevantes para o sistema de acompanhamento de atividades físicas de idosos, com base no modelo de qualidade da ISO/IEC 25010 Software Quality Model.
-
-O objetivo é estabelecer critérios mensuráveis que permitam avaliar se o sistema atende aos padrões esperados de qualidade, garantindo confiabilidade, facilidade de uso e adequação às necessidades dos usuários.
+Este plano define as metas para os **atributos específicos** de qualidade do sistema **Vida Ativa**, garantindo que as métricas sejam direcionadas a subcaracterísticas mensuráveis.
 
 ---
 
-## 1. Índice Pretendido para os Atributos de Qualidade Relevantes
+## 1. Metas para Atributos Específicos de Qualidade
+
 ### 1.1 Adequação Funcional
+*Foco: O quanto as funções atendem às necessidades declaradas.*
 
-A adequação funcional refere-se ao grau em que o sistema fornece funções que atendem às necessidades dos usuários quando utilizado em condições específicas.
-
-No contexto deste sistema, a adequação funcional é fundamental para garantir que profissionais de saúde, familiares e idosos consigam utilizar as funcionalidades para acompanhar e registrar atividades físicas de forma efetiva.
-
-### 1.1.1 Completude Funcional
-
-**Justificativa**
-
-O sistema precisa disponibilizar todas as funcionalidades necessárias para permitir o acompanhamento das atividades físicas dos idosos e o compartilhamento das informações com familiares e profissionais de saúde.
-
-**Meta mensurável**
-
-Implementar 100% das funcionalidades definidas nos requisitos funcionais do sistema.
-
-### 1.1.2 Correção Funcional
-
-**Justificativa**
-
-As funcionalidades do sistema devem produzir resultados corretos, garantindo que registros de atividades, rotinas de exercícios e informações dos usuários sejam armazenados e apresentados de forma confiável.
-
-**Meta mensurável**
-
-Pelo menos 95% das operações realizadas durante os testes devem ocorrer sem erros.
-
-### 1.1.3 Adequação Funcional
-
-**Justificativa**
-
-As funcionalidades do sistema devem ajudar os usuários a realizar suas tarefas de maneira simples e eficiente, como registrar atividades físicas ou acessar orientações de exercícios.
-
-**Meta mensurável**
-
-Pelo menos 80% dos usuários devem conseguir registrar uma atividade física sem auxílio externo durante testes de uso.
+* **Atributo: Completude Funcional**
+    * **Justificativa:** Garantir que todas as tarefas essenciais para o acompanhamento do idoso estejam presentes.
+    * **Meta:** 100% dos Requisitos Funcionais (RF01 a RF16) devem estar implementados e rastreáveis às HUs.
+* **Atributo: Correção Funcional**
+    * **Justificativa:** Os cálculos de tempo e perfis de atividade devem ser precisos para evitar prescrições erradas.
+    * **Meta:** Margem de erro de 0% em cálculos de classificação de perfil e soma de tempo de treino.
 
 ### 1.2 Usabilidade
+*Foco: Facilidade de aprendizado e operação, vital para o público idoso.*
 
-**Justificativa**
-
-O sistema será utilizado por idosos e familiares com diferentes níveis de familiaridade com tecnologia, sendo necessário garantir uma interface simples, clara e acessível.
-
-**Meta mensurável**
-
-Pelo menos 85% dos usuários devem avaliar a interface como fácil de usar em questionários de avaliação.
+* **Atributo: Operacionalidade (Facilidade de Uso)**
+    * **Justificativa:** O idoso deve conseguir operar o app com o mínimo de esforço cognitivo.
+    * **Meta:** 90% dos usuários idosos devem completar o fluxo "Iniciar Treino -> Concluir Treino" sem auxílio na segunda tentativa.
+* **Atributo: Proteção contra Erros do Usuário**
+    * **Justificativa:** Evitar que o idoso apague dados ou finalize treinos por acidente.
+    * **Meta:** 100% das ações críticas (exclusão, encerramento de treino) devem possuir confirmação visual explícita.
+* **Atributo: Estética da Interface de Usuário**
+    * **Justificativa:** Legibilidade e contraste para usuários com acuidade visual reduzida.
+    * **Meta:** 100% das telas devem seguir o contraste mínimo de 4.5:1 para textos (norma WCAG 2.1).
 
 ### 1.3 Confiabilidade
+*Foco: Capacidade do sistema manter seu nível de desempenho.*
 
-**Justificativa**
+* **Atributo: Maturidade**
+    * **Justificativa:** O sistema deve apresentar baixa frequência de falhas em uso contínuo.
+    * **Meta:** Taxa de falhas (crashes) inferior a 1% durante as sessões de treino ativas.
+* **Atributo: Disponibilidade**
+    * **Justificativa:** O idoso deve ter acesso ao treino no momento em que decidir praticar.
+    * **Meta:** Disponibilidade do serviço de 99.0% durante o período de testes.
 
-O sistema deve funcionar de forma estável, evitando perda de dados e garantindo que os registros de atividades físicas sejam armazenados corretamente.
+### 1.4 Eficiência de Desempenho
+*Foco: Relação entre o desempenho e a quantidade de recursos usados.*
 
-**Meta mensurável**
-
-Taxa de falhas inferior a 1 erro crítico a cada 1000 operações.
-
-### 1.4 Desempenho
-
-**Justificativa**
-
-O sistema deve responder rapidamente às interações dos usuários para garantir uma experiência de uso satisfatória.
-
-**Meta mensurável**
-
-Tempo médio de carregamento das páginas inferior a 3 segundos.
+* **Atributo: Comportamento em relação ao Tempo**
+    * **Justificativa:** A lentidão pode causar frustração e abandono do tratamento.
+    * **Meta:** Tempo de resposta para carregamento de vídeos instrutivos inferior a 2 segundos em conexões 4G/Wi-Fi estáveis.
 
 ---
 
-## 2. Metodologia para Validação do Índice Obtido
-### 2.1 Métricas Utilizadas
+## 2. Metodologia de Validação
 
-Para avaliar os atributos de qualidade definidos neste plano, serão utilizadas as seguintes métricas:
+### 2.1 Métricas e Medição
+As subcaracterísticas serão validadas através de:
+1.  **Métrica de Cobertura de Testes:** (Testes aprovados / Total de testes planejados) * 100.
+2.  **Métrica de Eficácia na Tarefa:** (Tarefas concluídas com sucesso / Total de tentativas).
+3.  **Análise de Logs:** Monitoramento de tempo de resposta e erros de servidor (HTTP 500).
 
-* Percentual de funcionalidades implementadas.
-
-* Taxa de erros identificados durante testes.
-
-* Tempo de resposta do sistema.
-
-* Percentual de usuários que conseguem realizar tarefas sem auxílio.
-
-* Nível de satisfação dos usuários em questionários de usabilidade.
-
-### 2.2 Ferramentas e Procedimentos de Medição
-
-A validação da qualidade será realizada por meio dos seguintes métodos:
-
-* Testes funcionais, para verificar se as funcionalidades do sistema operam corretamente.
-
-* Testes de usabilidade, nos quais usuários simulados executarão tarefas comuns no sistema.
-
-* Testes de desempenho, para medir o tempo de resposta das funcionalidades principais.
-
-* Questionários de avaliação, aplicados após os testes de uso do sistema.
-
----
-
-## 3. Métodos de Avaliação em Cenário Profissional
-
-Embora algumas práticas de avaliação não sejam viáveis no contexto da disciplina, elas seriam recomendadas em um ambiente profissional.
-
-**Testes com usuários reais**
-
-Em um cenário real, o sistema poderia ser testado diretamente com idosos, familiares e profissionais de saúde para coletar dados reais de usabilidade e adesão ao uso da plataforma.
-
-**Monitoramento contínuo do sistema**
-
-Ferramentas de monitoramento poderiam ser utilizadas para acompanhar:
-
-* desempenho do sistema
-
-* disponibilidade do serviço
-
-* ocorrência de falhas
-
-**Auditoria de segurança**
-
-Especialistas poderiam realizar auditorias de segurança para avaliar a proteção de dados sensíveis relacionados à saúde dos usuários.
+### 2.2 Procedimentos
+* **Inspeção de Interface:** Verificação de contraste e tamanho de fonte (Usabilidade).
+* **Testes de Caixa-Preta:** Validação das entradas e saídas (Correção Funcional).
+* **Simulação de Carga:** Testar o comportamento do player de vídeo sob diferentes condições (Desempenho).
