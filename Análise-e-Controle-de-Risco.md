@@ -1,9 +1,3 @@
-# Análise e Controle de Risco de Produto
-
-## Sistema de acompanhamento de idosos com fisioterapia e educação física
-
-O sistema permite que profissionais de fisioterapia e educação física cadastrem exercícios para pacientes idosos por meio de vídeos e imagens ilustrativas, além do acompanhamento da execução das atividades, tempo de realização e comunicação via chat.
-
 A análise FMEA foi aplicada com o objetivo de identificar possíveis modos de falha do produto, considerando riscos que possam impactar diretamente a segurança, a saúde e o acompanhamento dos pacientes idosos, desconsiderando aspectos de processo, gestão e operação.
 
 ---
