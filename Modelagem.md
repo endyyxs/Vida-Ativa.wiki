@@ -1,6 +1,6 @@
 # Modelagem de Testes - Projeto Vida Ativa
 
-Documentação de testes de caixa-preta elaborada com base nas Regras de Negócio (RN), Requisitos Funcionais (RF) e Histórias de Usuário (US) homologadas no escopo do MVP
+Documentação de testes de caixa-preta elaborada com base nas Regras de Negócio (RN), Requisitos Funcionais (RF) e Histórias de Usuário (US) homologadas no escopo do MVP.
 
 ---
 
