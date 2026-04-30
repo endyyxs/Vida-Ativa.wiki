@@ -2,7 +2,7 @@ A análise FMEA foi aplicada com o objetivo de identificar possíveis modos de f
 
 ---
 
-# Tabela FMEA
+# Tabela FME
 
 | ID | Função do Sistema | Modo de Falha | Efeito da Falha | Causa Potencial | Severidade | Ocorrência | Detecção | RPN | Ação Recomendada |
 |---|---|---|---|---|---:|---:|---:|---:|---|
