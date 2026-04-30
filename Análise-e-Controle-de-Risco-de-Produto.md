@@ -185,4 +185,4 @@ Garantir que o histórico de mensagens permaneça salvo após novo acesso.
 
 ### TF30 – Validação do cadastro inicial  
 Modo de falha controlado: F30  
-Confirmar se os dados iniciais do paciente são cadastrados corretamente
+Confirmar se os dados iniciais do paciente são cadastrados corretamente.
