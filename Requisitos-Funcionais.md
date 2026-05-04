@@ -1,4 +1,4 @@
-Esta seção descreve as funcionalidades que o sistema **Vida Ativa** deverá oferecer para permitir o acompanhamento das atividades físicas de idosos, bem como a interação entre familiares e profissionais de saúde.
+_Esta seção descreve as funcionalidades que o sistema **Vida Ativa** deverá oferecer para permitir o acompanhamento das atividades físicas de idosos, bem como a interação entre familiares e profissionais de saúde._
 
 ---
 
