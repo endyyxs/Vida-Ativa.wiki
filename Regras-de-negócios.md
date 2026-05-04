@@ -1,5 +1,5 @@
 ## RN01 – Avaliação inicial obrigatória
-Todo usuário deve realizar um questionário inicial antes de iniciar atividades físicas.
+# Todo usuário deve realizar um questionário inicial antes de iniciar atividades físicas.
 
 Objetivo: identificar limitações físicas e nível de atividade.
 
