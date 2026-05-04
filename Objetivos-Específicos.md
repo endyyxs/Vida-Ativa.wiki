@@ -1,8 +1,7 @@
 Esta seção apresenta os objetivos específicos da “Vida ativa”, que tem como finalidade apoiar o cuidado familiar compartilhado da saúde de idosos, com foco no acompanhamento e incentivo à prática de atividades físicas. O sistema permitirá que familiares acompanhem o progresso do idoso enquanto profissionais da área de educação física disponibilizam orientações e atividades de forma simples e acessível.
 
 ---
-
-O sistema deverá:
+# O sistema deverá:
 
 ### **1. Permitir o cadastro de idosos**
 O sistema deve permitir o registro de idosos com informações básicas relevantes para o acompanhamento de atividades físicas.
