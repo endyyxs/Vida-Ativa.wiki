@@ -1,5 +1,5 @@
 ## RN01 – Avaliação inicial obrigatória
-# Todo usuário deve realizar um questionário inicial antes de iniciar atividades físicas.
+Todo usuário deve realizar um questionário inicial antes de iniciar atividades físicas.
 
 Objetivo: identificar limitações físicas e nível de atividade.
 
@@ -18,7 +18,7 @@ Essa classificação define quais rotinas de treino serão recomendadas.
 ---
 
 ## RN03 – Restrição de exercícios por condição
-O sistema não deve sugerir exercícios incompatíveis com as limitações físicas informadas pelo usuário.
+Os exercícios sugeridos pelo sistema não devem ser compatíveis com as limitações físicas informadas pelo usuário.
 
 ---
 
@@ -38,7 +38,7 @@ Toda execução de treino deve ser registrada contendo:
 ---
 
 ## RN06 – Feedback do usuário
-Após a realização do treino, o usuário deve avaliar o nível de dificuldade da atividade.
+O usuário deve avaliar o nível de dificuldade da atividade após a realização do treino.
 
 Exemplo:
 - fácil
@@ -48,7 +48,7 @@ Exemplo:
 ---
 
 ## RN07 – Acompanhamento de progresso
-O sistema deve apresentar indicadores básicos de evolução do usuário.
+O usuário deve deve ter acesso aos indicadores básicos.
 
 Exemplo:
 - dias ativos
