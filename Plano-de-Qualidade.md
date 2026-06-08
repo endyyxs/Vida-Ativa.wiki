@@ -1,60 +1,262 @@
-Este plano define as metas para os **atributos específicos** de qualidade do sistema **Vida Ativa**, garantindo que as métricas sejam direcionadas a subcaracterísticas mensuráveis.
+Este plano de qualidade define os critérios utilizados para avaliar a qualidade do sistema de acompanhamento de atividades físicas para idosos. O documento tem como base a norma ISO/IEC 25010 e estabelece metas, métricas e métodos de validação para garantir que o sistema atenda aos requisitos de segurança, usabilidade, confiabilidade e desempenho.
 
 ---
 
-## 1. Metas para Atributos Específicos de Qualidade
+# 1. Adequação Funcional
 
-### 1.1 Adequação Funcional
-*Foco: O quanto as funções atendem às necessidades declaradas.*
+Avalia se as funcionalidades implementadas atendem às necessidades dos usuários.
 
-* **Atributo: Completude Funcional**
-    * **Justificativa:** Garantir que todas as tarefas essenciais para o acompanhamento do idoso estejam presentes.
-    * **Meta:** 100% dos Requisitos Funcionais (RF01 a RF16) devem estar implementados e rastreáveis às HUs.
-* **Atributo: Correção Funcional**
-    * **Justificativa:** Os cálculos de tempo e perfis de atividade devem ser precisos para evitar prescrições erradas.
-    * **Meta:** Margem de erro de 0% em cálculos de classificação de perfil e soma de tempo de treino.
+## a) Adequação
 
-### 1.2 Usabilidade
-*Foco: Facilidade de aprendizado e operação, vital para o público idoso.*
+### Meta de qualidade
+Pelo menos 85% dos usuários devem considerar que o sistema atende às suas necessidades.
 
-* **Atributo: Operacionalidade (Facilidade de Uso)**
-    * **Justificativa:** O idoso deve conseguir operar o app com o mínimo de esforço cognitivo.
-    * **Meta:** 90% dos usuários idosos devem completar o fluxo "Iniciar Treino -> Concluir Treino" sem auxílio na segunda tentativa.
-* **Atributo: Proteção contra Erros do Usuário**
-    * **Justificativa:** Evitar que o idoso apague dados ou finalize treinos por acidente.
-    * **Meta:** 100% das ações críticas (exclusão, encerramento de treino) devem possuir confirmação visual explícita.
-* **Atributo: Estética da Interface de Usuário**
-    * **Justificativa:** Legibilidade e contraste para usuários com acuidade visual reduzida.
-    * **Meta:** 100% das telas devem seguir o contraste mínimo de 4.5:1 para textos (norma WCAG 2.1).
+### Como confirmar que a meta foi atingida
+Aplicação de questionários de satisfação.
 
-### 1.3 Confiabilidade
-*Foco: Capacidade do sistema manter seu nível de desempenho.*
+### Métrica utilizada
+Taxa de adequação = (Usuários satisfeitos / Usuários avaliados) × 100
 
-* **Atributo: Maturidade**
-    * **Justificativa:** O sistema deve apresentar baixa frequência de falhas em uso contínuo.
-    * **Meta:** Taxa de falhas (crashes) inferior a 1% durante as sessões de treino ativas.
-* **Atributo: Disponibilidade**
-    * **Justificativa:** O idoso deve ter acesso ao treino no momento em que decidir praticar.
-    * **Meta:** Disponibilidade do serviço de 99.0% durante o período de testes.
+## b) Completude
 
-### 1.4 Eficiência de Desempenho
-*Foco: Relação entre o desempenho e a quantidade de recursos usados.*
+### Meta de qualidade 
+100% das funcionalidades essenciais definidas nos requisitos devem ser implementadas.
 
-* **Atributo: Comportamento em relação ao Tempo**
-    * **Justificativa:** A lentidão pode causar frustração e abandono do tratamento.
-    * **Meta:** Tempo de resposta para carregamento de vídeos instrutivos inferior a 2 segundos em conexões 4G/Wi-Fi estáveis.
+### Como confirmar que a meta foi atingida
+Comparação entre requisitos e funcionalidades desenvolvidas.
+
+### Métrica utilizada
+Completude = (Funcionalidades implementadas / Funcionalidades especificadas) × 100
+
+## c) Correção
+
+### Meta de qualidade
+95% das funcionalidades devem executar sem erros.
+
+### Como confirmar que a meta foi atingida
+Execução de testes funcionais.
+
+### Métrica utilizada
+Taxa de correção = (Execuções sem falha / Total de execuções) × 100
 
 ---
 
-## 2. Metodologia de Validação
+# 2. Confiabilidade
 
-### 2.1 Métricas e Medição
-As subcaracterísticas serão validadas através de:
-1.  **Métrica de Cobertura de Testes:** (Testes aprovados / Total de testes planejados) * 100.
-2.  **Métrica de Eficácia na Tarefa:** (Tarefas concluídas com sucesso / Total de tentativas).
-3.  **Análise de Logs:** Monitoramento de tempo de resposta e erros de servidor (HTTP 500).
+Avalia a capacidade do sistema de operar corretamente durante sua utilização.
 
-### 2.2 Procedimentos
-* **Inspeção de Interface:** Verificação de contraste e tamanho de fonte (Usabilidade).
-* **Testes de Caixa-Preta:** Validação das entradas e saídas (Correção Funcional).
-* **Simulação de Carga:** Testar o comportamento do player de vídeo sob diferentes condições (Desempenho).
+## a) Ocorrência de Falhas
+
+### Meta de qualidade
+Taxa de falhas inferior a 5%.
+
+### Como confirmar que a meta foi atingida
+Testes repetitivos das funcionalidades principais.
+
+### Métrica utilizada
+Taxa de falhas = Número de falhas / Número de execuções
+
+## b) Disponibilidade
+
+### Meta de qualidade
+Disponibilidade mínima de 99%.
+
+### Como confirmar que a meta foi atingida
+Monitoramento do tempo em que o sistema permanece disponível.
+
+### Métrica utilizada
+Disponibilidade = (Tempo operacional / Tempo total observado) × 100
+
+## c) Recuperabilidade
+
+### Meta de qualidade
+Recuperação em até 5 minutos após falhas.
+
+### Como confirmar que a meta foi atingida
+Simulação de falhas controladas.
+
+### Métrica utilizada
+Tempo médio de recuperação.
+
+---
+
+# 3. Segurança da Informação
+
+Avalia a proteção dos dados pessoais dos usuários.
+
+## a) Confidencialidade
+
+### Meta de qualidade
+Somente usuários autenticados podem acessar dados pessoais.
+
+### Como confirmar que a meta foi atingida
+Testes de controle de acesso.
+
+### Métrica utilizada
+Número de acessos indevidos.
+
+
+## b) Integridade
+
+### Meta de qualidade
+Os dados dos usuários não devem sofrer alterações indevidas.
+
+### Como confirmar que a meta foi atingida
+Testes de validação e consistência.
+
+### Métrica utilizada
+Número de inconsistências encontradas.
+
+
+## c) Autenticidade
+
+### Meta de qualidade
+100% das funcionalidades protegidas devem exigir autenticação.
+
+### Como confirmar que a meta foi atingida
+Testes de login e autorização.
+
+### Métrica utilizada
+Taxa de autenticação válida.
+
+---
+
+# 4. Usabilidade
+
+Avalia a facilidade de uso para o público idoso.
+
+## a) Facilidade de Aprendizagem
+
+### Meta de qualidade
+80% dos usuários devem conseguir utilizar as funcionalidades básicas sem auxílio.
+
+### Como confirmar que a meta foi atingida
+Testes de usabilidade.
+
+### Métrica utilizada
+Taxa de sucesso nas tarefas.
+
+## b) Acessibilidade
+
+### Meta de qualidade
+Interfaces com textos legíveis, botões adequados e navegação simplificada.
+
+### Como confirmar que a meta foi atingida
+Avaliação com usuários idosos.
+
+### Métrica utilizada
+Percentual de conformidade com os requisitos de acessibilidade.
+
+---
+
+# 5. Desempenho e Eficiência
+
+Avalia o tempo de resposta e o uso dos recursos do sistema.
+
+## a) Tempo de Resposta
+
+### Meta de qualidade
+As operações principais devem responder em até 2 segundos.
+
+### Como confirmar que a meta foi atingida
+Testes de desempenho.
+
+### Métrica utilizada
+Tempo médio de resposta.
+
+## b) Utilização de Recursos
+
+### Meta de qualidade
+Consumo de recursos compatível com dispositivos móveis.
+
+### Como confirmar que a meta foi atingida
+Monitoramento de CPU e memória.
+
+### Métrica utilizada
+Percentual médio de utilização dos recursos.
+
+---
+
+# 6. Manutenibilidade
+
+Avalia a facilidade de manutenção e evolução do sistema.
+
+## a) Modularização
+
+### Meta de qualidade
+Código organizado em módulos independentes.
+
+### Como confirmar que a meta foi atingida
+Revisão de arquitetura e código.
+
+### Métrica utilizada
+Índice de duplicação inferior a 5%.
+
+## b) Testabilidade
+
+### Meta de qualidade
+Cobertura mínima de 80% dos testes automatizados.
+
+### Como confirmar que a meta foi atingida
+Execução da suíte de testes.
+
+### Métrica utilizada
+Cobertura de código.
+
+---
+
+# 7. Segurança das Pessoas
+
+Avalia os riscos relacionados à saúde dos usuários.
+
+## a) Prevenção de Riscos
+
+### Meta de qualidade
+O sistema não deve recomendar exercícios incompatíveis com as limitações informadas pelo usuário.
+
+### Como confirmar que a meta foi atingida
+Testes de validação das regras de negócio RN03.
+
+### Métrica utilizada
+Número de recomendações inadequadas.
+
+
+## b) Aviso de Responsabilidade
+
+### Meta de qualidade
+100% dos treinos devem exibir o aviso de que o aplicativo não substitui orientação médica ou fisioterapêutica.
+
+### Como confirmar que a meta foi atingida
+Testes de interface.
+
+### Métrica utilizada
+Percentual de telas de treino contendo o aviso.
+
+---
+
+# 8. Portabilidade
+
+Avalia a capacidade do sistema funcionar em diferentes dispositivos.
+
+## a) Adaptabilidade
+
+### Meta de qualidade
+O sistema deve funcionar corretamente em smartphones Android e iOS.
+
+### Como confirmar
+Testes em diferentes dispositivos.
+
+### Métrica utilizada
+Taxa de conformidade multiplataforma.
+
+
+## b) Escalabilidade
+
+### Meta de qualidade
+O sistema deve suportar crescimento da quantidade de usuários sem degradação significativa.
+
+### Como confirmar que a meta foi atingida
+Testes de carga.
+
+### Métrica utilizada
+Quantidade máxima de usuários simultâneos suportados.
