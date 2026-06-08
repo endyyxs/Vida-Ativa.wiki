@@ -212,123 +212,263 @@ Descrever o comportamento correto do sistema.
 
 ---
 
-# VALOR DE BORDA
-**T13 – Limite Inferior (10 min)**
-- Técnica: Valor de Borda  
-- Responsável: Brenda Leal  
-- Objetivo: Validar limite mínimo (RN04)  
-- Entrada: 10  
-- Passos:
-  1. Criar rotina  
-  2. Inserir 10 min  
-- Resultado: Aceito  
-- Tipo: Aceite  
+# ANÁLISE DE VALOR DE BORDA
+
+**T13 – Duração da Rotina (Limite Inferior - 1)**
+
+* Técnica: Valor de Borda
+* Responsável: Brenda Leal
+* Objetivo: Verificar se o sistema rejeita duração abaixo do mínimo permitido.
+* Referência: RN04
+
+**Limites**
+
+* Inferior: 10 min
+* Superior: 30 min
+
+**Entrada**
+
+* 9 minutos
+
+**Passos**
+
+1. Acessar criação de rotina.
+2. Informar duração de 9 minutos.
+3. Salvar.
+
+**Resultado Esperado**
+Sistema bloqueia o cadastro e informa que a duração mínima é 10 minutos.
+
+**Tipo**
+
+* Falha
 
 ---
 
-**T14 – Abaixo do Limite (9 min)**
-- Técnica: Valor de Borda  
-- Responsável: Brenda Leal  
-- Objetivo: Validar violação  
-- Entrada: 9  
-- Resultado: Bloqueado  
-- Tipo: Falha  
+**T14 – Duração da Rotina (Limite Inferior)**
+
+* Técnica: Valor de Borda
+* Responsável: Brenda Leal
+* Objetivo: Validar o menor valor permitido.
+* Referência: RN04
+
+**Entrada**
+
+* 10 minutos
+
+**Passos**
+
+1. Criar rotina.
+2. Informar 10 minutos.
+3. Salvar.
+
+**Resultado Esperado**
+Rotina criada com sucesso.
+
+**Tipo**
+
+* Aceite
 
 ---
 
-**T15 – Limite Superior (30 min)**
-- Técnica: Valor de Borda  
-- Responsável: Douglas S.  
-- Objetivo: Validar limite máximo  
-- Entrada: 30  
-- Resultado: Aceito  
-- Tipo: Aceite  
+**T15 – Duração da Rotina (Limite Inferior + 1)**
+
+* Técnica: Valor de Borda
+* Responsável: Douglas S.
+* Objetivo: Validar valor imediatamente acima do mínimo.
+* Referência: RN04
+
+**Entrada**
+
+* 11 minutos
+
+**Resultado Esperado**
+Rotina criada com sucesso.
+
+**Tipo**
+
+* Aceite
 
 ---
 
-**T16 – Acima do Limite (31 min)**
-- Técnica: Valor de Borda  
-- Responsável: Douglas S.  
-- Objetivo: Validar violação  
-- Entrada: 31  
-- Resultado: Erro  
-- Tipo: Falha  
+**T16 – Duração da Rotina (Limite Superior - 1)**
+
+* Técnica: Valor de Borda
+* Responsável: Douglas S.
+* Objetivo: Validar valor imediatamente abaixo do máximo.
+* Referência: RN04
+
+**Entrada**
+
+* 29 minutos
+
+**Resultado Esperado**
+Rotina criada com sucesso.
+
+**Tipo**
+
+* Aceite
 
 ---
 
-**T17 – Mínimo Exercícios (1)**
-- Técnica: Valor de Borda  
-- Responsável: Enã Araújo  
-- Objetivo: Validar mínimo  
-- Entrada: 1 exercício  
-- Resultado: Aceito  
-- Tipo: Aceite  
+**T17 – Duração da Rotina (Limite Superior)**
+
+* Técnica: Valor de Borda
+* Responsável: Enã Araújo
+* Objetivo: Validar o maior valor permitido.
+* Referência: RN04
+
+**Entrada**
+
+* 30 minutos
+
+**Resultado Esperado**
+Rotina criada com sucesso.
+
+**Tipo**
+
+* Aceite
 
 ---
 
-**T18 – Lista Vazia (0)**
-- Técnica: Valor de Borda  
-- Responsável: Enã Araújo  
-- Objetivo: Validar erro  
-- Entrada: 0  
-- Resultado: Bloqueado  
-- Tipo: Falha  
+**T18 – Duração da Rotina (Limite Superior + 1)**
+
+* Técnica: Valor de Borda
+* Responsável: Enã Araújo
+* Objetivo: Verificar rejeição acima do limite máximo.
+* Referência: RN04
+
+**Entrada**
+
+* 31 minutos
+
+**Resultado Esperado**
+Sistema exibe erro e impede o cadastro.
+
+**Tipo**
+
+* Falha
 
 ---
 
-**T19 – Dias Ativos (0)**
-- Técnica: Valor de Borda  
-- Responsável: Eduardo Lopes  
-- Objetivo: Estado inicial  
-- Resultado: Mostra 0  
-- Tipo: Aceite  
+**T19 – Quantidade de Exercícios (Limite Inferior - 1)**
+
+* Técnica: Valor de Borda
+* Responsável: Eduardo Lopes
+* Objetivo: Validar quantidade mínima de exercícios.
+* Referência: RN-A02
+
+**Entrada**
+
+* 0 exercícios
+
+**Resultado Esperado**
+Sistema bloqueia a criação da rotina.
+
+**Tipo**
+
+* Falha
 
 ---
 
-**T20 – Dias Ativos (1)**
-- Técnica: Valor de Borda  
-- Responsável: Eduardo Lopes  
-- Objetivo: Incremento  
-- Resultado: Atualiza  
-- Tipo: Aceite  
+**T20 – Quantidade de Exercícios (Limite Inferior)**
+
+* Técnica: Valor de Borda
+* Responsável: Eduardo Lopes
+* Objetivo: Validar menor quantidade permitida.
+* Referência: RN-A02
+
+**Entrada**
+
+* 1 exercício
+
+**Resultado Esperado**
+Sistema permite salvar a rotina.
+
+**Tipo**
+
+* Aceite
 
 ---
 
-**T21 – Treinos (0)**
-- Técnica: Valor de Borda  
-- Responsável: Eduardo Luciano  
-- Objetivo: Estado inicial  
-- Resultado: Mostra 0  
-- Tipo: Aceite  
+**T21 – Dias Ativos (Limite Inferior)**
+
+* Técnica: Valor de Borda
+* Responsável: Eduardo Luciano
+* Objetivo: Validar valor inicial do progresso.
+* Referência: RF Progresso
+
+**Entrada**
+
+* 0 dias ativos
+
+**Resultado Esperado**
+Sistema apresenta progresso zerado.
+
+**Tipo**
+
+* Aceite
 
 ---
 
-**T22 – Treinos (1)**
-- Técnica: Valor de Borda  
-- Responsável: Eduardo Luciano  
-- Objetivo: Incremento  
-- Resultado: Atualiza  
-- Tipo: Aceite  
+**T22 – Dias Ativos (Limite Inferior + 1)**
+
+* Técnica: Valor de Borda
+* Responsável: Eduardo Luciano
+* Objetivo: Validar primeiro incremento do progresso.
+* Referência: RF Progresso
+
+**Entrada**
+
+* 1 dia ativo
+
+**Resultado Esperado**
+Sistema atualiza corretamente o progresso.
+
+**Tipo**
+
+* Aceite
 
 ---
 
-**T23 – Usuários (0)**
-- Técnica: Valor de Borda  
-- Responsável: Henrique Medeiros  
-- Objetivo: Estado inicial  
-- Resultado: Mostra 0  
-- Tipo: Aceite  
+**T23 – Treinos Concluídos (Limite Inferior)**
+
+* Técnica: Valor de Borda
+* Responsável: Henrique Medeiros
+* Objetivo: Validar estado inicial.
+* Referência: RF Dashboard
+
+**Entrada**
+
+* 0 treinos
+
+**Resultado Esperado**
+Dashboard exibe 0 treinos realizados.
+
+**Tipo**
+
+* Aceite
 
 ---
 
-**T24 – Usuários (1)**
-- Técnica: Valor de Borda  
-- Responsável: Henrique Medeiros  
-- Objetivo: Incremento  
-- Resultado: Atualiza  
-- Tipo: Aceite  
+**T24 – Treinos Concluídos (Limite Inferior + 1)**
 
----
+* Técnica: Valor de Borda
+* Responsável: Henrique Medeiros
+* Objetivo: Validar primeiro treino registrado.
+* Referência: RF Dashboard
+
+**Entrada**
+
+* 1 treino concluído
+
+**Resultado Esperado**
+Dashboard exibe 1 treino realizado.
+
+**Tipo**
+
+* Aceite
+
 
 # TABELA DE DECISÃO
 
