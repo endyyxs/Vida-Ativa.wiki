@@ -115,7 +115,7 @@ Esta página documenta a rastreabilidade dos testes do sistema "Vida Ativa", div
 * **TF24:** Interromper o carregamento do gráfico de progresso (erro no widget).
 * **TF25:** Enviar lembrete com celular sem permissão de notificação.
 
-**Responsável: Henrique de Medeiros**
+**Responsável: Henrique Medeiros**
 * **TF26:** Disparar múltiplos lembretes seguidos simulando spam.
 * **TF27:** Lembrete falha ao tentar puxar os dados do nome do usuário.
 * **TF28:** Teste de carga com 500 conexões (Garantir resposta < 5s).
