@@ -1,11 +1,12 @@
+# Monitoramento: Matriz de Rastreabilidade
+
 Esta página documenta a rastreabilidade dos testes do sistema "Vida Ativa", dividida conforme a contribuição individual de cada membro do grupo para a validação dos requisitos e segurança do software.
 
-----
+---
 
 ### 1. Requisitos do Sistema (R) e Modos de Falha (F)
 
 **Requisitos (R):**
-
 * **R1:** Cadastro de perfis (Idoso, Familiar, Profissional) e vinculação (RF01 a RF03).
 * **R2:** Avaliação inicial obrigatória e classificação de perfil (RN01, RN02).
 * **R3:** Cadastro de exercícios garantindo dados de segurança (RN-A01).
@@ -17,23 +18,23 @@ Esta página documenta a rastreabilidade dos testes do sistema "Vida Ativa", div
 * **R9:** Envio de lembretes e notificações de treino (RF15).
 * **R10:** Requisitos de Qualidade (Tempo de resposta < 3s e usabilidade) (Plano de Qualidade).
 
-**Modos de Falha (F):**
-
-* **F1:** Falha de validação e integridade nos cadastros e vínculos.
-* **F2:** Tentativa de burla ou travamento na avaliação inicial obrigatória.
-* **F3:** Ausência de dados cruciais (descrição, nível) no cadastro de exercícios.
-* **F4:** Criação de rotina de treinos violando a janela de 10 a 30 minutos.
-* **F5:** Sugestão perigosa de exercícios cruzando contraindicação com o perfil do idoso.
-* **F6:** Perda de dados no registro do treino devido a instabilidade de rede ou banco.
-* **F7:** Envio de dados inválidos (texto, números, vazio) no feedback de dificuldade.
-* **F8:** Inconsistência ou timeout na renderização do painel de histórico do familiar.
-* **F9:** Falha no gatilho ou bloqueio local de notificações/lembretes de treino.
-* **F10:** Lentidão do sistema (Load > 3s) ou falha de usabilidade em cliques e acessibilidade.
+**Modos de Falha Detalhados (F1.1 a F10.3):**
+* **F1 (Cadastros):** F1.1 (CPF inválido) | F1.2 (Idoso inexistente) | F1.3 (E-mail duplicado)
+* **F2 (Avaliação):** F2.1 (Acesso sem avaliação) | F2.2 (Fechar app no meio) | F2.3 (Sem aceite médico)
+* **F3 (Exercícios):** F3.1 (Campo Nome em branco) | F3.2 (Descrição em branco) | F3.3 (Sem nível de dificuldade)
+* **F4 (Rotinas):** F4.1 (Rotina < 10 min) | F4.2 (Rotina > 30 min) | F4.3 (Rotina vazia)
+* **F5 (Contraindicações):** F5.1 (Limitação alterada/revogada) | F5.2 (Perfil sedentário com treino avançado) | F5.3 (Perfil inativado)
+* **F6 (Rede e Banco):** F6.1 (Modo avião/offline) | F6.2 (Fechar app ao salvar) | F6.3 (Queda de banco)
+* **F7 (Feedback):** F7.1 (Feedback vazio) | F7.2 (Texto livre inserido) | F7.3 (Injeção de número)
+* **F8 (Painel/Histórico):** F8.1 (Acesso simultâneo) | F8.2 (Sem treinos/Empty state) | F8.3 (Erro no gráfico)
+* **F9 (Notificações):** F9.1 (Sem permissão de push) | F9.2 (Spam de múltiplos disparos) | F9.3 (Erro ao puxar dados do usuário)
+* **F10 (Performance/Usabilidade):** F10.1 (Carga > 500 conexões) | F10.2 (Zoom 150%/Tela reduzida) | F10.3 (Timeout com vídeo pesado)
 
 ---
 
 ### 2. Testes de Aceite (T1 a T30)
 
+**Responsável: Brenda Leal**
 * **T1:** Cadastrar Idoso com todos os dados obrigatórios com sucesso.
 * **T2:** Cadastrar Familiar e vincular ao CPF de um Idoso existente.
 * **T3:** Cadastrar Profissional de Saúde com CRM/CREF válido.
@@ -41,12 +42,13 @@ Esta página documenta a rastreabilidade dos testes do sistema "Vida Ativa", div
 * **T5:** Responder avaliação inicial e receber classificação "Ativo Leve".
 
 **Responsável: Douglas Simões**
-
 * **T6:** Responder avaliação inicial e receber classificação "Ativo Moderado".
 * **T7:** Cadastrar novo exercício preenchendo todos os dados corretamente.
 * **T8:** Editar a descrição de um exercício já existente no banco de dados.
 * **T9:** Cadastrar exercício marcando a opção "Sem contraindicações".
 * **T10:** Criar e salvar uma rotina com exatos 10 minutos de duração.
+
+**Responsável: Enã Araújo**
 * **T11:** Criar e salvar uma rotina com exatos 20 minutos de duração.
 * **T12:** Criar e salvar uma rotina com exatos 30 minutos de duração.
 * **T13:** Acessar sistema como Sedentário e visualizar rotinas condizentes.
@@ -54,14 +56,13 @@ Esta página documenta a rastreabilidade dos testes do sistema "Vida Ativa", div
 * **T15:** Profissional disponibiliza rotina e o Idoso recebe no mesmo instante.
 
 **Responsável: Eduardo Lopes**
-
 * **T16:** Idoso conclui treino e o sistema registra data e status no banco.
 * **T17:** Familiar registra conclusão de treino em nome do Idoso.
 * **T18:** Histórico exibe ordenação correta das últimas atividades realizadas.
 * **T19:** Selecionar feedback "Fácil" e registrar com sucesso.
 * **T20:** Selecionar feedback "Moderado" e registrar com sucesso.
 
-
+**Responsável: Eduardo Luciano**
 * **T21:** Selecionar feedback "Difícil" e registrar com sucesso.
 * **T22:** Painel do familiar atualiza dias ativos ao abrir a tela.
 * **T23:** Painel do familiar atualiza tempo total de atividade na semana.
@@ -69,7 +70,6 @@ Esta página documenta a rastreabilidade dos testes do sistema "Vida Ativa", div
 * **T25:** Sistema envia notificação push às 08h00 para treino matinal agendado.
 
 **Responsável: Henrique de Medeiros**
-
 * **T26:** Sistema exibe lembrete interno ao abrir o aplicativo.
 * **T27:** Familiar recebe notificação de que o idoso concluiu o treino do dia.
 * **T28:** Tempo de carregamento da Home Page inferior a 3 segundos.
@@ -80,6 +80,7 @@ Esta página documenta a rastreabilidade dos testes do sistema "Vida Ativa", div
 
 ### 3. Testes de Controle de Falha (TF1 a TF30)
 
+**Responsável: Brenda Leal**
 * **TF1:** Tentar cadastrar Idoso informando CPF inválido.
 * **TF2:** Tentar vincular Familiar a um Idoso inexistente.
 * **TF3:** Tentar cadastrar dois Profissionais de saúde com o mesmo e-mail.
@@ -87,12 +88,13 @@ Esta página documenta a rastreabilidade dos testes do sistema "Vida Ativa", div
 * **TF5:** Fechar o aplicativo no meio da avaliação inicial (não salva estado).
 
 **Responsável: Douglas Simões**
-
 * **TF6:** Tentar enviar avaliação inicial sem aceitar o aviso médico.
 * **TF7:** Salvar exercício deixando o campo "Nome" em branco.
 * **TF8:** Salvar exercício deixando a "Descrição de execução" em branco.
 * **TF9:** Salvar exercício sem definir "Nível de dificuldade".
 * **TF10:** Tentar salvar rotina de treino com 9 minutos.
+
+**Responsável: Enã Araújo**
 * **TF11:** Tentar salvar rotina de treino com 31 minutos.
 * **TF12:** Tentar salvar rotina de treino sem nenhum exercício.
 * **TF13:** Alterar limitação médica do Idoso para testar revogação de rotina.
@@ -100,14 +102,13 @@ Esta página documenta a rastreabilidade dos testes do sistema "Vida Ativa", div
 * **TF15:** Atribuir uma rotina a um perfil que foi inativado.
 
 **Responsável: Eduardo Lopes**
-
 * **TF16:** Tentar registrar treino com celular em Modo Avião (cache offline).
 * **TF17:** Fechar o aplicativo imediatamente após clicar em "Salvar Treino".
 * **TF18:** Simular queda do banco de dados na hora de salvar o treino.
 * **TF19:** Tentar enviar feedback de dificuldade vazio.
 * **TF20:** Tentar enviar texto livre no feedback.
 
-
+**Responsável: Eduardo Luciano**
 * **TF21:** Interceptor requisição e enviar número no feedback de dificuldade.
 * **TF22:** Dois familiares acessando o painel do mesmo idoso simultaneamente.
 * **TF23:** Acessar histórico de um idoso que nunca treinou (empty state).
@@ -115,7 +116,6 @@ Esta página documenta a rastreabilidade dos testes do sistema "Vida Ativa", div
 * **TF25:** Enviar lembrete com celular sem permissão de notificação.
 
 **Responsável: Henrique de Medeiros**
-
 * **TF26:** Disparar múltiplos lembretes seguidos simulando spam.
 * **TF27:** Lembrete falha ao tentar puxar os dados do nome do usuário.
 * **TF28:** Teste de carga com 500 conexões (Garantir resposta < 5s).
@@ -126,67 +126,63 @@ Esta página documenta a rastreabilidade dos testes do sistema "Vida Ativa", div
 
 ### 4. Matriz de Rastreabilidade
 
-# Matriz de Rastreabilidade
-
-Esta página documenta a rastreabilidade dos testes do sistema "Vida Ativa", dividida conforme a contribuição individual de cada membro do grupo para a validação dos requisitos e segurança do software.
-
 | Teste | Responsável | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 | R9 | R10 | F1.1 | F1.2 | F1.3 | F2.1 | F2.2 | F2.3 | F3.1 | F3.2 | F3.3 | F4.1 | F4.2 | F4.3 | F5.1 | F5.2 | F5.3 | F6.1 | F6.2 | F6.3 | F7.1 | F7.2 | F7.3 | F8.1 | F8.2 | F8.3 | F9.1 | F9.2 | F9.3 | F10.1 | F10.2 | F10.3 |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **T1** | Douglas S. | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **T2** | Douglas S. | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **T3** | Douglas S. | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **T4** | Douglas S. | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **T5** | Douglas S. | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **T1** | Brenda Leal | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **T2** | Brenda Leal | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **T3** | Brenda Leal | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **T4** | Brenda Leal | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **T5** | Brenda Leal | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | **T6** | Douglas S. | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | **T7** | Douglas S. | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | **T8** | Douglas S. | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | **T9** | Douglas S. | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **T10** | Douglas S. | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **T11** | Douglas S. | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **T12** | Douglas S. | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **T13** | Douglas S. | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **T14** | Douglas S. | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **T15** | Douglas S. | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **T10** | Douglas S. | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **T11** | Enã Araújo | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **T12** | Enã Araújo | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **T13** | Enã Araújo | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **T14** | Enã Araújo | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **T15** | Enã Araújo | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | **T16** | Eduardo Lopes | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | **T17** | Eduardo Lopes | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | **T18** | Eduardo Lopes | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | **T19** | Eduardo Lopes | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | **T20** | Eduardo Lopes | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **T21** | Eduardo Lopes | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **T22** | Eduardo Lopes | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **T23** | Eduardo Lopes | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **T24** | Eduardo Lopes | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **T25** | Eduardo Lopes | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **T21** | Eduardo Luciano | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **T22** | Eduardo Luciano | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **T23** | Eduardo Luciano | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **T24** | Eduardo Luciano | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **T25** | Eduardo Luciano | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | **T26** | Henrique M. | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | **T27** | Henrique M. | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | **T28** | Henrique M. | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | **T29** | Henrique M. | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | **T30** | Henrique M. | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **TF1** | Douglas S. | X | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **TF2** | Douglas S. | X | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **TF3** | Douglas S. | X | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **TF4** | Douglas S. | - | X | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **TF5** | Douglas S. | - | X | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **TF1** | Brenda Leal | X | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **TF2** | Brenda Leal | X | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **TF3** | Brenda Leal | X | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **TF4** | Brenda Leal | - | X | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **TF5** | Brenda Leal | - | X | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | **TF6** | Douglas S. | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | **TF7** | Douglas S. | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | **TF8** | Douglas S. | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | **TF9** | Douglas S. | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | **TF10** | Douglas S. | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **TF11** | Douglas S. | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **TF12** | Douglas S. | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **TF13** | Douglas S. | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **TF14** | Douglas S. | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **TF15** | Douglas S. | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **TF16** | Eduardo L. | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **TF17** | Eduardo L. | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - |
-| **TF18** | Eduardo L. | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - |
-| **TF19** | Eduardo L. | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - |
-| **TF20** | Eduardo L. | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - |
-| **TF21** | Eduardo L. | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - |
-| **TF22** | Eduardo L. | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - |
-| **TF23** | Eduardo L. | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - |
-| **TF24** | Eduardo L. | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - |
-| **TF25** | Eduardo L. | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - |
+| **TF11** | Enã Araújo | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **TF12** | Enã Araújo | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **TF13** | Enã Araújo | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **TF14** | Enã Araújo | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **TF15** | Enã Araújo | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **TF16** | Eduardo Lopes | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **TF17** | Eduardo Lopes | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| **TF18** | Eduardo Lopes | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - |
+| **TF19** | Eduardo Lopes | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - |
+| **TF20** | Eduardo Lopes | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - |
+| **TF21** | Eduardo Luciano | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - |
+| **TF22** | Eduardo Luciano | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - |
+| **TF23** | Eduardo Luciano | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - |
+| **TF24** | Eduardo Luciano | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - |
+| **TF25** | Eduardo Luciano | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - |
 | **TF26** | Henrique M. | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - | - |
 | **TF27** | Henrique M. | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - | - |
 | **TF28** | Henrique M. | - | - | - | - | - | - | - | - | - | X | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | X | - | - |
