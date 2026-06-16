@@ -28,9 +28,9 @@ Endpoint:  `POST /API/exercicios`
   "video_url": "[https://youtube.comexemplo](https://youtube.com/)"
 }
 
-# Resultado esperado: Exercício atualizado/cadastrado com sucesso no banco Neon.
+Resultado esperado: Exercício atualizado/cadastrado com sucesso no banco Neon.
 
-#### CT02 - Partição P1: Campo Obrigatório em Branco (Falha)
+CT02 - Partição P1: Campo Obrigatório em Branco (Falha)
 ```json
 {
   "nome": "",
@@ -40,9 +40,9 @@ Endpoint:  `POST /API/exercicios`
   "video_url": ""
 }
 
-# Resultado esperado: O sistema bloqueia o salvamento e exige as informações obrigatórias.
+Resultado esperado: O sistema bloqueia o salvamento e exige as informações obrigatórias.
 
-#### CT03 - Partição P2: Valor de Escolha Inválido via Requisição Directa (Falha de API)
+CT03 - Partição P2: Valor de Escolha Inválido via Requisição Directa (Falha de API)
 ```json
 {
   "nome": "Desenvolvimento de Ombros",
