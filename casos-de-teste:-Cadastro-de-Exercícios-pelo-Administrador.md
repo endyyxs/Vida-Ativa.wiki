@@ -107,7 +107,7 @@ Body (Request):
 }
 ```
 Testes (Postman - Tests):
-```json
+```
 pm.test("Status code deve ser 200", function () {
     pm.response.to.have.status(200);
 });
@@ -128,7 +128,7 @@ pm.test("Confirmação de sucesso no corpo da resposta", function () {
 }
 ```
 Testes (Postman - Tests):
-```json
+```
 pm.test("Status code deve ser 400", function () {
     pm.response.to.have.status(400);
 });
@@ -149,7 +149,7 @@ pm.test("Validação de obrigatoriedade ativada", function () {
 }
 ```
 Testes (Postman - Tests):
-```json
+```
 pm.test("Status code deve ser 400", function () {
     pm.response.to.have.status(400);
 });
@@ -170,7 +170,7 @@ pm.test("Validação de obrigatoriedade ativada", function () {
 }
 ```
 Testes (Postman - Tests):
-```json
+```
 pm.test("Status code deve ser 400", function () {
     pm.response.to.have.status(400);
 });
@@ -191,7 +191,7 @@ pm.test("Validação de obrigatoriedade ativada", function () {
 }
 ```
 Testes (Postman - Tests):
-```json
+```
 pm.test("Status code deve ser 400", function () {
     pm.response.to.have.status(400);
 });
