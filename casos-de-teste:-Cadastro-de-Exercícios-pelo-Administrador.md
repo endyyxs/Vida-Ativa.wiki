@@ -29,7 +29,7 @@ Endpoint:  `POST /API/exercicios`
 }
 ```
 
-# Resultado esperado: Exercício atualizado/cadastrado com sucesso no banco Neon.
+Resultado esperado: Exercício atualizado/cadastrado com sucesso no banco Neon.
 
 #### CT02 - Partição P1: Campo Obrigatório em Branco (Falha)
 ```json
@@ -40,7 +40,7 @@ Endpoint:  `POST /API/exercicios`
   "contraindicacoes": "",
   "video_url": ""
 }
-
+```
 Resultado esperado: O sistema bloqueia o salvamento e exige as informações obrigatórias.
 
 CT03 - Partição P2: Valor de Escolha Inválido via Requisição Directa (Falha de API)
@@ -52,17 +52,17 @@ CT03 - Partição P2: Valor de Escolha Inválido via Requisição Directa (Falha
   "contraindicacoes": "",
   "video_url": ""
 }
-
-# Resultado esperado: A API intercepta o valor inválido que quebraria as restrições do banco de dados e recusa a requisição.
+```
+Resultado esperado: A API intercepta o valor inválido que quebraria as restrições do banco de dados e recusa a requisição.
 
 ## 2. Documentação da API
 Endpoint: Cadastro de Exercício POST /exercicios/
 # Descrição: Atualiza os dados de um exercício no sistema. Garante que campos de texto não sejam nulos e que seleções sigam os padrões clínicos estritos da base de dados Neon.
 
-#Requisição
-#Headers: Content-Type: application/json
+Requisição
+Headers: Content-Type: application/json
 
-#Body:
+Body:
 
 ```json
 {
@@ -72,7 +72,7 @@ Endpoint: Cadastro de Exercício POST /exercicios/
   "contraindicacoes": "string",
   "video_url": "string"
 }
-
+```
 Respostas
 200 - Sucesso
 
@@ -81,7 +81,7 @@ Respostas
   "status": "sucesso",
   "mensagem": "Exercício Cadastrado com sucesso!"
 }
-
+```
 400 - Requisição Inválida (Campos nulos ou ENUM incorreto)
 
 ```json
@@ -89,14 +89,14 @@ Respostas
   "status": "erro",
   "mensagem": "Erro ao salvar alterações: O campo nome é obrigatório ou o valor fornecido é inválido."
 }
-
+```
 ## 3. Implementação no Postman
-#URL: POST http://localhost:3000/API/exercicios/
+URL: POST http://localhost:3000/API/exercicios/
 
-#Headers: Content-Type = application/json
+Headers: Content-Type = application/json
 
 #Caso de Teste 01 - Sucesso (Dados Válidos)
-#Body (Request):
+Body (Request):
 ```json
 {
   "nome": "Abdominal Supra",
@@ -105,8 +105,8 @@ Respostas
   "contraindicacoes": "Hérnia de disco ativa",
   "video_url": "[https://video.com](https://video.com)"
 }
-
-#Testes (Postman - Tests):
+```
+Testes (Postman - Tests):
 ```json
 pm.test("Status code deve ser 200", function () {
     pm.response.to.have.status(200);
@@ -115,7 +115,7 @@ pm.test("Confirmação de sucesso no corpo da resposta", function () {
     var json = pm.response.json();
     pm.expect(json.mensagem).to.include("sucesso");
 });
-
+```
 #Caso de Teste 02 - Falha (Nome em Branco)
 #Body (Request):
 ```json
@@ -126,7 +126,7 @@ pm.test("Confirmação de sucesso no corpo da resposta", function () {
   "contraindicacoes": "",
   "video_url": ""
 }
-
+```
 Testes (Postman - Tests):
 ```json
 pm.test("Status code deve ser 400", function () {
@@ -136,7 +136,7 @@ pm.test("Validação de obrigatoriedade ativada", function () {
     var json = pm.response.json();
     pm.expect(json.mensagem).to.include("obrigatório");
 });
-
+```
 #Caso de Teste 03 - Falha (Dificulade em Branco)
 #Body (Request):
 ```json
@@ -147,7 +147,7 @@ pm.test("Validação de obrigatoriedade ativada", function () {
   "contraindicacoes": "",
   "video_url": "https://video.com](https://video.com)"
 }
-
+```
 Testes (Postman - Tests):
 ```json
 pm.test("Status code deve ser 400", function () {
@@ -157,7 +157,7 @@ pm.test("Validação de obrigatoriedade ativada", function () {
     var json = pm.response.json();
     pm.expect(json.mensagem).to.include("obrigatório");
 });
-
+```
 #Caso de Teste 04 - Falha (Descrição em Branco)
 #Body (Request):
 ```json
@@ -168,7 +168,7 @@ pm.test("Validação de obrigatoriedade ativada", function () {
   "contraindicacoes": "",
   "video_url": "https://video.com](https://video.com)"
 }
-
+```
 Testes (Postman - Tests):
 ```json
 pm.test("Status code deve ser 400", function () {
@@ -178,7 +178,7 @@ pm.test("Validação de obrigatoriedade ativada", function () {
     var json = pm.response.json();
     pm.expect(json.mensagem).to.include("obrigatório");
 });
-
+```
 #Caso de Teste 05 - Falha (Video em Branco)
 #Body (Request):
 ```json
@@ -189,7 +189,7 @@ pm.test("Validação de obrigatoriedade ativada", function () {
   "contraindicacoes": "",
   "video_url": ""
 }
-
+```
 Testes (Postman - Tests):
 ```json
 pm.test("Status code deve ser 400", function () {
@@ -199,24 +199,24 @@ pm.test("Validação de obrigatoriedade ativada", function () {
     var json = pm.response.json();
     pm.expect(json.mensagem).to.include("obrigatório");
 });
-
+```
 ## 4. Relatório de Execução de Testes (Evidências)
 Ambiente: Local (localhost / Banco Neon)
 
 Data de execução: 15/06/2026
 
 #Resultados por Caso de Teste
-#CT01 (Dados Válidos): Expected 200 | Obtained 200 | Status: APROVADO 
+CT01 (Dados Válidos): Expected 200 | Obtained 200 | Status: APROVADO 
 
-#CT02 (Nome em branco): Expected 400 | Obtained 400 | Status: APROVADO 
+CT02 (Nome em branco): Expected 400 | Obtained 400 | Status: APROVADO 
 
-#CT03 (Dificuldade inválida na API): Expected 400 | Obtained 400 | Status: APROVADO 
+CT03 (Dificuldade inválida na API): Expected 400 | Obtained 400 | Status: APROVADO 
 
-#CT04 (Descrição em branco): Expected 400 | Obtained 400 | Status: APROVADO 
+CT04 (Descrição em branco): Expected 400 | Obtained 400 | Status: APROVADO 
 
-#CT05 (Video inválida na API): Expected 400 | Obtained 400 | Status: APROVADO 
+CT05 (Video inválida na API): Expected 400 | Obtained 400 | Status: APROVADO 
 
-#Resumo Geral
+Resumo Geral
 
 |Total de Testes | Aprovados | Reprovados
 |-- | -- | --
@@ -226,7 +226,7 @@ Data de execução: 15/06/2026
 ## 5. Teste de Interface (Robot)
 A nível de interface, os campos de escolha (<select>) impossibilitam o envio de dados inválidos (como a dificuldade "EXTREMAMENTE_DIFICIL" do caso CT03), blindando o usuário. Logo, o teste foca no comportamento do formulário diante do bloqueio de campos de texto vazios de forma nativa.
 
-## Tabela de Decisão
+Tabela de Decisão
 
 ### Interface: Tela de Cadastro de Exercícios (`http://localhost:5173/admin/exercicios/`)
 
@@ -313,9 +313,9 @@ Entao a interface deve reter o envio impedindo o redirecionamento
 
 E fecha o navegador
     Close Browser
-
+```
 ## 3. Relatório de Execução de Testes
-# Comando de execução utilizado: robot cadastro_exercicio.robot
+Comando de execução utilizado: robot cadastro_exercicio.robot
 
 
 |Item | Valor
