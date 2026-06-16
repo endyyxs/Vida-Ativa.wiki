@@ -27,10 +27,11 @@ Endpoint:  `POST /API/exercicios`
   "contraindicacoes": "Dores agudas nos joelhos",
   "video_url": "[https://youtube.comexemplo](https://youtube.com/)"
 }
+```json
 
-Resultado esperado: Exercício atualizado/cadastrado com sucesso no banco Neon.
+# Resultado esperado: Exercício atualizado/cadastrado com sucesso no banco Neon.
 
-CT02 - Partição P1: Campo Obrigatório em Branco (Falha)
+#### CT02 - Partição P1: Campo Obrigatório em Branco (Falha)
 ```json
 {
   "nome": "",
