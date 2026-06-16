@@ -27,7 +27,7 @@ Endpoint:  `POST /API/exercicios`
   "contraindicacoes": "Dores agudas nos joelhos",
   "video_url": "[https://youtube.comexemplo](https://youtube.com/)"
 }
-json```
+```
 
 # Resultado esperado: Exercício atualizado/cadastrado com sucesso no banco Neon.
 
