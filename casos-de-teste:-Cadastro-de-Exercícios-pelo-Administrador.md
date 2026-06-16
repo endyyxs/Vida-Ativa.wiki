@@ -364,7 +364,7 @@ Comando de execução utilizado: robot cadastro_exercicio.robot
 |Biblioteca | SeleniumLibrary
 |Navegador | Google Chrome
 |Ambiente | Localhost
-|URL | http://localhost:5173/admin/exercicios/novo
+|URL | http://localhost:5173/admin/exercicio/novo
 |Data de execução | 15/06/2026
 
 
@@ -372,8 +372,11 @@ Comando de execução utilizado: robot cadastro_exercicio.robot
 | Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
 | :--- | :--- | :--- | :---: |
 | **CT01 - Cadastro válido** | Redirecionamento para a listagem | Redirecionou com sucesso | **Aprovado**  |
-| **CT02 - Nome em branco** | Retenção do formulário na tela | Formulário retido (HTML5) | **Aprovado**  |
-| **CT03 - Descrição em branco** | Retenção do formulário na tela | Formulário retido (HTML5) | **Aprovado**  |
+| **CT02 - Nome em branco** | Retenção do formulário na tela | Formulário retido | **Aprovado**  |
+| **CT03 - Descrição em branco** | Retenção do formulário na tela | Formulário retido | **Aprovado**  |
+
+<img width="727" height="250" alt="image" src="https://github.com/user-attachments/assets/c65cf3df-ee7f-4449-92d1-cd1a2588d2a8" />
+
 
 ### Resumo dos Resultados (Interface)
 | Total de Testes | Aprovados | Reprovados |
