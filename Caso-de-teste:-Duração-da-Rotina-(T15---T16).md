@@ -393,7 +393,7 @@ Evidencias de testes
 Caso de Teste | Resultado Esperado | Resultado Obtido | Status
 -- | -- | -- | --
 CT01 - Duração Válida (30 min) | Redirecionamento para a listagem | Redirecionou com sucesso | Aprovado 
-CT02 - Duração válida (10 min) | Retenção do formulário na tela | Formulário retido  | Aprovado 
+CT02 - Duração válida (10 min) | Redirecionamento para a listagem | Redirecionou com sucesso  | Aprovado 
 CT03 - Duração Inválida (9 min) | Retenção do formulário na tela | Formulário retido  | Aprovado 
 CT04 - Duração Inválida (31 min) | Retenção do formulário na tela | Formulário retido  | Aprovado 
 
