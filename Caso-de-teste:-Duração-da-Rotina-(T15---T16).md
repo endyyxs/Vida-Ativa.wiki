@@ -113,55 +113,7 @@ URL: POST http://localhost:3000/API/rotinas
 
 Headers: Content-Type = application/json
 
-Caso de Teste 01 - Sucesso (Borda Limite 30 min)
-Body (Request):
-```json
-{
-  "nome": "Rotina Alongamento Moderação",
-  "duracao_total": 30,
-  "perfil_alvo": "SEDENTARIO",
-  "exerciciosIds": [4, 5]
-}
-```
-
-Testes (Postman - Tests):
-
-
-```
-pm.test("Status code deve ser 200", function () {
-    pm.response.to.have.status(200);
-});
-pm.test("Confirmação de sucesso no corpo da resposta", function () {
-    var json = pm.response.json();
-    pm.expect(json.mensagem).to.include("sucesso");
-});
-```
-
-Caso de Teste 02 - Falha (Extrapolou Limite Máximo - 31 min)
-Body (Request):
-
-```json
-{
-  "nome": "Rotina Alongamento Intensa",
-  "duracao_total": 31,
-  "perfil_alvo": "SEDENTARIO",
-  "exerciciosIds": [4, 5]
-}
-```
-
-Testes (Postman - Tests):
-
-```JavaScript
-pm.test("Status code deve ser 400", function () {
-    pm.response.to.have.status(400);
-});
-pm.test("Validação de limite clínico máximo ativada", function () {
-    var json = pm.response.json();
-    pm.expect(json.mensagem).to.include("entre 10 e 30 minutos");
-});
-```
-
-Caso de Teste 03 - Falha (Abaixo do Limite Mínimo - 9 min)
+Caso de Teste 01 - Falha (Abaixo do Limite Mínimo - 9 min)
 
 Body (Request):
 
@@ -185,3 +137,95 @@ pm.test("Validação de limite clínico mínimo ativada", function () {
     pm.expect(json.mensagem).to.include("entre 10 e 30 minutos");
 });
 ``` 
+
+Caso de Teste 02 - Sucesso (Borda Limite 10 min)
+Body (Request):
+```json
+{
+  "nome": "Rotina Alongamento Moderação",
+  "duracao_total": 10,
+  "perfil_alvo": "SEDENTARIO",
+  "exerciciosIds": [4, 5]
+}
+```
+
+Testes (Postman - Tests):
+
+
+```
+pm.test("Status code deve ser 200", function () {
+    pm.response.to.have.status(200);
+});
+pm.test("Confirmação de sucesso no corpo da resposta", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.include("sucesso");
+});
+```
+
+Caso de Teste 03 - Sucesso (Borda Limite 30 min)
+Body (Request):
+```json
+{
+  "nome": "Rotina Alongamento Moderação",
+  "duracao_total": 30,
+  "perfil_alvo": "SEDENTARIO",
+  "exerciciosIds": [4, 5]
+}
+```
+
+Testes (Postman - Tests):
+
+
+```
+pm.test("Status code deve ser 200", function () {
+    pm.response.to.have.status(200);
+});
+pm.test("Confirmação de sucesso no corpo da resposta", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.include("sucesso");
+});
+```
+
+Caso de Teste 04 - Falha (Extrapolou Limite Máximo - 31 min)
+
+Body (Request):
+
+```json
+{
+  "nome": "Rotina Alongamento Intensa",
+  "duracao_total": 31,
+  "perfil_alvo": "SEDENTARIO",
+  "exerciciosIds": [4, 5]
+}
+```
+
+Testes (Postman - Tests):
+
+```JavaScript
+pm.test("Status code deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+pm.test("Validação de limite clínico máximo ativada", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.include("entre 10 e 30 minutos");
+});
+```
+
+## 4. Relatório de Execução de Testes de API (Evidências)
+
+Ambiente: Local (localhost / Banco Neon)
+
+Data de execução: 15/06/2026
+
+Resultados por Caso de Teste
+
+CT01 (Borda Inválida - 9 min): Expected 400 | Obtained 400 | Status: APROVADO 
+
+CT02 (Borda Válida - 10 min): Expected 200 | Obtained 200 | Status: APROVADO 
+
+CT03 (Borda Válida - 30 min): Expected 200 | Obtained 200 | Status: APROVADO 
+
+CT04 (Borda Inválida - 31 min): Expected 400 | Obtained 400 | Status: APROVADO 
+
+
+
