@@ -1,4 +1,4 @@
-# ⏱️ Especificação e Relatório de Testes: Duração da Rotina (T15 / T16)
+# Especificação e Relatório de Testes: Duração da Rotina (T15 / T16)
 
 **Responsável:** Douglas S.  
 **Foco:** RN04 e RN-A02 – Restrição de Segurança Clínica: Validação dos Limites de Tempo para Rotinas de Exercícios de Idosos.
