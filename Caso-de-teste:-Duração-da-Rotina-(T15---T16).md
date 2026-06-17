@@ -136,3 +136,52 @@ pm.test("Confirmação de sucesso no corpo da resposta", function () {
     pm.expect(json.mensagem).to.include("sucesso");
 });
 ```
+
+Caso de Teste 02 - Falha (Extrapolou Limite Máximo - 31 min)
+Body (Request):
+
+```json
+{
+  "nome": "Rotina Alongamento Intensa",
+  "duracao_total": 31,
+  "perfil_alvo": "SEDENTARIO",
+  "exerciciosIds": [4, 5]
+}
+```
+
+Testes (Postman - Tests):
+
+```JavaScript
+pm.test("Status code deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+pm.test("Validação de limite clínico máximo ativada", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.include("entre 10 e 30 minutos");
+});
+```
+
+Caso de Teste 03 - Falha (Abaixo do Limite Mínimo - 9 min)
+
+Body (Request):
+
+```json
+{
+  "nome": "Rotina Alongamento Rápida",
+  "duracao_total": 9,
+  "perfil_alvo": "SEDENTARIO",
+  "exerciciosIds": [4]
+}
+```
+
+Testes (Postman - Tests):
+
+```JavaScript
+pm.test("Status code deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+pm.test("Validação de limite clínico mínimo ativada", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.include("entre 10 e 30 minutos");
+});
+``` 
