@@ -1,3 +1,44 @@
+A análise FMEA foi aplicada com o objetivo de identificar possíveis modos de falha do produto, considerando riscos que possam impactar diretamente a segurança, a saúde e o acompanhamento dos pacientes idosos, desconsiderando aspectos de processo, gestão e operação.
+
+---
+
+# Tabela FMEA
+
+| ID | Função do Sistema | Modo de Falha | Efeito da Falha | Causa Potencial | Severidade | Ocorrência | Detecção | RPN | Ação Recomendada |
+|---|---|---|---|---|---:|---:|---:|---:|---|
+| F1 | Cadastro de exercícios | Exercício incompatível com condição do idoso | Lesão ou agravamento clínico | Falta de validação clínica | 10 | 6 | 4 | 240 | Validar perfil clínico antes da liberação |
+| F2 | Upload de vídeos | Vídeo corrompido ou indisponível | Execução incorreta do exercício | Falha no upload | 8 | 5 | 4 | 160 | Validar formato e reprodução automática |
+| F3 | Registro de execução | Exercício realizado não é salvo | Perda de acompanhamento clínico | Falha no banco de dados | 8 | 5 | 5 | 200 | Teste de persistência e backup |
+| F4 | Sistema de chat | Mensagem não enviada | Falta de orientação ao paciente | Falha de sincronização | 7 | 6 | 5 | 210 | Confirmar entrega e armazenamento |
+| F5 | Controle de acesso | Paciente acessa área restrita | Alteração indevida de dados | Falha de autenticação | 9 | 4 | 3 | 108 | Reforçar permissões |
+| F6 | Login | Idoso não consegue acessar conta | Interrupção do tratamento | Erro de autenticação | 7 | 5 | 4 | 140 | Melhorar validação de login |
+| F7 | Notificações | Lembrete não enviado | Paciente esquece exercício | Falha no sistema de alerta | 6 | 7 | 5 | 210 | Teste automático de notificações |
+| F8 | Imagens ilustrativas | Imagem errada vinculada | Execução incorreta | Erro manual de cadastro | 8 | 4 | 5 | 160 | Revisão automática do conteúdo |
+| F9 | Histórico clínico | Histórico não carregado | Decisão inadequada do profissional | Erro na consulta ao banco | 9 | 4 | 4 | 144 | Teste de recuperação de dados |
+| F10 | Agendamento | Exercício agendado incorretamente | Tratamento comprometido | Falha no calendário | 7 | 5 | 5 | 175 | Validação de agenda |
+| F11 | Tempo de execução | Tempo salvo incorretamente | Avaliação errada do desempenho | Falha de cálculo | 7 | 5 | 4 | 140 | Validar cálculo de tempo |
+| F12 | Cadastro | Exercício duplicado | Confusão para o paciente | Falha de validação | 5 | 6 | 5 | 150 | Impedir duplicidade |
+| F13 | Exclusão | Exercício apagado sem confirmação | Perda de dados | Falta de confirmação | 7 | 4 | 5 | 140 | Adicionar confirmação |
+| F14 | Vínculo profissional | Profissional errado associado | Acompanhamento incorreto | Erro no cadastro | 8 | 4 | 4 | 128 | Validar associação |
+| F15 | Upload de imagem | Imagem não carregada | Falta de orientação visual | Falha no envio | 6 | 5 | 5 | 150 | Testar upload |
+| F16 | Formulário | Campo obrigatório ignorado | Dados incompletos | Falha de validação | 6 | 6 | 4 | 144 | Validar preenchimento |
+| F17 | Recuperação de senha | Senha redefinida incorretamente | Perda de acesso | Falha de autenticação | 7 | 4 | 5 | 140 | Validar redefinição |
+| F18 | Sessão | Logout automático inesperado | Interrupção do uso | Erro de sessão | 5 | 6 | 5 | 150 | Revisar tempo de sessão |
+| F19 | Dados do paciente | Dados exibidos incorretamente | Decisão clínica errada | Falha na consulta | 9 | 4 | 4 | 144 | Confirmar integridade |
+| F20 | Sincronização | Dados diferentes mobile/web | Informação inconsistente | Falha de sincronização | 8 | 5 | 4 | 160 | Validar sincronização |
+| F21 | Ordem dos exercícios | Exercícios fora da sequência | Execução inadequada | Erro de ordenação | 6 | 5 | 5 | 150 | Validar sequência |
+| F22 | Filtro por paciente | Paciente não localizado | Atraso no atendimento | Falha na busca | 5 | 6 | 5 | 150 | Testar filtro |
+| F23 | Busca de exercícios | Pesquisa não funciona | Dificuldade operacional | Erro de indexação | 5 | 5 | 5 | 125 | Corrigir busca |
+| F24 | Performance | Lentidão no carregamento | Abandono do sistema | Excesso de dados | 6 | 7 | 4 | 168 | Otimizar carregamento |
+| F25 | Relatórios | Relatório incompleto | Análise incorreta | Falha na geração | 7 | 5 | 4 | 140 | Validar relatório |
+| F26 | Histórico | Histórico apagado | Perda de acompanhamento | Erro de exclusão | 8 | 4 | 5 | 160 | Criar proteção |
+| F27 | Backup | Backup não realizado | Perda total de dados | Falha automática | 9 | 3 | 5 | 135 | Monitorar backup |
+| F28 | Notificação | Notificação enviada ao paciente errado | Informação indevida | Erro de destinatário | 8 | 4 | 5 | 160 | Validar destinatário |
+| F29 | Chat | Histórico do chat não salvo | Perda de comunicação | Falha no banco | 6 | 5 | 5 | 150 | Persistência do chat |
+| F30 | Cadastro inicial | Paciente cadastrado incorretamente | Tratamento inadequado | Erro humano | 8 | 5 | 4 | 160 | Revisão do cadastro |
+
+---
+
 # Matriz FMEA
 
 ## Alto Risco
