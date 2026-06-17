@@ -220,7 +220,6 @@ Data de execução: 15/06/2026
 Resultados por Caso de Teste
 
 
--- | -- | -- | --
 | CT01 (Borda Inválida - 9 min): Expected 400 | Obtained 400 | Status: APROVADO |
 
 | CT02 (Borda Válida - 10 min): Expected 200 | Obtained 200 | Status: APROVADO |
