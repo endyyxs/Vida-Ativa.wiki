@@ -15,7 +15,7 @@ A regra de negócio exige que toda rotina focada em usuários idosos possua uma 
 | Id	| Descrição	| Valores |
 | :---: | :--- | :---: | :--- |	
 | 1	| Valores menores do que mínimo válido	   | [~0,9] |
-| 2	| Valores válidos			| [10,30] |   
+| 2	| Valores válidos			| [10,30] |
 | 3	| Valores maiores do que máximo válido      |  [31, infinito] |
 
 | ID Borda | Tipo de Limite | Valor Avaliado | Resultado Esperado |
@@ -130,6 +130,7 @@ Body (Request):
 ```
 
 Testes (Postman - Tests):
+
 
 ```
 pm.test("Status code deve ser 200", function () {
