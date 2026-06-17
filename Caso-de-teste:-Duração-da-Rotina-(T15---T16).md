@@ -219,6 +219,8 @@ Data de execução: 15/06/2026
 
 Resultados por Caso de Teste
 
+
+-- | -- | -- | --
 | CT01 (Borda Inválida - 9 min): Expected 400 | Obtained 400 | Status: APROVADO |
 
 | CT02 (Borda Válida - 10 min): Expected 200 | Obtained 200 | Status: APROVADO |
@@ -234,10 +236,12 @@ Total de Testes | Aprovados | Reprovados
 -- | -- | --
 4 | 4 | 0
 
-5. Teste de Interface (Robot Framework)
+
+## 5. Teste de Interface (Robot Framework)
 Na interface do sistema, o input numérico (<input type="number">) utiliza propriedades nativas HTML5 como min="10" e max="30". O teste automatizado simula a inserção de valores inválidos pelas bordas externas para validar que o formulário impeça a submissão de dados inseguros.
 
 Tabela de Decisão
+
 Interface: Tela de Cadastro de Rotinas (http://localhost:5173/admin/rotina/nova)
 
 
@@ -399,6 +403,8 @@ CT04 - Duração Inválida (31 min) | Retenção do formulário na tela | Formul
 
 <img width="737" height="281" alt="image" src="https://github.com/user-attachments/assets/41bfc9e4-759a-49ae-bc18-80d1fcf2df65" />
 
+
+Resumo geral Interface
 
 Total de Testes | Aprovados | Reprovados
 -- | -- | --
