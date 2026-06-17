@@ -12,11 +12,6 @@ Endpoint:  `POST /API/rotinas
 ### Partições e Fronteiras de Limite (BVA)
 A regra de negócio exige que toda rotina focada em usuários idosos possua uma duração total estritamente contida no intervalo de **10 a 30 minutos** para mitigar riscos de lesão ou exaustão física.
 
-| Id	| Descrição	| Valores |
-| :---: | :--- | :---: | :--- |	
-| 1	| Valores menores do que mínimo válido	   | [~0,9] |
-| 2	| Valores válidos			| [10,30] |
-| 3	| Valores maiores do que máximo válido      |  [31, infinito] |
 
 | ID Borda | Tipo de Limite | Valor Avaliado | Resultado Esperado |
 | :---: | :--- | :---: | :--- |
@@ -120,7 +115,7 @@ Headers: Content-Type = application/json
 
 Caso de Teste 01 - Sucesso (Borda Limite 30 min)
 Body (Request):
-``json
+```json
 {
   "nome": "Rotina Alongamento Moderação",
   "duracao_total": 30,
