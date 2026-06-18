@@ -458,25 +458,7 @@ python -m robot testeT35_visual.robot
 
 ### Saída Real do Terminal (Robot Framework)
 
-
-==============================================================================
-testeT35 visual :: Suite de testes de interface para o T35 - Exibicao de Re...
-==============================================================================
-CT01 - T35: Idoso com restricao ve apenas rotinas sem conflito de ...  | FAIL |
-Setup failed:
-Location did not contain '/dashboard' in 15 seconds.
-------------------------------------------------------------------------------
-CT02 - T35: Idoso ATIVO_LEVE sem restricao real ve rotinas do perf... | PASS |
-------------------------------------------------------------------------------
-CT03 - T35: Secao Recomendados e renderizada corretamente no Dashb... | PASS |
-------------------------------------------------------------------------------
-testeT35 visual :: Suite de testes de interface para o T35 - Exibicao de Re... | FAIL |
-3 tests, 2 passed, 1 failed
-==============================================================================
-Output:  d:\Projetos pessoais\vida-Ativa\frontend\tests\T35_restricao_por_condicao\output.xml
-Log:     d:\Projetos pessoais\vida-Ativa\frontend\tests\T35_restricao_por_condicao\log.html
-Report:  d:\Projetos pessoais\vida-Ativa\frontend\tests\T35_restricao_por_condicao\report.html
-
+<img width="664" height="185" alt="image" src="https://github.com/user-attachments/assets/05ed9a87-3d56-4cc9-a799-85d40ada9664" />
 
 ### Resumo dos Resultados — Interface
 
