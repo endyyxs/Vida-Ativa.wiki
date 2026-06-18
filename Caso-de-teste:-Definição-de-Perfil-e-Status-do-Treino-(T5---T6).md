@@ -201,8 +201,6 @@ pm.test("Status code deve ser 400", function () {
 | :---: | :---: | :---: |
 | 4 | 2 | 2 |
 
-[ COLE OS PRINTS DO POSTMAN AQUI ]
-
 ---
 
 ## 5. Teste de Interface (Robot Framework)
