@@ -1,6 +1,6 @@
 # Especificação e Relatório de Testes: Definição de Perfil e Status do Treino (T5 / T6)
 
-**Responsável:** Enã Araújo  
+**Responsável:** Enã de Araújo Teixeira
 **Foco:** RN-A02 e RN05 – Validação de Obrigatoriedade: Partições de dados estritas para classificação de Rotinas e Histórico de Treinos.
 
 ---
