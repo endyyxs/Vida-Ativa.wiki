@@ -365,3 +365,7 @@ logo após o clique no botão de confirmação, permitindo aceitar o alerta ante
 |-----------------|------------|------------|
 | 2 | 1 | 1 |
 ````
+
+# Conclusão
+
+A suíte de testes do **Aceite do Aviso Médico (T10)** validou a regra de negócio referente à obrigatoriedade da concordância com o termo de responsabilidade médica antes do acesso às rotinas de treino. Nos testes de API, todas as validações foram aprovadas, comprovando que o backend aceita apenas requisições com o campo **`aceite`** corretamente preenchido e bloqueia entradas inválidas, garantindo a integridade da regra de negócio. Na interface, o cenário de bloqueio sem aceite foi validado com sucesso, enquanto o cenário de aceite apresentou falha decorrente da exibição de um alerta nativo não previsto na automação, e não por erro funcional da aplicação. Dessa forma, a funcionalidade encontra-se consistente, sendo recomendada apenas a adequação do script automatizado para contemplar o comportamento real do sistema. ---
