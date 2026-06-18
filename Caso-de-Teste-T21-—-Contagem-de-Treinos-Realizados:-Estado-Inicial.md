@@ -148,6 +148,12 @@ Comando de execução utilizado: `robot contagem_treinos_inicial.robot`
 
 **Resposta de Sucesso (Status 200 OK) - *Estado Inicial (Assumido)*:**
 ```json
+{
+  "usuario": "antonio0@yahoo.com",
+  "historico": [],
+  "mensagem": "Nenhum treino realizado ainda."
+}
+```
 []
 ### 3. Implementação no Postman
 URL: GET http://localhost:5173/api/antonio0@yahoo.com/historico
