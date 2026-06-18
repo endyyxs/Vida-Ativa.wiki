@@ -87,6 +87,8 @@ Fazer Login No Sistema
 
 ```
 
+---
+
 ### 3. Relatório de Execução de Testes
 
 Comando de execução utilizado: `robot contagem_treinos_inicial.robot`
@@ -113,3 +115,64 @@ Comando de execução utilizado: `robot contagem_treinos_inicial.robot`
 | Total de Testes | Aprovados | Reprovados |
 | :--- | :--- | :--- |
 | 2 | 2 | 0 |
+
+### 1. Modelagem de Teste de API - Particionamento de Equivalência (EP)
+
+**Endpoint:** `GET /api/{id}/historico`
+
+**Partições de Equivalência - Parâmetros de Rota**
+
+| ID | Partição/Campo | Classe de Entrada Válida (Sucesso) | Classe de Entrada Inválida (Bloqueio / Erro) |
+| :--- | :--- | :--- | :--- |
+| **P1** | ID do Usuário (`{id}`) | E-mail de usuário válido e autenticado (ex: `antonio0@yahoo.com`). | E-mail em formato inválido, usuário não cadastrado, ou ausência do parâmetro. |
+
+**Casos de Teste**
+
+**CT01 - Partição P1: Usuário Sem Histórico de Treinos (Sucesso - Estado Vazio)**
+**URL:** `/api/antonio0@yahoo.com/historico`
+**Resultado esperado:** A API processa a requisição, verifica no banco de dados que não há treinos atrelados a este usuário e devolve uma lista vazia, retornando Status HTTP 200 OK.
+
+**CT02 - Partição P1: Usuário Não Encontrado (Falha)**
+**URL:** `/api/invalido@yahoo.com/historico`
+**Resultado esperado:** A API não localiza o usuário correspondente ao identificador e bloqueia a devolução de dados, retornando Status HTTP 404 Not Found.
+
+---
+
+### 2. Documentação da API
+
+**Endpoint:** Histórico de Atividades `GET /api/{id}/historico`
+
+**Descrição:** Retorna a listagem detalhada de todos os treinos concluídos pelo usuário, alimentando o calendário e a listagem da tela "Meu Progresso". Caso seja um usuário recém-cadastrado, a rota deve devolver uma estrutura vazia correspondente.
+
+**Requisição Headers:** `Accept: application/json`
+
+**Resposta de Sucesso (Status 200 OK) - *Estado Inicial (Assumido)*:**
+```json
+[]
+### 3. Implementação no Postman
+URL: GET http://localhost:5173/api/antonio0@yahoo.com/historico
+
+Headers: Accept = application/json
+
+**Caso de Teste 01** - Sucesso (Histórico Vazio para Novo Usuário)
+Testes (Postman - Tests):
+
+JavaScript
+pm.test("Status code deve ser 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Garantir que a API devolve um array vazio quando não há treinos", function () {
+    var json = pm.response.json();
+    
+    // Valida se a resposta é uma lista e se está vazia
+    pm.expect(json).to.be.an('array').that.is.empty;
+});
+**Caso de Teste 02** - Falha (Usuário Inexistente)
+URL: GET http://localhost:5173/api/invalido@yahoo.com/historico
+Testes (Postman - Tests):
+
+JavaScript
+pm.test("Status code deve ser 404 para usuário inexistente", function () {
+    pm.response.to.have.status(404);
+});
