@@ -116,7 +116,7 @@ Fazer Login No Sistema
 | **CT01 - Aceite válido** | Redirecionamento para a listagem de rotinas de treino. | Execução interrompida por um alerta nativo não previsto na modelagem original. | **Reprovado(erro)** |
 | **CT02 - Aceite inválido (Em branco)** | Retenção do formulário na tela e exibição de alerta de obrigatoriedade. | Retido na tela com erro exibido. | **Aprovado** |
 
-> [Clique aqui para visualizar o Log.html](https://htmlpreview.github.io/?https://github.com/endyyxs/Vida-Ativa/blob/main/teste_de_interface/log.html)
+> [Clique aqui para visualizar o Log.html](https://github.com/endyyxs/Vida-Ativa/blob/main/teste_de_interface/log.html)
 
 **Análise de Falha (CT01)**
 O caso de teste CT01 falhou durante a execução automatizada retornando a exceção UnexpectedAlertPresentException.
