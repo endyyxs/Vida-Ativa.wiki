@@ -1,3 +1,12 @@
+# Especificação e Relatório de Testes: Aceite do Aviso Médico (T10)
+
+**Responsável:** Eduardo Luciano
+**Foco:** Premissas – Aviso informando que o app não substitui orientação médica.
+* **Entrada Válida:** Checkbox de ciência "Aceito" marcado.
+* **Entrada Inválida:** Checkbox desmarcado.
+* **Resultado Esperado (Entrada Inválida):** Acesso às rotinas de treino bloqueado.
+
+---
 ### 1. Teste de Interface (Robot)
 
 A nível de interface, o campo de aceite do aviso médico é um *checkbox*, o que limita a interação a apenas dois estados possíveis (marcado ou desmarcado). Logo, o teste foca em garantir o redirecionamento correto para a área autenticada em caso de aceite, e o bloqueio com exibição de alerta caso o usuário tente prosseguir sem aceitar as premissas.
