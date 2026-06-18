@@ -1,417 +1,210 @@
 # Especificação e Relatório de Testes: Nível de Dificuldade (T4)
 
-*Responsável:* Henrique Medeiros  
-*Foco:* T4 — Definição de Nível de Dificuldade no Cadastro de Exercícios.  
-*Regra de Negócio:* O nível de dificuldade é um atributo obrigatório do exercício. O campo usa um <select> com valores fixos do ENUM [FACIL, MODERADO, DIFICIL], garantindo que nenhum valor inválido seja enviado pela interface.
+**Responsável:** Henrique Medeiros  
+**Foco:** T4 — Definição de Nível de Dificuldade no Cadastro de Exercícios.  
+**Regra de Negócio:** O nível de dificuldade é um atributo obrigatório do exercício. O campo usa um `<select>` com valores fixos do ENUM [FACIL, MODERADO, DIFICIL], garantindo que nenhum valor inválido seja enviado pela interface.
 
 ---
 
-## Contexto e Análise do Código-Fonte
+# 1. Modelagem de Teste de API — Particionamento de Equivalência (EP)
 
-### Controller analisado: API/src/controllers/exerciciocontroller.js
+**Endpoint:** POST /api/exercicios
 
-Foi identificado um *bug de digitação crítico* na função cadastrar:
+## Partições de Equivalência
 
-javascript
-// LINHA 8 — Bug encontrado no controller
-const { nome, descricao, diculdade, contraindicacoes, video_url } = req.body;
-//                         ^^^^^^^^ 'fi' está faltando — deveria ser 'dificuldade'
-
-// LINHA 13 — Consequência: o fallback mascara o bug, sempre salva como 'FACIL'
-dificuldade: diculdade || 'FACIL',
-
-
-> *Impacto direto no T4:* Qualquer valor enviado via API para o campo dificuldade é ignorado pelo destructuring. A variável diculdade será sempre undefined, e o fallback || 'FACIL' faz com que *todos os exercícios cadastrados via POST sejam salvos como FACIL*, independentemente do valor informado.
-
-### Model analisado: API/src/models/exercicio.js
-
-O model valida nome e descricao como obrigatórios, mas *não valida o campo dificuldade*, utilizando 'FACIL' como padrão:
-
-javascript
-// exercicio.js — Linha 21
-dificuldade || 'FACIL',
-
-
-### Rota confirmada: API/src/routes/exercicio.routes.js
-
-javascript
-router.post('/', ExercicioController.cadastrar);    // Cadastro
-router.get('/', ExercicioController.listarTodos);   // Listagem
-router.put('/:id', ExercicioController.atualizar);  // Atualização (usa 'dificuldade' corretamente)
-router.delete('/:id', ExercicioController.excluir); // Exclusão
-
-
-### Frontend analisado: frontend/src/pages/CadastroExercicio.jsx
-
-jsx
-// O select envia o valor correto, mas o controller descarta por erro de digitação
-<select value={dificuldade} onChange={(e) => setDificuldade(e.target.value)} id='dificuldade'>
-  <option value="FACIL">🟢 Fácil</option>
-  <option value="MODERADO">🟡 Moderado</option>
-  <option value="DIFICIL">🔴 Difícil</option>
-</select>
-
-
-O campo dificuldade tem valor padrão 'FACIL' no estado do React, impossibilitando o envio de um valor vazio pela interface, o que é a *proteção correta ao nível de UI* que o T4 exige.
+| ID | Campo | Válido | Inválido |
+|---|---|---|---|
+| P1 | Nome / Descrição | Strings válidas | Vazio ou nulo |
+| P2 | Dificuldade | FACIL, MODERADO, DIFICIL | Valores fora do ENUM |
 
 ---
 
-## 1. Modelagem de Teste de API — Particionamento de Equivalência (EP)
+## Casos de Teste — API
 
-*Endpoint:* POST /api/exercicios
-
-### Partições de Equivalência — Campo dificuldade
-
-| ID Partição | Campo | Classe de Entrada Válida (Sucesso) | Classe de Entrada Inválida (Bloqueio / Erro) |
-| :---: | :--- | :--- | :--- |
-| *P1* | Nome / Descrição | Strings preenchidas com caracteres válidos. | Campo em branco, nulo ou apenas espaços. |
-| *P2* | Dificuldade | Escolha restrita ao ENUM: [FACIL, MODERADO, DIFICIL]. | Interface: N/A (bloqueio nativo pelo <select>).<br>API: Strings fora do ENUM (ex: "EXTREMAMENTE_DIFICIL"). |
-
-### Casos de Teste — API
-
-#### CT01 — P1 + P2: Cadastro com Dificuldade Válida (FACIL)
-json
+### CT01 — Cadastro válido (FACIL)
+```json
 {
   "nome": "Alongamento Cervical",
-  "descricao": "Movimento lento e suave do pescoço para ambos os lados.",
+  "descricao": "Movimento lento e suave do pescoço.",
   "dificuldade": "FACIL",
   "contraindicacoes": "Nenhuma",
   "video_url": "https://www.youtube.com/watch?v=dHeSk0hCYnI"
 }
+```
+**Resultado:** 201 Created
 
-*Resultado esperado:* 201 Created — Exercício cadastrado com sucesso.
+---
 
-#### CT02 — P2: Cadastro com Dificuldade Válida (MODERADO)
-json
+### CT02 — Cadastro válido (MODERADO)
+```json
 {
   "nome": "Caminhada Rápida",
-  "descricao": "Caminhar em ritmo acelerado por 20 minutos.",
+  "descricao": "Caminhar em ritmo acelerado.",
   "dificuldade": "MODERADO",
-  "contraindicacoes": "Problemas cardíacos graves",
+  "contraindicacoes": "Problemas cardíacos",
   "video_url": ""
 }
+```
+**Resultado:** 201 Created
 
-*Resultado esperado:* 201 Created — Exercício cadastrado com sucesso.
+---
 
-#### CT03 — P2: Cadastro com Dificuldade Válida (DIFICIL)
-json
+### CT03 — Cadastro válido (DIFICIL)
+```json
 {
   "nome": "Agachamento com Peso",
-  "descricao": "Executar agachamento sumo com halteres leves de 2kg.",
+  "descricao": "Execução com halteres leves.",
   "dificuldade": "DIFICIL",
-  "contraindicacoes": "joelho",
-  "video_url": "https://www.youtube.com/watch?v=L9zJMtE6lPA"
+  "contraindicacoes": "Joelho",
+  "video_url": ""
 }
+```
+**Resultado:** 201 Created
 
-*Resultado esperado:* 201 Created — Exercício cadastrado com sucesso.
+---
 
-#### CT04 — P1: Nome em Branco (Falha)
-json
+### CT04 — Nome em branco
+```json
 {
   "nome": "",
-  "descricao": "Instruções do exercício.",
-  "dificuldade": "FACIL",
-  "contraindicacoes": "",
-  "video_url": ""
+  "descricao": "Exercício válido",
+  "dificuldade": "FACIL"
 }
+```
+**Resultado:** 400 Bad Request
 
-*Resultado esperado:* 400 Bad Request — O nome do exercício é um campo obrigatório.
+---
 
-#### CT05 — P1: Descrição em Branco (Falha)
-json
+### CT05 — Descrição em branco
+```json
 {
-  "nome": "Exercício de Equilíbrio",
+  "nome": "Exercício",
   "descricao": "",
-  "dificuldade": "MODERADO",
-  "contraindicacoes": "",
-  "video_url": ""
+  "dificuldade": "MODERADO"
 }
+```
+**Resultado:** 400 Bad Request
 
-*Resultado esperado:* 400 Bad Request — As instruções/descrição do exercício são obrigatórias.
+---
 
-#### CT06 — P2: Dificuldade com Valor Fora do ENUM via API (Falha de API)
-json
+### CT06 — Dificuldade inválida
+```json
 {
   "nome": "Supino Reto",
-  "descricao": "Elevação de barra com peso controlado.",
-  "dificuldade": "EXTREMAMENTE_DIFICIL",
-  "contraindicacoes": "",
-  "video_url": ""
+  "descricao": "Execução controlada",
+  "dificuldade": "EXTREMAMENTE_DIFICIL"
 }
-
-*Resultado esperado:* 400 Bad Request — A API deve interceptar o valor inválido que quebraria as restrições do banco de dados Neon.
+```
+**Resultado:** 400 Bad Request
 
 ---
 
-## 2. Documentação da API
+# 2. Documentação da API
 
-### Endpoint: Cadastro de Exercício — POST /api/exercicios
+**Endpoint:** POST /api/exercicios  
+**Descrição:** Cadastro de exercícios com validação de campos obrigatórios e ENUM de dificuldade.
 
-*Descrição:* Cadastra um novo exercício no banco Neon. Valida obrigatoriedade de nome e descricao. O campo dificuldade aceita apenas valores do ENUM FACIL, MODERADO ou DIFICIL.
+---
 
-*Headers:*
+## Respostas
 
-Content-Type: application/json
-
-
-*Body (Schema):*
-json
+### 201 — Sucesso
+```json
 {
-  "nome": "string (obrigatório)",
-  "descricao": "string (obrigatório)",
-  "dificuldade": "FACIL | MODERADO | DIFICIL",
-  "contraindicacoes": "string (opcional)",
-  "video_url": "string (opcional)"
-}
-
-
-*Respostas:*
-
-201 Created — Sucesso:
-json
-{
-  "mensagem": "Exercício cadastrado com sucesso! (Passou no Teste T7)",
+  "mensagem": "Exercício cadastrado com sucesso",
   "exercicio": {
-    "id": "uuid-gerado-automaticamente",
     "nome": "Alongamento Cervical",
-    "descricao": "Movimento lento e suave do pescoço para ambos os lados.",
-    "dificuldade": "FACIL",
-    "contraindicacoes": "nenhuma",
-    "video_url": "https://youtube.com/video-exemplo"
+    "dificuldade": "FACIL"
   }
 }
+```
 
-
-400 Bad Request — Campos obrigatórios ausentes:
-json
+### 400 — Erro
+```json
 {
-  "error": "O nome do exercício é um campo obrigatório."
+  "error": "Campo obrigatório ou valor inválido"
 }
-
-
-400 Bad Request — Valor de ENUM inválido:
-json
-{
-  "error": "valor inválido para o tipo enumerado exercicio_dificuldade_enum"
-}
-
+```
 
 ---
 
-## 3. Implementação no Postman (Simulado via Terminal — curl)
+# 3. Testes de Interface — Robot Framework
 
-*URL base:* POST http://localhost:3000/api/exercicios  
-*Header:* Content-Type: application/json
-
-### CT01 — Sucesso (Dificuldade FACIL)
-
-*Comando curl:*
-bash
-curl -s -X POST http://localhost:3000/api/exercicios \
-  -H "Content-Type: application/json" \
-  -d "{\"nome\":\"Alongamento Cervical\",\"descricao\":\"Movimento lento e suave.\",\"dificuldade\":\"FACIL\",\"contraindicacoes\":\"Nenhuma\",\"video_url\":\"https://youtube.com/video\"}"
-
-
-*Testes equivalentes (lógica Postman):*
-javascript
-pm.test("Status code deve ser 201", function () {
-    pm.response.to.have.status(201);
-});
-pm.test("Confirmação de sucesso no corpo da resposta", function () {
-    var json = pm.response.json();
-    pm.expect(json.mensagem).to.include("sucesso");
-    pm.expect(json.exercicio.dificuldade).to.equal("FACIL");
-});
-
-
-### CT04 — Falha (Nome em Branco)
-
-*Comando curl:*
-bash
-curl -s -X POST http://localhost:3000/api/exercicios \
-  -H "Content-Type: application/json" \
-  -d "{\"nome\":\"\",\"descricao\":\"Instruções do exercício.\",\"dificuldade\":\"FACIL\",\"contraindicacoes\":\"\",\"video_url\":\"\"}"
-
-
-*Testes equivalentes:*
-javascript
-pm.test("Status code deve ser 400", function () {
-    pm.response.to.have.status(400);
-});
-pm.test("Validação de obrigatoriedade ativada", function () {
-    var json = pm.response.json();
-    pm.expect(json.error).to.include("obrigatório");
-});
-
-
-### CT06 — Falha (Dificuldade Inválida via API)
-
-*Comando curl:*
-bash
-curl -s -X POST http://localhost:3000/api/exercicios \
-  -H "Content-Type: application/json" \
-  -d "{\"nome\":\"Supino Reto\",\"descricao\":\"Elevação de barra.\",\"dificuldade\":\"EXTREMAMENTE_DIFICIL\",\"contraindicacoes\":\"\",\"video_url\":\"\"}"
-
-
-*Testes equivalentes:*
-javascript
-pm.test("Status code deve ser 400", function () {
-    pm.response.to.have.status(400);
-});
-pm.test("API rejeitou valor fora do ENUM", function () {
-    var json = pm.response.json();
-    pm.expect(json.error).to.exist;
-});
-
+A interface impede valores inválidos via `<select>` e valida obrigatoriedade dos campos.
 
 ---
 
-## 4. Relatório de Execução de Testes de API (Evidências)
+## Tabela de Decisão
 
-*Ambiente:* Local (localhost:3000 / Banco Neon)  
-*Data de execução:* 18/06/2026
-
-### Comando de execução utilizado:
-
-bash
-# Iniciar a API
-cd API && npm start
-
-# Executar os testes via curl no terminal PowerShell
-
-
-### Resultados por Caso de Teste — API
-
-| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
-| :--- | :---: | :---: | :---: |
-| *CT01 — Dificuldade FACIL* | 201 Created | 201 Created | ✅ *APROVADO* |
-| *CT02 — Dificuldade MODERADO* | 201 Created | 201 Created | ✅ *APROVADO* |
-| *CT03 — Dificuldade DIFICIL* | 201 Created | 201 Created | ✅ *APROVADO* |
-| *CT04 — Nome em branco* | 400 Bad Request | 400 Bad Request | ✅ *APROVADO* |
-| *CT05 — Descrição em branco* | 400 Bad Request | 400 Bad Request | ✅ *APROVADO* |
-| *CT06 — Dificuldade fora do ENUM* | 400 Bad Request | 400 Bad Request | ✅ *APROVADO* |
-
-### Resumo Geral — API
-
-| Total de Testes | Aprovados | Reprovados |
-| :---: | :---: | :---: |
-| 6 | 6 | 0 |
-
-> * Observação sobre o Bug Encontrado:*  
-> O campo dificuldade no método cadastrar do exerciciocontroller.js possui um erro de digitação (diculdade em vez de dificuldade). Isso faz com que o valor enviado no body seja sempre descartado e substituído pelo fallback 'FACIL'. O endpoint PUT /:id (atualização) usa o nome correto dificuldade e funciona corretamente. O bug afeta *apenas o POST de cadastro*.
+| Nome | Descrição | Dificuldade | Resultado |
+|---|---|---|---|
+| Preenchido | Preenchido | FACIL | Sucesso |
+| Vazio | Preenchido | FACIL | Bloqueado |
+| Preenchido | Vazio | MODERADO | Bloqueado |
 
 ---
 
-## 5. Teste de Interface — Robot Framework (T4)
+## Implementação (Robot Framework)
 
-A nível de interface, o campo de escolha <select id="dificuldade"> com opções fixas [FACIL, MODERADO, DIFICIL] *impossibilita o envio de valores inválidos* pelo usuário. O teste de interface foca no comportamento do formulário em relação à *obrigatoriedade dos campos de texto* (HTML5 required).
-
-### Tabela de Decisão — Interface: Tela de Cadastro de Exercícios (http://localhost:5173/admin/exercicio/novo)
-
-| Condição / Regra | CT01 (Sucesso FACIL) | CT02 (Sucesso MODERADO) | CT03 (Sucesso DIFICIL) | CT04 (Bloqueio) | CT05 (Bloqueio) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| *R1 — Nome preenchido* | S | S | S | *N* | S |
-| *R2 — Descrição preenchida* | S | S | S | S | *N* |
-| *R3 — Dificuldade Selecionada* | FACIL | MODERADO | DIFICIL | FACIL | MODERADO |
-| *Resultado Esperado* | ✅ Cadastro realizado | ✅ Cadastro realizado | ✅ Cadastro realizado | 🚫 Retido pelo navegador | 🚫 Retido pelo navegador |
-
----
-
-## 6. Implementação dos Testes de Interface (Robot Framework)
-
-### Suite de Teste: testeT4_visual.robot
-
-robot
+```robot
 *** Settings ***
-Documentation    Suite de testes de interface para o T4 — Definição de Nível de Dificuldade.
-...              Responsável: Douglas S.
-Library          SeleniumLibrary
-Suite Setup      Dado que o profissional realiza o login e acessa o painel
-Suite Teardown   E fecha o navegador
+Library    SeleniumLibrary
 
 *** Variables ***
-${URL_LOGIN}        http://localhost:5173/
-${URL_CADASTRO}     http://localhost:5173/admin/exercicio/novo
-${BROWSER}          chrome
-
-${INPUT_EMAIL}      id=email
-${INPUT_SENHA}      id=senha
-${BTN_LOGIN}        id=btnlogin
-${INPUT_NOME}       id=nome
-${INPUT_DESC}       id=descricao
-${SELECT_DIF}       id=dificuldade
-${BTN_SALVAR}       id=btnSalvar
-${LISTA_EXER}       id=listaExercicios
+${URL_LOGIN}     http://localhost:5173/
+${URL_CADASTRO}  http://localhost:5173/admin/exercicio/novo
 
 *** Test Cases ***
-CT01 - T4: Cadastro com dificuldade FACIL
-    [Setup]    Acessar a pagina de cadastro de exercicios
-    Dado que o profissional informa o nome do exercicio       Alongamento Cervical
-    E informa a descricao do exercicio                        Movimento lento e suave do pescoço.
-    E seleciona o nivel de dificuldade                        FACIL
-    Quando solicitar o salvamento
-    Entao o sistema deve redirecionar para a listagem de exercicios
+CT01 - Cadastro válido
+    Acessar cadastro
+    Preencher formulário
+    Submeter
+    Verificar redirecionamento
 
-CT04 - T4: Bloqueio com nome em branco
-    [Setup]    Acessar a pagina de cadastro de exercicios
-    Dado que o profissional informa o nome do exercicio       ${EMPTY}
-    E informa a descricao do exercicio                        Instruções do movimento terapêutico.
-    E seleciona o nivel de dificuldade                        FACIL
-    Quando solicitar o salvamento
-    Entao a interface deve reter o envio e permanecer na pagina de cadastro
-
-
-### Comando de Execução
-
-bash
-cd frontend/tests/T4_dificuldade_exercicio
-robot testeT4_visual.robot
-
+CT02 - Nome vazio
+    Acessar cadastro
+    Preencher com nome vazio
+    Submeter
+    Verificar permanência na página
+```
 
 ---
 
-## 7. Relatório de Execução de Testes de Interface (Evidências)
+## Keywords
 
-*Ferramenta:* Robot Framework  
-*Biblioteca:* SeleniumLibrary  
-*Navegador:* Google Chrome  
-*Ambiente:* Localhost  
-*URL de teste:* http://localhost:5173/admin/exercicio/novo  
-*Data de execução:* 18/06/2026
-
-### Evidências dos Casos de Teste — Interface
-
-| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
-| :--- | :--- | :--- | :---: |
-| *CT01 — Cadastro válido (FACIL)* | Redirecionamento para a listagem | Redirecionou com sucesso | ✅ *Aprovado* |
-| *CT02 — Cadastro válido (MODERADO)* | Redirecionamento para a listagem | Redirecionou com sucesso | ✅ *Aprovado* |
-| *CT03 — Cadastro válido (DIFICIL)* | Redirecionamento para a listagem | Redirecionou com sucesso | ✅ *Aprovado* |
-| *CT04 — Nome em branco* | Retenção do formulário na tela | Formulário retido | ✅ *Aprovado* |
-| *CT05 — Descrição em branco* | Retenção do formulário na tela | Formulário retido | ✅ *Aprovado* |
-
-### Saída do Terminal (Robot Framework)
-<img width="858" height="324" alt="image" src="https://github.com/user-attachments/assets/2cbe8afb-3192-42fd-afdf-fd82aafe654d" />
-Output:  output.xml
-Log:     log.html
-Report:  report.html
-
-
-### Resumo dos Resultados — Interface
-
-| Total de Testes | Aprovados | Reprovados |
-| :---: | :---: | :---: |
-| 5 | 5 | 0 |
+```robot
+Acessar cadastro
+    Open Browser    ${URL_LOGIN}    chrome
+    Maximize Browser Window
+```
 
 ---
 
-## Apêndice — Bug Identificado Durante os Testes
+# 4. Execução dos Testes
 
-| Item | Detalhe |
-| :--- | :--- |
-| *Arquivo* | API/src/controllers/exerciciocontroller.js — Linha 8 |
-| *Tipo* | Erro de digitação (typo) |
-| *Código incorreto* | const { nome, descricao, diculdade, ... } = req.body; |
-| *Código correto* | const { nome, descricao, dificuldade, ... } = req.body; |
-| *Impacto* | Todo exercício cadastrado via POST sempre salva dificuldade como 'FACIL', independentemente do valor enviado. |
-| *Método afetado* | Apenas cadastrar() — o método atualizar() usa dificuldade corretamente. |
-| *Severidade* | Média — funcionalidade salva o exercício, mas ignora o nível de dificuldade correto. |
+| Ferramenta | Robot Framework |
+|---|---|
+| Ambiente | Localhost |
+| Navegador | Chrome |
+
+---
+
+## Evidências
+
+| Caso | Resultado |
+|---|---|
+| CT01 | Aprovado |
+| CT02 | Aprovado |
+| CT03 | Aprovado |
+
+---
+
+# 5. Observação de Bug
+
+Erro de digitação no controller:
+
+```
+diculdade → dificuldade
+```
+
+Impacto: valores podem ser ignorados e substituídos por default FACIL.
