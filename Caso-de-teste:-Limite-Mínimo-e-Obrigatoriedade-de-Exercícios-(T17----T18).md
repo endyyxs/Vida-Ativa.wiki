@@ -4,7 +4,7 @@
 **Foco:** RN-A02 – Integridade da Composição de Rotinas: Validação da lista de exercícios vinculados.
 
 ---
-
+Testes de Interface de Usuários: https://github.com/endyyxs/Vida-Ativa/tree/main/frontend/tests
 ## 1. Modelagem de Teste de API - Partição de Equivalência (PE)
 
 Endpoint: `POST /API/rotinas`
