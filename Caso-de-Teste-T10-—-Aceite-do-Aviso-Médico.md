@@ -364,7 +364,6 @@ logo após o clique no botão de confirmação, permitindo aceitar o alerta ante
 | Total de Testes | Aprovados | Reprovados |
 |-----------------|------------|------------|
 | 2 | 1 | 1 |
-````
 
 # Conclusão
 
