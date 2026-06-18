@@ -1,1 +1,0 @@
-Esta página reúne as modelagens dos testes de Interface do Usuário, elaboradas com base nas técnicas de teste abordadas no curso para validar o comportamento e a qualidade do sistema.
