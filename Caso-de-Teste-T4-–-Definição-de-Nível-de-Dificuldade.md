@@ -297,7 +297,7 @@ cd API && npm start
 | :---: | :---: | :---: |
 | 6 | 6 | 0 |
 
-> *⚠️ Observação sobre o Bug Encontrado:*  
+> * Observação sobre o Bug Encontrado:*  
 > O campo dificuldade no método cadastrar do exerciciocontroller.js possui um erro de digitação (diculdade em vez de dificuldade). Isso faz com que o valor enviado no body seja sempre descartado e substituído pelo fallback 'FACIL'. O endpoint PUT /:id (atualização) usa o nome correto dificuldade e funciona corretamente. O bug afeta *apenas o POST de cadastro*.
 
 ---
