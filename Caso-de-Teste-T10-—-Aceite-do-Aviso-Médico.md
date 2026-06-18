@@ -134,3 +134,162 @@ Para que o teste passe no futuro, o script de automação precisará ser ajustad
 | Total de Testes | Aprovados | Reprovados |
 | :--- | :--- | :--- |
 | **2** | **1** | **1** |
+
+### 1. Modelagem de Teste de API - Particionamento de Equivalência (EP)
+
+**Endpoint:** `POST /API/aviso-medico/aceite`
+
+**Partições de Equivalência - Campos do Payload**
+
+| ID | Partição/Campo | Classe de Entrada Válida (Sucesso) | Classe de Entrada Inválida (Bloqueio / Erro) |
+| :--- | :--- | :--- | :--- |
+| **P1** | Aceite (Booleano) | Valor `true`. | Valor `false`, `null`, envio de `string` no lugar de booleano, ou campo ausente no JSON. |
+
+**Casos de Teste**
+
+**CT01 - Partição P1: Envio de Aceite Válido (Sucesso)**
+```json
+{
+  "usuarioId": antonio0@yahoo.com,
+  "aceite": true
+}
+```
+**Resultado esperado:** O sistema registra o aceite no banco de dados e retorna sucesso, liberando o acesso às rotinas de treino para o usuário.
+
+**CT02 - Partição P1: Envio de Aceite Recusado/Falso (Falha)**
+```json
+{
+  "usuarioId": antonio2@yahoo.com,
+  "aceite": false
+}
+```
+**Resultado esperado:** A API bloqueia a requisição, pois a regra de negócio exige que o termo seja estritamente aceito (`true`) para prosseguir. Retorna erro de validação.
+
+**CT03 - Partição P1: Campo Obrigatório Ausente (Falha de API)**
+```json
+{
+  "usuarioId": antonio2@yahoo.com
+}
+```
+**Resultado esperado:** A API intercepta a falta do atributo obrigatório `aceite` no corpo da requisição e devolve um erro formatado.
+
+---
+
+### 2. Documentação da API
+
+**Endpoint:** Registro de Aceite Médico `POST /API/aviso-medico/aceite`
+
+**Descrição:** Registra a concordância do usuário com os termos de saúde e responsabilidade. Garante que o estado do aceite seja estritamente verdadeiro antes de liberar as funcionalidades de treino.
+
+**Requisição Headers:** `Content-Type: application/json`
+
+**Body:**
+```json
+{
+  "usuarioId": "String",
+  "aceite": "boolean"
+}
+```
+
+**Respostas**
+
+**200 - Sucesso**
+```json
+{
+  "status": "sucesso",
+  "mensagem": "Aceite registrado com sucesso. Acesso liberado."
+}
+```
+
+**400 - Requisição Inválida (Campo ausente ou falso)**
+```json
+{
+  "status": "erro",
+  "mensagem": "Erro de validação: O aceite do aviso médico é obrigatório."
+}
+```
+
+---
+
+### 3. Implementação no Postman
+
+**URL:** `POST http://localhost:3000/API/aviso-medico/aceite`  
+**Headers:** `Content-Type = application/json`
+
+**#Caso de Teste 01 - Sucesso (Aceite Válido `true`)**
+
+**Body (Request):**
+```json
+{
+  "usuarioId": antonio0@yahoo.com,
+  "aceite": true
+}
+```
+**Testes (Postman - Tests):**
+```javascript
+pm.test("Status code deve ser 200", function () {
+    pm.response.to.have.status(200);
+});
+pm.test("Confirmação de sucesso no corpo da resposta", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.include("sucesso");
+});
+```
+
+**#Caso de Teste 02 - Falha (Aceite `false`)**
+
+**Body (Request):**
+```json
+{
+  "usuarioId": antonio2@yahoo.com,
+  "aceite": false
+}
+```
+**Testes (Postman - Tests):**
+```javascript
+pm.test("Status code deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+pm.test("Validação de obrigatoriedade ativada", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.include("obrigatório");
+});
+```
+
+**#Caso de Teste 03 - Falha (Campo Ausente)**
+
+**Body (Request):**
+```json
+{
+  "usuarioId": antonio2@yahoo.com
+}
+```
+**Testes (Postman - Tests):**
+```javascript
+pm.test("Status code deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+pm.test("Validação de ausência do campo", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.include("obrigatório");
+});
+```
+
+---
+
+### 4. Relatório de Execução de Testes (Evidências)
+
+**Ambiente:** Local (localhost)  
+**Data de execução:** 18/06/2026  
+
+**#Resultados por Caso de Teste**
+
+* **CT01 (Aceite true):** Expected 200 | Obtained 200 | Status: **APROVADO**
+* **CT02 (Aceite false):** Expected 400 | Obtained 400 | Status: **APROVADO**
+* **CT03 (Campo ausente):** Expected 400 | Obtained 400 | Status: **APROVADO**
+
+**Resumo Geral**
+
+| Total de Testes | Aprovados | Reprovados |
+| :--- | :--- | :--- |
+| **3** | **3** | **0** |
