@@ -1,10 +1,11 @@
 # Especificação e Relatório de Testes: Contagem de Treinos Realizados – Estado Inicial (T21)
 
 **Responsável:** Eduardo Luciano
+
 **Foco:** RN07 e RF13 – Estado inicial do painel e validação de conta sem treinos.
-**Pré-condição:** Usuário recém-cadastrado (`antonio0@yahoo.com`) sem histórico de treinos cadastrados, devidamente autenticado.
-**Entrada Válida:** Fluxo de navegação regular da Dashboard para a tela "Meu Progresso".
-**Resultado Esperado:** O sistema deve carregar a Dashboard com os dados clínicos do usuário e, ao acessar o progresso, exibir explicitamente a mensagem informando que nenhum treino foi realizado.
+* **Pré-condição:** Usuário recém-cadastrado (`antonio0@yahoo.com`) sem histórico de treinos cadastrados, devidamente autenticado.
+* **Entrada Válida:** Fluxo de navegação regular da Dashboard para a tela "Meu Progresso".
+* **Resultado Esperado:** O sistema deve carregar a Dashboard com os dados clínicos do usuário e, ao acessar o progresso, exibir explicitamente a mensagem informando que nenhum treino foi realizado.
 
 ---
 
@@ -39,20 +40,16 @@ ${URL_DASHBOARD}         http://localhost:5173/dashboard
 ${URL_PROGRESSO}         http://localhost:5173/historico
 ${NAVEGADOR}             edge
 
-# Usuário: Novo usuário sem histórico de treinos
 ${USER_NOVO}             antonio0@yahoo.com
 ${SENHA_NOVO}            antonio
 
-# Locators - Login
 ${CAMPO_EMAIL}           id=email
 ${CAMPO_SENHA}           id=senha
 ${BOTAO_LOGIN}           id=btnlogin
 
-# Locators - Dashboard e Menu
 ${TITULO_DASHBOARD}      xpath=//h1[contains(text(), 'Painel Vida Ativa')]
 ${LINK_MEU_PROGRESSO}    xpath=//a[@href="/historico" and text()="Meu Progresso"]
 
-# Locators - Tela Meu Progresso (Baseado no HTML fornecido)
 ${MENSAGEM_VAZIA}        xpath=//p[contains(text(), 'Você ainda não realizou nenhum treino')]
 ${BOTAO_VOLTAR_INICIO}   xpath=//*[contains(text(), 'Voltar para o Início')]
 
@@ -68,12 +65,10 @@ CT02: Validar Tela Meu Progresso Vazia Para Novo Usuario
     [Documentation]    Testa se a tela de histórico exibe a mensagem correta de estado vazio.
     Fazer Login No Sistema    ${USER_NOVO}    ${SENHA_NOVO}
     
-    # Aguarda a dashboard carregar e clica no menu "Meu Progresso"
     Wait Until Element Is Visible    ${TITULO_DASHBOARD}      timeout=5s
     Wait Until Element Is Visible    ${LINK_MEU_PROGRESSO}    timeout=5s
     Click Element                    ${LINK_MEU_PROGRESSO}
     
-    # Valida o redirecionamento e o texto do HTML fornecido
     Wait Until Location Is           ${URL_PROGRESSO}         timeout=5s
     Wait Until Element Is Visible    ${MENSAGEM_VAZIA}        timeout=5s
     Wait Until Element Is Visible    ${BOTAO_VOLTAR_INICIO}    timeout=5s
@@ -89,6 +84,7 @@ Fazer Login No Sistema
     Input Text      ${CAMPO_EMAIL}      ${email_usuario}
     Input Text      ${CAMPO_SENHA}      ${senha_usuario}
     Click Button    ${BOTAO_LOGIN}
+
 
 ### 3. Relatório de Execução de Testes
 
