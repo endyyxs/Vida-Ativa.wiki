@@ -76,7 +76,7 @@ json
   "descricao": "Movimento lento e suave do pescoço para ambos os lados.",
   "dificuldade": "FACIL",
   "contraindicacoes": "Nenhuma",
-  "video_url": "https://youtube.com/video-exemplo"
+  "video_url": "https://www.youtube.com/watch?v=dHeSk0hCYnI"
 }
 
 *Resultado esperado:* 201 Created — Exercício cadastrado com sucesso.
