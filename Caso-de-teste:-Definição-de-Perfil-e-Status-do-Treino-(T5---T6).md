@@ -377,7 +377,8 @@ Entao a interface deve reter o envio do log impedindo o redirecionamento
 | **CT03 - Status Válido (T6)** | Redirecionamento para a dashboard | Redirecionou com sucesso | Aprovado |
 | **CT04 - Status Inválido (T6)** | Retenção do formulário na tela | Formulário retido | Aprovado |
 
-[ COLE O PRINT DO TERMINAL DO ROBOT AQUI ]
+<img width="567" height="151" alt="image" src="https://github.com/user-attachments/assets/985da863-7883-42ce-97dc-64b6b92004f9" />
+
 
 **Resumo geral Interface**
 
