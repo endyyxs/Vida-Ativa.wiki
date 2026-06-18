@@ -1,0 +1,97 @@
+# Especificação e Relatório de Testes: Limite Mínimo e Obrigatoriedade de Exercícios (T17 / T18)
+
+**Responsável:** Enã Araújo 
+**Foco:** RN-A02 – Integridade da Composição de Rotinas: Validação da lista de exercícios vinculados.
+
+---
+
+## 1. Modelagem de Teste de API - Partição de Equivalência (PE)
+
+**Endpoint:** `POST /API/rotinas`
+
+### Partições e Fronteiras de Limite
+A regra de negócio exige que uma rotina seja composta por, no mínimo, um exercício. A ausência de exercícios resulta em uma falha de validação de integridade.
+
+| ID Borda | Tipo de Partição | Valor Avaliado (exerciciosIds) | Resultado Esperado |
+| :--- | :--- | :--- | :--- |
+| PE-05 | Partição Válida (Mínimo) | ["ID_EXERCICIO_01"] | Sucesso (201) |
+| PE-06 | Partição Inválida (Vazio) | [] (Lista Vazia) | Erro (400) |
+
+---
+
+## 2. Teste de Interface (Robot Framework)
+
+A automação valida que a interface (React) bloqueia a submissão de rotinas com a lista de exercícios vazia, exibindo a mensagem de erro específica para o usuário.
+
+### Implementação (limite_exercicios.robot)
+
+```robot
+*** Settings ***
+Library SeleniumLibrary
+Suite Setup Dado que o administrador realiza o login e acessa a tela de cadastro de rotinas
+Suite Teardown Fechar o Navegador
+
+*** Test Cases ***
+CT05 - Deve permitir salvar rotina com pelo menos um exercicio (T17)
+Dado que o administrador informa o nome da rotina Treino Minimo
+E informa a duracao total da rotina 15
+E seleciona o primeiro exercicio da lista
+Quando solicitar o salvamento
+Entao o sistema deve redirecionar para a listagem de rotinas
+
+CT06 - Deve reter o salvamento se nenhum exercicio for selecionado (T18)
+Dado que o administrador informa o nome da rotina Treino Vazio
+E informa a duracao total da rotina 15
+# Não selecionamos nenhum checkbox
+Quando solicitar o salvamento
+Entao a interface deve mostrar o alerta de erro "Uma rotina precisa ter pelo menos um exercício vinculado"
+```
+
+---
+
+## 3. Implementação no Postman
+
+### Caso de Teste T17 (Sucesso - Lista com 1 item)
+URL: POST http://localhost:3000/API/rotinas
+Body:
+```json
+{
+  "nome": "Treino Minimo",
+  "duracao_total": 15,
+  "exerciciosIds": ["d05c7856-edeb-4c0a-be7c-e6eb96c28ce8"]
+}
+```
+
+### Caso de Teste T18 (Falha - Lista Vazia)
+URL: POST http://localhost:3000/API/rotinas
+Body:
+```json
+{
+  "nome": "Treino Vazio",
+  "duracao_total": 15,
+  "exerciciosIds": []
+}
+```
+
+---
+
+## 4. Relatório de Execução (Evidências)
+
+**Data de execução:** 18/06/2026
+
+### Resultados por Caso de Teste (Interface)
+
+| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
+| :--- | :--- | :--- | :--- |
+| CT05 (Mínimo 1 Ex.) | Sucesso no cadastro | Rotina criada | PASS |
+| CT06 (0 Ex.) | Mensagem de erro | Alerta exibido | PASS |
+
+### Evidência de Execução
+
+```bash
+2 tests, 2 passed, 0 failed
+```
+
+> [ COLE AQUI O PRINT DA MENSAGEM DE ERRO: "Uma rotina precisa ter pelo menos um exercício vinculado" ]
+
+**Conclusão:** O sistema validou corretamente a integridade da composição de rotinas. O teste CT06 confirmou que a interface impede a submissão de rotinas sem exercícios, protegendo a base de dados contra inconsistências lógicas.
