@@ -262,4 +262,9 @@ robot contagem_treinos_inicial.robot
 | Total de Testes | Aprovados | Reprovados |
 |-----------------|------------|------------|
 | 2 | 2 | 0 |
-````
+
+# Conclusão
+
+A suíte de testes da **Contagem de Treinos Realizados – Estado Inicial (T21)** obteve **100% de aprovação**, validando com sucesso as regras **RN07** e **RF13** tanto na API quanto na interface do sistema. O backend retornou corretamente uma estrutura vazia para usuários sem histórico de treinos e respondeu adequadamente às requisições para usuários inexistentes, assegurando a consistência das informações armazenadas. Na camada de interface, a Dashboard e a tela **"Meu Progresso"** apresentaram corretamente o estado inicial da aplicação, exibindo a mensagem informativa de ausência de treinos realizados. Os resultados demonstram que a funcionalidade está estável, consistente e homologada para usuários recém-cadastrados sem histórico de atividades.
+
+---
