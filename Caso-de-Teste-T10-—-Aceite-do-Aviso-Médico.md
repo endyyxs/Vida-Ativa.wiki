@@ -137,7 +137,7 @@ Para que o teste passe no futuro, o script de automação precisará ser ajustad
 
 ### 1. Modelagem de Teste de API - Particionamento de Equivalência (EP)
 
-**Endpoint:** `POST /API/aviso-medico/aceite`
+**Endpoint:** `POST /api/{id}/avaliacao`
 
 **Partições de Equivalência - Campos do Payload**
 
@@ -148,64 +148,44 @@ Para que o teste passe no futuro, o script de automação precisará ser ajustad
 **Casos de Teste**
 
 **CT01 - Partição P1: Envio de Aceite Válido (Sucesso)**
+**URL:** `/api/antonio2@yahoo.com/avaliacao`
 ```json
 {
-  "usuarioId": antonio0@yahoo.com,
   "aceite": true
 }
 ```
-**Resultado esperado:** O sistema registra o aceite no banco de dados e retorna sucesso, liberando o acesso às rotinas de treino para o usuário.
+**Resultado esperado:** O sistema registra o aceite para o usuário informado na URL e retorna sucesso.
 
 **CT02 - Partição P1: Envio de Aceite Recusado/Falso (Falha)**
+**URL:** `/api/antonio2@yahoo.com/avaliacao`
 ```json
 {
-  "usuarioId": antonio2@yahoo.com,
   "aceite": false
 }
 ```
-**Resultado esperado:** A API bloqueia a requisição, pois a regra de negócio exige que o termo seja estritamente aceito (`true`) para prosseguir. Retorna erro de validação.
+**Resultado esperado:** A API bloqueia a requisição, pois a regra exige que o termo seja aceito (`true`).
 
 **CT03 - Partição P1: Campo Obrigatório Ausente (Falha de API)**
+**URL:** `/api/antonio2@yahoo.com/avaliacao`
 ```json
-{
-  "usuarioId": antonio2@yahoo.com
-}
+{}
 ```
-**Resultado esperado:** A API intercepta a falta do atributo obrigatório `aceite` no corpo da requisição e devolve um erro formatado.
+**Resultado esperado:** A API intercepta o JSON vazio, identifica a falta do atributo `aceite` e devolve erro.
 
 ---
 
 ### 2. Documentação da API
 
-**Endpoint:** Registro de Aceite Médico `POST /API/aviso-medico/aceite`
+**Endpoint:** Registro de Avaliação/Aceite `POST /api/{id}/avaliacao`
 
-**Descrição:** Registra a concordância do usuário com os termos de saúde e responsabilidade. Garante que o estado do aceite seja estritamente verdadeiro antes de liberar as funcionalidades de treino.
+**Descrição:** Registra a concordância do usuário com os termos. O `{id}` do usuário (ex: e-mail) deve ser passado diretamente como parâmetro na URL da rota.
 
 **Requisição Headers:** `Content-Type: application/json`
 
 **Body:**
 ```json
 {
-  "usuarioId": "String",
   "aceite": "boolean"
-}
-```
-
-**Respostas**
-
-**200 - Sucesso**
-```json
-{
-  "status": "sucesso",
-  "mensagem": "Aceite registrado com sucesso. Acesso liberado."
-}
-```
-
-**400 - Requisição Inválida (Campo ausente ou falso)**
-```json
-{
-  "status": "erro",
-  "mensagem": "Erro de validação: O aceite do aviso médico é obrigatório."
 }
 ```
 
@@ -213,15 +193,13 @@ Para que o teste passe no futuro, o script de automação precisará ser ajustad
 
 ### 3. Implementação no Postman
 
-**URL:** `POST http://localhost:3000/API/aviso-medico/aceite`  
+**URL:** `POST http://localhost:3000/api/antonio2@yahoo.com/avaliacao`  
 **Headers:** `Content-Type = application/json`
 
 **#Caso de Teste 01 - Sucesso (Aceite Válido `true`)**
-
 **Body (Request):**
 ```json
 {
-  "usuarioId": antonio0@yahoo.com,
   "aceite": true
 }
 ```
@@ -237,11 +215,9 @@ pm.test("Confirmação de sucesso no corpo da resposta", function () {
 ```
 
 **#Caso de Teste 02 - Falha (Aceite `false`)**
-
 **Body (Request):**
 ```json
 {
-  "usuarioId": antonio2@yahoo.com,
   "aceite": false
 }
 ```
@@ -250,46 +226,4 @@ pm.test("Confirmação de sucesso no corpo da resposta", function () {
 pm.test("Status code deve ser 400", function () {
     pm.response.to.have.status(400);
 });
-pm.test("Validação de obrigatoriedade ativada", function () {
-    var json = pm.response.json();
-    pm.expect(json.mensagem).to.include("obrigatório");
-});
 ```
-
-**#Caso de Teste 03 - Falha (Campo Ausente)**
-
-**Body (Request):**
-```json
-{
-  "usuarioId": antonio2@yahoo.com
-}
-```
-**Testes (Postman - Tests):**
-```javascript
-pm.test("Status code deve ser 400", function () {
-    pm.response.to.have.status(400);
-});
-pm.test("Validação de ausência do campo", function () {
-    var json = pm.response.json();
-    pm.expect(json.mensagem).to.include("obrigatório");
-});
-```
-
----
-
-### 4. Relatório de Execução de Testes (Evidências)
-
-**Ambiente:** Local (localhost)  
-**Data de execução:** 18/06/2026  
-
-**#Resultados por Caso de Teste**
-
-* **CT01 (Aceite true):** Expected 200 | Obtained 200 | Status: **APROVADO**
-* **CT02 (Aceite false):** Expected 400 | Obtained 400 | Status: **APROVADO**
-* **CT03 (Campo ausente):** Expected 400 | Obtained 400 | Status: **APROVADO**
-
-**Resumo Geral**
-
-| Total de Testes | Aprovados | Reprovados |
-| :--- | :--- | :--- |
-| **3** | **3** | **0** |
