@@ -1,24 +1,23 @@
-## Especificação e Relatório de Testes: Questionário Inicial de Avaliação (T7)
+# Especificação e Relatório de Testes: Questionário Inicial de Avaliação (T7)
 
-* **Responsável:** Eduardo Lopes
-* **Foco:** RN01 e US01 – Avaliação inicial obrigatória antes de acessar as rotinas.
+**Responsável:** Eduardo Lopes  
+**Foco:** RN01 e US01 – Avaliação inicial obrigatória antes de acessar as rotinas.
 
 ---
 
-### 1. Modelagem de Teste de API - Particionamento de Equivalência (EP)
+## 1. Modelagem de Teste de API - Particionamento de Equivalência (EP)
 
-**Endpoint:** `POST /api/usuarios/:id/avaliacao`
+Endpoint:  `POST /api/usuarios/:id/avaliacao`
 
-**Partições de Equivalência - Campos do Formulário**
-
+### Partições de Equivalência - Campos do Formulário
 | ID Partição | Campo | Classe de Entrada Válida (Sucesso) | Classe de Entrada Inválida (Bloqueio / Erro) |
-| :--- | :--- | :--- | :--- |
+| :---: | :--- | :--- | :--- |
 | **P1** | Termo Médico | Booleano `true` | Booleano `false` ou campo ausente. |
 | **P2** | Perguntas do Quiz | Array numérico preenchido. Ex: `[3, 4]`. | Array vazio ou valores ausentes. |
 
-**Casos de Teste**
+### Casos de Teste 
 
-**CT01 - Partição P1: Termo Médico Não Aceito (Falha)**
+#### CT01 - Partição P1: Termo Médico Não Aceito (Falha)
 ```json
 {
   "aceitouAvisoMedico": false,
@@ -26,9 +25,10 @@
   "limitacoesFisicas": []
 }
 ```
-> **Resultado esperado:** O sistema bloqueia a submissão e exige o aceite do termo de responsabilidade médica.
 
-**CT02 - Partição P1 e P2: Inserção de Dados Válidos (Sucesso)**
+Resultado esperado: O sistema bloqueia a submissão e exige o aceite do termo de responsabilidade médica.
+
+#### CT02 - Partição P1 e P2: Inserção de Dados Válidos (Sucesso)
 ```json
 {
   "aceitouAvisoMedico": true,
@@ -36,19 +36,18 @@
   "limitacoesFisicas": []
 }
 ```
-> **Resultado esperado:** Avaliação processada com sucesso, perfil clínico definido no banco Neon e acesso às rotinas liberado.
+Resultado esperado: Avaliação processada com sucesso, perfil clínico definido no banco Neon e acesso às rotinas liberado.
 
----
+## 2. Documentação da API
+Endpoint: Avaliação Inicial POST /api/usuarios/:id/avaliacao
 
-### 2. Documentação da API
+# Descrição: Submete as respostas do quiz de saúde de um usuário idoso, aceita o termo médico e define seu perfil clínico. O endpoint intercepta payloads que não possuam o aceite do termo de segurança.
 
-**Endpoint:** Avaliação Inicial `POST /api/usuarios/:id/avaliacao`
+Requisição
+Headers: Content-Type: application/json
 
-**Descrição:** Submete as respostas do quiz de saúde de um usuário idoso, aceita o termo médico e define seu perfil clínico. O endpoint intercepta payloads que não possuam o aceite do termo de segurança.
+Body:
 
-* **Requisição Headers:** `Content-Type: application/json`
-
-**Body:**
 ```json
 {
   "aceitouAvisoMedico": "boolean",
@@ -56,10 +55,9 @@
   "limitacoesFisicas": "array"
 }
 ```
+Respostas
+200 - Sucesso
 
-**Respostas**
-
-* **200 - Sucesso**
 ```json
 {
   "mensagem": "Avaliação processada com sucesso!",
@@ -70,115 +68,93 @@
   }
 }
 ```
+400 - Requisição Inválida (Termo não aceito)
 
-* **400 - Requisição Inválida (Termo não aceito)**
 ```json
 {
   "error": "É obrigatório aceitar o aviso de responsabilidade médica para prosseguir."
 }
 ```
 
----
+## 3. Implementação no Postman
+URL: POST http://localhost:3000/api/usuarios/:id/avaliacao
 
-### 3. Implementação dos Testes de API (Robot Framework)
+Headers: Content-Type = application/json
 
-**Suite de Teste:** `api_avaliacao_inicial.robot`
-
-```robot
-*** Settings ***
-Library         RequestsLibrary
-Library         Collections
-
-Suite Setup     Criar Sessao API
-Suite Teardown  Delete All Sessions
-
-*** Variables ***
-${BASE_URL}         http://localhost:3000/api
-${USUARIO_ID}       ${EMPTY}
-${EMAIL_TESTE}      t7.teste@vidaativa.com
-${SENHA_TESTE}      123456789
-
-*** Test Cases ***
-CT01 - T7: Deve retornar erro 400 ao submeter avaliacao sem aceitar o termo medico
-    [Documentation]    RN01 / US01 — Entrada Inválida: Aviso médico não aceito.
-    ${respostas}=       Create List    ${3}    ${4}
-    ${limitacoes}=      Create List
-    ${body}=    Create Dictionary    aceitouAvisoMedico=${False}    respostas=${respostas}    limitacoesFisicas=${limitacoes}
-    ${response}=    POST On Session    vidaativa    /usuarios/${USUARIO_ID}/avaliacao    json=${body}    expected_status=400
-    Dictionary Should Contain Key    ${response.json()}    error
-
-CT02 - T7: Deve processar a avaliacao com sucesso com todas as perguntas respondidas
-    [Documentation]    RN01 / US01 — Entrada Válida: Todas as perguntas respondidas e termo aceito.
-    ${respostas}=       Create List    ${3}    ${4}
-    ${limitacoes}=      Create List
-    ${body}=    Create Dictionary    aceitouAvisoMedico=${True}    respostas=${respostas}    limitacoesFisicas=${limitacoes}
-    ${response}=    POST On Session    vidaativa    /usuarios/${USUARIO_ID}/avaliacao    json=${body}    expected_status=200
-    Dictionary Should Contain Key    ${response.json()}    perfil
-
-*** Keywords ***
-Criar Sessao API
-    Create Session    vidaativa    ${BASE_URL}    verify=${False}
-    ${login_body}=    Create Dictionary    email=${EMAIL_TESTE}    senha=${SENHA_TESTE}
-    ${login_resp}=    POST On Session    vidaativa    /usuarios/login    json=${login_body}    expected_status=200
-    ${usuario}=    Get From Dictionary    ${login_resp.json()}    usuario
-    ${id}=         Get From Dictionary    ${usuario}              id
-    Set Suite Variable    ${USUARIO_ID}    ${id}
+#Caso de Teste 01 - Falha (Termo não aceito)
+Body (Request):
+```json
+{
+  "aceitouAvisoMedico": false,
+  "respostas": [3, 4],
+  "limitacoesFisicas": []
+}
+```
+Testes (Postman - Tests):
+```javascript
+pm.test("Status code deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+pm.test("Validação de obrigatoriedade ativada", function () {
+    var json = pm.response.json();
+    pm.expect(json.error).to.include("obrigatório");
+});
 ```
 
----
-
-### 4. Relatório de Execução de Testes de API (Evidências)
-
-* **Ambiente:** Local (localhost / Banco Neon)
-* **Data de execução:** 17/06/2026
-
-**Resultados por Caso de Teste**
-
-| Caso de Teste | Expected | Obtained | Status |
-| :--- | :--- | :--- | :--- |
-| **CT01 (Termo Não Aceito)** | 400 | 400 | **APROVADO** |
-| **CT02 (Dados Válidos)** | 200 | 200 | **APROVADO** |
-
-**Resumo Geral**
-
-| Total de Testes | Aprovados | Reprovados |
-| :--- | :--- | :--- |
-| 2 | 2 | 0 |
-
-**Saída do Terminal (API)**
-```text
-==============================================================================
-Api Avaliacao Inicial
-==============================================================================
-CT01 - T7: Deve retornar erro 400 ao submeter avaliacao sem aceita... | PASS |
-------------------------------------------------------------------------------
-CT02 - T7: Deve processar a avaliacao com sucesso com todas as per... | PASS |
-------------------------------------------------------------------------------
-Api Avaliacao Inicial                                                 | PASS |
-2 tests, 2 passed, 0 failed
-==============================================================================
+#Caso de Teste 02 - Sucesso (Dados Válidos)
+Body (Request):
+```json
+{
+  "aceitouAvisoMedico": true,
+  "respostas": [3, 4],
+  "limitacoesFisicas": []
+}
+```
+Testes (Postman - Tests):
+```javascript
+pm.test("Status code deve ser 200", function () {
+    pm.response.to.have.status(200);
+});
+pm.test("Confirmação de perfil clínico gerado", function () {
+    var json = pm.response.json();
+    pm.expect(json).to.have.property("perfil");
+});
 ```
 
----
+## 4. Relatório de Execução de Testes de API (Evidências)
+Ambiente: Local (localhost / Banco Neon)
 
-### 5. Teste de Interface (Robot)
+Data de execução: 17/06/2026
 
+#Resultados por Caso de Teste
+CT01 (Termo Não Aceito): Expected 400 | Obtained 400 | Status: APROVADO 
+
+CT02 (Dados Válidos): Expected 200 | Obtained 200 | Status: APROVADO 
+
+Resumo Geral
+
+|Total de Testes | Aprovados | Reprovados
+|-- | -- | --
+|2 | 2 | 0
+
+## 5. Teste de Interface (Robot)
 A nível de interface, validamos se o bloqueio nativo do backend reflete corretamente na exibição da mensagem de erro na tela ao tentar submeter o formulário sem o aceite médico, bem como o correto redirecionamento quando tudo está válido.
 
-**Tabela de Decisão**
+Tabela de Decisão
 
-* **Interface:** Tela de Avaliação Inicial (`http://localhost:5173/quiz`)
+### Interface: Tela de Avaliação Inicial (`http://localhost:5173/quiz`)
 
 | Condição / Regra | CT01 (Bloqueio) | CT02 (Sucesso) |
-| :--- | :--- | :--- |
+| :--- | :---: | :---: |
 | **R1 - Termo médico marcado** | N | S |
 | **R2 - Perguntas respondidas** | S | S |
 | **Resultado Esperado** | Exibe erro e barra submissão | Avaliação concluída com redirecionamento |
 
-#### Implementação dos testes (Robot Framework)
+---
 
-**Suite de Teste:** `visual_avaliacao_inicial.robot`
+## 6. Implementação dos testes Visuais (Robot Framework)
 
+### Suite de Teste: `visual_avaliacao_inicial.robot`
 ```robot
 *** Settings ***
 Library         SeleniumLibrary
@@ -235,30 +211,39 @@ Fechar o Navegador
     Close Browser
 ```
 
----
+## 7. Relatório de Execução de Testes
+Comando de execução utilizado: `robot visual_avaliacao_inicial.robot`
 
-#### Relatório de Execução de Testes
+|Item | Valor|
+|-- | --|
+|Ferramenta | Robot Framework|
+|Biblioteca | SeleniumLibrary|
+|Navegador | Google Chrome|
+|Ambiente | Localhost|
+|URL | http://localhost:5173/quiz|
+|Data de execução | 17/06/2026|
 
-* **Comando de execução utilizado:** `robot visual_avaliacao_inicial.robot`
-
-| Item | Valor |
-| :--- | :--- |
-| **Ferramenta** | Robot Framework |
-| **Biblioteca** | SeleniumLibrary |
-| **Navegador** | Google Chrome |
-| **Ambiente** | Localhost |
-| **URL** | `http://localhost:5173/quiz` |
-| **Data de execução** | 17/06/2026 |
-
-**Evidências dos Casos de Teste (Interface)**
-
+### Evidências dos Casos de Teste (Interface)
 | Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
-| :--- | :--- | :--- | :--- |
-| **CT01 - Termo em branco** | Retenção do formulário e exibição de erro | Formulário retido e erro exibido | **Aprovado** |
-| **CT02 - Avaliação válida** | Redirecionamento para o dashboard | Redirecionou com sucesso | **Aprovado** |
+| :--- | :--- | :--- | :---: |
+| **CT01 - Termo em branco** | Retenção do formulário e exibição de erro | Formulário retido e erro exibido | **Aprovado**  |
+| **CT02 - Avaliação válida** | Redirecionamento para o dashboard | Redirecionou com sucesso | **Aprovado**  |
 
-**Resumo dos Resultados (Interface)**
-
+### Resumo dos Resultados (Interface)
 | Total de Testes | Aprovados | Reprovados |
-| :--- | :--- | :--- |
+| :---: | :---: | :---: |
 | 2 | 2 | 0 |
+
+### Saída do Terminal (Interface Visual)
+```text
+==============================================================================
+Visual Avaliacao Inicial                                                         
+==============================================================================
+CT01 - T7 Visual: Deve bloquear submissao sem aceitar o termo medico... | PASS |
+------------------------------------------------------------------------------
+CT02 - T7 Visual: Deve processar avaliacao com sucesso com todas as...  | PASS |
+------------------------------------------------------------------------------
+Visual Avaliacao Inicial                                                | PASS |
+2 tests, 2 passed, 0 failed
+==============================================================================
+```
