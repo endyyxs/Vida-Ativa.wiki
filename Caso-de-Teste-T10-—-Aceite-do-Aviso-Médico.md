@@ -1,6 +1,7 @@
 # Especificação e Relatório de Testes: Aceite do Aviso Médico (T10)
 
-**Responsável:** Eduardo Luciano 
+**Responsável:** Eduardo Luciano
+ 
 **Foco:** Premissas – Aviso informando que o app não substitui orientação médica.
 * **Entrada Válida:** Checkbox de ciência "Aceito" marcado.
 * **Entrada Inválida:** Checkbox desmarcado.
