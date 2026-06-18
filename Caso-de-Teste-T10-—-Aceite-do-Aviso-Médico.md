@@ -116,7 +116,7 @@ Fazer Login No Sistema
 | **CT01 - Aceite válido** | Redirecionamento para a listagem de rotinas de treino. | Execução interrompida por um alerta nativo não previsto na modelagem original. | **Reprovado(erro)** |
 | **CT02 - Aceite inválido (Em branco)** | Retenção do formulário na tela e exibição de alerta de obrigatoriedade. | Retido na tela com erro exibido. | **Aprovado** |
 
-![Resumo da Execução](T10/log.png)
+![Resumo da Execução](frontend/tests/T10/log.png)
 
 **Análise de Falha (CT01)**
 O caso de teste CT01 falhou durante a execução automatizada retornando a exceção UnexpectedAlertPresentException.
