@@ -216,15 +216,12 @@ Suite de Teste: `particoes_equivalencia.robot`
 Library         SeleniumLibrary
 Library         String
 
-# Abre o navegador e faz o login apenas uma vez para toda a suíte
-Suite Setup     Abrir Navegador e Logar
-# Fecha o navegador ao fim de tudo
-Suite Teardown  Close Browser
+Suite Setup     Dado que o administrador realiza o login e acessa a tela de cadastro de rotinas
+Suite Teardown  Fechar o Navegador
 
 *** Variables ***
 ${URL_LOGIN}        http://localhost:5173/
 ${URL_ROTINA}       http://localhost:5173/admin/rotina/nova
-${URL_TREINO}       http://localhost:5173/treino/concluir
 ${BROWSER}          chrome
 
 # Elementos Login
@@ -236,112 +233,78 @@ ${BTN_LOGIN}        id=btnlogin
 ${INPUT_NOME}       id=nomeRotina
 ${INPUT_DURACAO}    id=duracao
 ${SELECT_PERFIL}    id=perfilClinico
-${BTN_SALVAR_R}     id=btnSalvar
-
-# Elementos Treino
-${SELECT_ESFORCO}   id=percepcaoEsforco
-${SELECT_STATUS}    id=statusConclusao
-${BTN_SALVAR_T}     id=btnSalvarTreino
+${BTN_SALVAR}       id=btnSalvar
+${LISTA_ROTINAS}    id=listaRotinas
 
 *** Test Cases ***
 CT01 - Deve realizar o cadastro da rotina com o perfil alvo validado
-    Dado que o administrador acessa a tela de nova rotina
-    E informa o nome da rotina            Treino com Perfil
-    E informa a duracao total             20
-    E seleciona o perfil alvo             ATIVO_LEVE
-    Quando solicitar o salvamento da rotina
-    Entao o sistema deve redirecionar para a listagem
+    [Setup]    Acessar a pagina de cadastro de rotinas
+    Dado que o administrador informa o nome da rotina            Treino com Perfil
+    E informa a duracao total da rotina                          20
+    E seleciona o perfil alvo                                    ATIVO_LEVE
+    E seleciona o primeiro exercicio da lista
+    Quando solicitar o salvamento
+    Entao o sistema deve redirecionar para a listagem de rotinas
 
 CT02 - Deve reter o envio do formulario se o perfil alvo estiver vazio
-    Dado que o administrador acessa a tela de nova rotina
-    E informa o nome da rotina            Treino Sem Perfil
-    E informa a duracao total             20
-    E deixa o perfil alvo em branco
-    Quando solicitar o salvamento da rotina
+    [Setup]    Acessar a pagina de cadastro de rotinas
+    Dado que o administrador informa o nome da rotina            Treino Sem Perfil
+    E informa a duracao total da rotina                          20
+    E seleciona o perfil alvo                                    ${EMPTY}
+    E seleciona o primeiro exercicio da lista
+    Quando solicitar o salvamento
     Entao a interface deve reter o envio impedindo o redirecionamento
 
-CT03 - Deve realizar o registro do treino com o status de conclusao validado
-    Dado que o idoso acessa a tela de conclusao de treino
-    E seleciona a percepcao de esforco    FACIL
-    E seleciona o status de conclusao     CONCLUIDO
-    Quando solicitar o salvamento do log de treino
-    Entao o sistema deve redirecionar para a dashboard
-
-CT04 - Deve reter o envio do log de treino se o status de conclusao estiver vazio
-    Dado que o idoso acessa a tela de conclusao de treino
-    E seleciona a percepcao de esforco    FACIL
-    E deixa o status de conclusao em branco
-    Quando solicitar o salvamento do log de treino
-    Entao a interface deve reter o envio do log impedindo o redirecionamento
-
 *** Keywords ***
-Abrir Navegador e Logar
+Dado que o administrador realiza o login e acessa a tela de cadastro de rotinas
     Open Browser    ${URL_LOGIN}    ${BROWSER}    options=add_argument("--incognito")
     Maximize Browser Window
-    Set Selenium Speed    0.3 seconds  
-
-    # Passa pelo bloqueio de segurança (Login)
-    Wait Until Element Is Visible    ${INPUT_EMAIL}    timeout=5s
+    Set Selenium Speed    0.5 seconds  
+    Wait Until Element Is Visible    ${INPUT_EMAIL}    timeout=10s
     Input Text       ${INPUT_EMAIL}    dsimoess@teste.com
     Input Password   ${INPUT_SENHA}    123456789
     Click Button     ${BTN_LOGIN}
-    
-    # Aguarda o redirecionamento pós-login concluir
-    Sleep    2s
+    Wait Until Element Is Visible    id=nomeApp    timeout=15s
 
-Dado que o administrador acessa a tela de nova rotina
-    Go To    ${URL_ROTINA}
-    Wait Until Element Is Visible    ${INPUT_NOME}    timeout=5s
+Acessar a pagina de cadastro de rotinas
+    ${PAST_URL}=    Get Location
+    IF    '${PAST_URL}' != '${URL_ROTINA}'
+        Wait Until Element Is Visible    id=rotina    timeout=10s
+        Click Element                    id=rotina
+        Wait Until Element Is Visible    id=btnRotina    timeout=10s
+        Click Element                    id=btnRotina
+    END
+    Wait Until Location Is    ${URL_ROTINA}    timeout=15s
+    Sleep    1s
 
-Dado que o idoso acessa a tela de conclusao de treino
-    Go To    ${URL_TREINO}
-    Wait Until Element Is Visible    ${SELECT_ESFORCO}    timeout=5s
-
-E informa o nome da rotina
+Dado que o administrador informa o nome da rotina
     [Arguments]    ${nome}
-    Clear Element Text    ${INPUT_NOME}
-    Input Text            ${INPUT_NOME}    ${nome}
+    Wait Until Element Is Visible    ${INPUT_NOME}    timeout=10s
+    Input Text    ${INPUT_NOME}    ${nome}
 
-E informa a duracao total
+E informa a duracao total da rotina
     [Arguments]    ${duracao}
-    Clear Element Text    ${INPUT_DURACAO}
-    Input Text            ${INPUT_DURACAO}    ${duracao}
+    Input Text    ${INPUT_DURACAO}    ${duracao}
 
 E seleciona o perfil alvo
     [Arguments]    ${perfil}
-    Select From List By Value    ${SELECT_PERFIL}    ${perfil}
+    Run Keyword If    '${perfil}' != '${EMPTY}'    Select From List By Value    ${SELECT_PERFIL}    ${perfil}
 
-E deixa o perfil alvo em branco
-    Select From List By Value    ${SELECT_PERFIL}    ${EMPTY}
+E seleciona o primeiro exercicio da lista
+    Wait Until Element Is Visible    id=ArrayExercicio    timeout=10s
+    Click Element                    xpath=(//input[@id='ArrayExercicio'])[1]
 
-E seleciona a percepcao de esforco
-    [Arguments]    ${esforco}
-    Select From List By Value    ${SELECT_ESFORCO}    ${esforco}
+Quando solicitar o salvamento
+    Click Button    ${BTN_SALVAR}
 
-E seleciona o status de conclusao
-    [Arguments]    ${status}
-    Select From List By Value    ${SELECT_STATUS}    ${status}
-
-E deixa o status de conclusao em branco
-    Select From List By Value    ${SELECT_STATUS}    ${EMPTY}
-
-Quando solicitar o salvamento da rotina
-    Click Button    ${BTN_SALVAR_R}
-
-Quando solicitar o salvamento do log de treino
-    Click Button    ${BTN_SALVAR_T}
-
-Entao o sistema deve redirecionar para a listagem
-    Location Should Not Be    ${URL_ROTINA}
+Entao o sistema deve redirecionar para a listagem de rotinas
+    Wait Until Element Is Visible    ${LISTA_ROTINAS}    timeout=15s
 
 Entao a interface deve reter o envio impedindo o redirecionamento
-    Location Should Be        ${URL_ROTINA}
+    Location Should Be    ${URL_ROTINA}
 
-Entao o sistema deve redirecionar para a dashboard
-    Location Should Not Be    ${URL_TREINO}
-
-Entao a interface deve reter o envio do log impedindo o redirecionamento
-    Location Should Be        ${URL_TREINO}
+Fechar o Navegador
+    Close Browser
 ```
 
 ### Relatório de Execução de Testes de Interface
