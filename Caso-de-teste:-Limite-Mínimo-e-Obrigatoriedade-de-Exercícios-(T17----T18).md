@@ -82,3 +82,82 @@ Entao o sistema deve redirecionar para a listagem
 Entao a interface deve mostrar o alerta de erro "${mensagem}"
     Wait Until Element Is Visible    xpath=//*[contains(text(), '${mensagem}')]    timeout=5s
     Location Should Be        ${URL_ROTINA}
+
+# 3. Implementação no Postman
+
+## Headers
+
+```http
+Content-Type: application/json
+```
+
+---
+
+## Caso de Teste T17 (Sucesso - Lista com 1 Item)
+
+**Método:** `POST`
+**URL:** `http://localhost:3000/API/rotinas`
+
+### Body (Request)
+
+```json
+{
+  "nome": "Treino Minimo",
+  "duracao_total": 15,
+  "exerciciosIds": [
+    "d05c7856-edeb-4c0a-be7c-e6eb96c28ce8"
+  ]
+}
+```
+
+---
+
+## Caso de Teste T18 (Falha - Lista Vazia)
+
+**Método:** `POST`
+**URL:** `http://localhost:3000/API/rotinas`
+
+### Body (Request)
+
+```json
+{
+  "nome": "Treino Vazio",
+  "duracao_total": 15,
+  "exerciciosIds": []
+}
+```
+
+---
+
+# 4. Relatório de Execução (Evidências)
+
+**Data de Execução:** 18/06/2026
+
+## Resultados por Caso de Teste (Interface)
+
+| Caso de Teste       | Resultado Esperado  | Resultado Obtido | Status |
+| ------------------- | ------------------- | ---------------- | ------ |
+| CT05 (Mínimo 1 Ex.) | Sucesso no cadastro | Rotina criada    | PASS   |
+| CT06 (0 Ex.)        | Mensagem de erro    | Alerta exibido   | PASS   |
+
+---
+
+## Evidência de Execução
+
+```bash
+2 tests, 2 passed, 0 failed
+```
+
+### Evidência Visual
+
+> **Inserir aqui o print da mensagem de erro:**
+>
+> "Uma rotina precisa ter pelo menos um exercício vinculado"
+
+---
+
+# Conclusão
+
+O sistema validou corretamente a integridade da composição de rotinas.
+
+O teste **CT06** confirmou que a interface impede a submissão de rotinas sem exercícios, protegendo a base de dados contra inconsistências lógicas.
