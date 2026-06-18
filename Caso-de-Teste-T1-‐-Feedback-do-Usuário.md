@@ -318,18 +318,13 @@ Comando de execução utilizado: robot feedbacktreino.robot
 |Navegador	| Google Chrome |
 |Ambiente	| Localhost|
 |URL	|http://localhost:5173/feedback|
-|Data de execução	|15/06/2026|
+|Data de execução	|17/06/2026|
 
 ### Evidências dos Casos de Teste
 
-| Caso de Teste                          | Resultado Esperado             | Resultado Obtido                                        | Status        |
-| -------------------------------------- | ------------------------------ | ------------------------------------------------------- | ------------- |
-| CT01 - Feedback válido                 | Registro realizado com sucesso | Erro: Usuário não identificado. Faça login novamente.   | Reprovado     |
-| CT02 - Feedback inválido (texto livre) | Registro recusado              | Não executado na interface (validado via API)           | Não aplicável |
+<img width="488" height="106" alt="image" src="https://github.com/user-attachments/assets/ed0d1139-19c7-431b-b4ab-4c98f56a7dce" />
 
 A partição inválida foi validada por teste de API no Postman, pois a interface utiliza um componente <select> com opções pré-definidas e valor padrão, impossibilitando a inserção de valores inválidos pelo usuário.
-
-<img width="488" height="106" alt="image" src="https://github.com/user-attachments/assets/ed0d1139-19c7-431b-b4ab-4c98f56a7dce" />
 
 |Arquivo|	Descrição|	Link|
 |-------|----------|-------|
