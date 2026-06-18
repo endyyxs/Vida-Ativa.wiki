@@ -150,9 +150,7 @@ Content-Type: application/json
 
 ### Evidência Visual
 
-> **Inserir aqui o print da mensagem de erro:**
->
-> "Uma rotina precisa ter pelo menos um exercício vinculado"
+<img width="604" height="129" alt="image" src="https://github.com/user-attachments/assets/31e6a379-4014-4494-94c4-4277cdd72409" />
 
 ---
 
