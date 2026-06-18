@@ -1,4 +1,3 @@
-````markdown
 # Especificação e Relatório de Testes: Contagem de Treinos Realizados – Estado Inicial (T21)
 
 **Responsável:** Eduardo Luciano
