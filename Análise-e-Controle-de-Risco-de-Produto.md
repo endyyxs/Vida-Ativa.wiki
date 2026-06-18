@@ -13,9 +13,9 @@ A análise FMEA foi aplicada com o objetivo de identificar possíveis modos de f
 | F5 | Controle de acesso | Paciente acessa área restrita | Alteração indevida de dados | Falha de autenticação | 9 | 4 | 3 | 108 | Reforçar permissões |
 | F6 | Login | Idoso não consegue acessar conta | Interrupção do tratamento | Erro de autenticação | 7 | 5 | 4 | 140 | Melhorar validação de login |
 | F7 | Notificações | Lembrete não enviado | Paciente esquece exercício | Falha no sistema de alerta | 6 | 7 | 5 | 210 | Teste automático de notificações |
-| F8 | Imagens ilustrativas | Imagem errada vinculada | Execução incorreta | Erro manual de cadastro | 8 | 4 | 5 | 160 | Revisão automática do conteúdo |
+| F8 | incluir Imagens ilustrativas | Imagem errada vinculada | Execução incorreta | Erro manual de cadastro | 8 | 4 | 5 | 160 | validar o conteúdo colocado |
 | F9 | Histórico clínico | Histórico não carregado | Decisão inadequada do profissional | Erro na consulta ao banco | 9 | 4 | 4 | 144 | Teste de recuperação de dados |
-| F10 | Agendamento | Exercício agendado incorretamente | Tratamento comprometido | Falha no calendário | 7 | 5 | 5 | 175 | Validação de agenda |
+| F10 | Agendamento | Exercício agendado incorretamente | Tratamento comprometido | Falha no calendário | 7 | 5 | 5 | 175 | Validar agendamento de rotina/exercicio |
 | F11 | Tempo de execução | Tempo salvo incorretamente | Avaliação errada do desempenho | Falha de cálculo | 7 | 5 | 4 | 140 | Validar cálculo de tempo |
 | F12 | Cadastro | Exercício duplicado | Confusão para o paciente | Falha de validação | 5 | 6 | 5 | 150 | Impedir duplicidade |
 | F13 | Exclusão | Exercício apagado sem confirmação | Perda de dados | Falta de confirmação | 7 | 4 | 5 | 140 | Adicionar confirmação |
@@ -34,8 +34,8 @@ A análise FMEA foi aplicada com o objetivo de identificar possíveis modos de f
 | F26 | Histórico | Histórico apagado | Perda de acompanhamento | Erro de exclusão | 8 | 4 | 5 | 160 | Criar proteção |
 | F27 | Backup | Backup não realizado | Perda total de dados | Falha automática | 9 | 3 | 5 | 135 | Monitorar backup |
 | F28 | Notificação | Notificação enviada ao paciente errado | Informação indevida | Erro de destinatário | 8 | 4 | 5 | 160 | Validar destinatário |
-| F29 | Chat | Histórico do chat não salvo | Perda de comunicação | Falha no banco | 6 | 5 | 5 | 150 | Persistência do chat |
-| F30 | Cadastro inicial | Paciente cadastrado incorretamente | Tratamento inadequado | Erro humano | 8 | 5 | 4 | 160 | Revisão do cadastro |
+| F29 | Chat | Histórico do chat não salvo | Perda de comunicação | Falha no banco | 6 | 5 | 5 | 150 | validar Persistência das conversas |
+| F30 | Cadastro inicial | Paciente cadastrado incorretamente | Tratamento inadequado | Erro humano | 8 | 5 | 4 | 160 | validar formulario do cadastro |
 
 ---
 
