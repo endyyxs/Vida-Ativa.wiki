@@ -331,6 +331,8 @@ robot aceite_aviso_medico.robot
 | CT01 - Aceite válido | Redirecionamento para Dashboard | Execução interrompida por alerta nativo inesperado |  Reprovado |
 | CT02 - Aceite inválido | Permanecer na tela com mensagem de erro | Erro exibido corretamente |  Aprovado |
 
+<img width="700" height="485" alt="Captura de Tela (23)" src="https://github.com/user-attachments/assets/71dd5759-faa6-47fc-9ab8-ca0e1a843296" />
+
 ---
 
 ## Análise de Falha (CT01)
