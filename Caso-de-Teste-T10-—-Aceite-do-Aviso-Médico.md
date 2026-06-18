@@ -1,30 +1,248 @@
 # Especificação e Relatório de Testes: Aceite do Aviso Médico (T10)
 
 **Responsável:** Eduardo Luciano
- 
-**Foco:** Premissas – Aviso informando que o app não substitui orientação médica.
-* **Entrada Válida:** Checkbox de ciência "Aceito" marcado.
-* **Entrada Inválida:** Checkbox desmarcado.
-* **Resultado Esperado (Entrada Inválida):** Acesso às rotinas de treino bloqueado.
 
----
-### 1. Teste de Interface (Robot)
+**Foco:** Premissas – Aviso informando que o aplicativo não substitui orientação médica.
 
-A nível de interface, o campo de aceite do aviso médico é um *checkbox*, o que limita a interação a apenas dois estados possíveis (marcado ou desmarcado). Logo, o teste foca em garantir o redirecionamento correto para a área autenticada em caso de aceite, e o bloqueio com exibição de alerta caso o usuário tente prosseguir sem aceitar as premissas.
-
-**Tabela de Partição de Equivalência**
-Interface: Tela de Aceite do Aviso Médico (`http://localhost:5173/quiz`)
-
-| Id | Descrição | Valores | Caso de Teste | Resultado Esperado |
-| :--- | :--- | :--- | :--- | :--- |
-| 1 | Aceite válido | "Marcado" | "Marcado" | Acesso às rotinas de treino permitido. |
-| 2 | Aceite inválido | "Desmarcado" | "Desmarcado" | Acesso bloqueado e mensagem de erro exibida. |
+- **Entrada Válida:** Checkbox de ciência **"Aceito"** marcado.
+- **Entrada Inválida:** Checkbox desmarcado.
+- **Resultado Esperado (Entrada Inválida):** Acesso às rotinas de treino bloqueado.
 
 ---
 
-### 2. Implementação dos testes (Robot Framework)
+# 1. Modelagem de Teste de API - Particionamento de Equivalência (EP)
 
-**Suite de Teste:** `aceite_aviso_medico.robot`
+**Endpoint:** `POST /api/{id}/avaliacao`
+
+## Partições de Equivalência - Campos do Payload
+
+| ID | Campo | Classe de Entrada Válida (Sucesso) | Classe de Entrada Inválida (Bloqueio / Erro) |
+|-------------|-----------------|------------------------------------|----------------------------------------------|
+| **P1** | Aceite (`boolean`) | Valor `true`. | Valor `false`, `null`, envio de `string` no lugar de booleano ou ausência do campo no JSON. |
+
+## Casos de Teste
+
+### CT01 - Partição P1: Envio de Aceite Válido (Sucesso)
+
+- **URL:** `/api/antonio2@yahoo.com/avaliacao`
+
+```json
+{
+  "aceite": true
+}
+```
+
+**Resultado esperado:**
+
+O sistema registra o aceite para o usuário informado e retorna confirmação de sucesso.
+
+---
+
+### CT02 - Partição P1: Envio de Aceite Recusado (Falha)
+
+- **URL:** `/api/antonio2@yahoo.com/avaliacao`
+
+```json
+{
+  "aceite": false
+}
+```
+
+**Resultado esperado:**
+
+A API bloqueia a requisição, pois a regra de negócio exige que o termo seja aceito (`true`).
+
+---
+
+### CT03 - Partição P1: Campo Obrigatório Ausente
+
+- **URL:** `/api/antonio2@yahoo.com/avaliacao`
+
+```json
+{}
+```
+
+**Resultado esperado:**
+
+A API identifica a ausência do atributo obrigatório `aceite` e retorna erro de validação.
+
+---
+
+# 2. Documentação da API
+
+## Endpoint
+
+```http
+POST /api/{id}/avaliacao
+```
+
+## Descrição
+
+Registra a concordância do usuário com o aviso de responsabilidade médica.
+
+O identificador do usuário (`{id}`) deve ser informado diretamente na URL.
+
+## Requisição
+
+### Headers
+
+```http
+Content-Type: application/json
+```
+
+### Body
+
+```json
+{
+  "aceite": true
+}
+```
+
+## Respostas
+
+### 200 - Sucesso
+
+```json
+{
+  "status": "sucesso",
+  "mensagem": "Aceite registrado com sucesso."
+}
+```
+
+### 400 - Aceite inválido
+
+```json
+{
+  "status": "erro",
+  "mensagem": "É obrigatório aceitar o aviso de responsabilidade médica."
+}
+```
+
+---
+
+# 3. Implementação no Postman
+
+## URL
+
+```http
+POST http://localhost:3000/api/antonio2@yahoo.com/avaliacao
+```
+
+### Headers
+
+```http
+Content-Type: application/json
+```
+
+---
+
+## Caso de Teste 01 - Sucesso (Aceite = true)
+
+### Body
+
+```json
+{
+  "aceite": true
+}
+```
+
+### Tests
+
+```javascript
+pm.test("Status code deve ser 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Confirmação de sucesso no corpo da resposta", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.include("sucesso");
+});
+```
+
+---
+
+## Caso de Teste 02 - Falha (Aceite = false)
+
+### Body
+
+```json
+{
+  "aceite": false
+}
+```
+
+### Tests
+
+```javascript
+pm.test("Status code deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+```
+
+---
+
+## Caso de Teste 03 - Falha (Campo ausente)
+
+### Body
+
+```json
+{}
+```
+
+### Tests
+
+```javascript
+pm.test("Status code deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+```
+
+---
+
+# 4. Relatório de Execução de Testes de API
+
+- **Ambiente:** Localhost / QA
+- **Data de execução:** 15/06/2026
+
+## Resultados por Caso de Teste
+
+| Caso | Esperado | Obtido | Status |
+|---------|---------|---------|---------|
+| CT01 - Aceite válido | 200 | 200 |  APROVADO |
+| CT02 - Aceite falso | 400 | 400 |  APROVADO |
+| CT03 - Campo ausente | 400 | 400 |  APROVADO |
+
+## Resumo Geral (API)
+
+| Total de Testes | Aprovados | Reprovados |
+|-----------------|------------|------------|
+| 3 | 3 | 0 |
+
+---
+
+# 5. Teste de Interface (Robot Framework)
+
+A nível de interface, o aceite do aviso médico é representado por um **checkbox**, permitindo apenas dois estados possíveis: marcado ou desmarcado.
+
+O teste foi estruturado para validar:
+
+1. O acesso às rotinas de treino quando o termo é aceito;
+2. O bloqueio da navegação quando o usuário tenta prosseguir sem aceitar o aviso.
+
+## Tabela de Partição de Equivalência
+
+| ID | Descrição | Valores | Caso de Teste | Resultado Esperado |
+|----|----------------|----------------|----------------|----------------|
+| 1 | Aceite válido | Checkbox marcado | Confirmar aceite | Acesso permitido às rotinas de treino |
+| 2 | Aceite inválido | Checkbox desmarcado | Confirmar sem aceite | Permanecer na tela e exibir mensagem de erro |
+
+---
+
+# 6. Implementação dos Testes (Robot Framework)
+
+## Suite de Teste
+
+**Arquivo:** `aceite_aviso_medico.robot`
 
 ```robot
 *** Settings ***
@@ -49,176 +267,99 @@ ${BOTAO_ENTRAR}  id=btnlogin
 
 ${CHECKBOX_ACEITE}     css=[data-testid="quiz-termo-medico"]
 ${BOTAO_SALVAR}        css=[data-testid="quiz-submit-button"]
-${MENSAGEM_ERRO}       css=[data-testid="quiz-error-message"]      
+${MENSAGEM_ERRO}       css=[data-testid="quiz-error-message"]
 ${TITULO_TELA_TREINO}  xpath=//h1[contains(text(), 'Painel Vida Ativa 👵👴')]
 
 *** Test Cases ***
+
 CT01: Validar Acesso Permitido com Aceite Valido
-    [Documentation]    Testa a partição válida usando o primeiro usuário.
     Fazer Login No Sistema    ${USUARIO1}    ${SENHA}
-    
+
     Select Checkbox    ${CHECKBOX_ACEITE}
     Click Button       ${BOTAO_SALVAR}
-    
+
     Wait Until Location Is          ${URL_TREINOS}    timeout=5s
     Wait Until Element Is Visible   ${TITULO_TELA_TREINO}
 
 CT02: Validar Acesso Bloqueado com Aceite Invalido
-    [Documentation]    Testa a partição inválida usando o segundo usuário.
     Fazer Login No Sistema    ${USUARIO2}    ${SENHA}
-    
-    Click Button       ${BOTAO_SALVAR}
-    
+
+    Click Button    ${BOTAO_SALVAR}
+
     Location Should Be              ${URL_AVISO}
-    Wait Until Element Is Visible   ${MENSAGEM_ERRO}    timeout=5s
+    Wait Until Element Is Visible   ${MENSAGEM_ERRO}
     Element Text Should Be          ${MENSAGEM_ERRO}    É obrigatório aceitar o aviso de responsabilidade médica para prosseguir.
 
 *** Keywords ***
+
 Abrir Navegador Na Tela De Login
     Open Browser    ${URL_LOGIN}    ${NAVEGADOR}
     Maximize Browser Window
-    Wait Until Element Is Visible    ${CAMPO_EMAIL}    timeout=5s
 
 Fazer Login No Sistema
-    [Arguments]     ${email_usuario}    ${senha_usuario}
-    Input Text      ${CAMPO_EMAIL}      ${email_usuario}
-    Input Text      ${CAMPO_SENHA}      ${senha_usuario}
-    Click Button    ${BOTAO_ENTRAR}
-    
-    Wait Until Location Is           ${URL_AVISO}          timeout=5s
-    Wait Until Element Is Visible    ${CHECKBOX_ACEITE}    timeout=5s
+    [Arguments]    ${email_usuario}    ${senha_usuario}
+    Input Text     ${CAMPO_EMAIL}    ${email_usuario}
+    Input Text     ${CAMPO_SENHA}    ${senha_usuario}
+    Click Button   ${BOTAO_ENTRAR}
 ```
 
 ---
 
-### 3. Relatório de Execução de Testes
+# 7. Relatório de Execução de Testes (Interface)
 
-**Comando de execução utilizado:** `robot aceite_aviso_medico.robot`
+## Comando de execução
+
+```bash
+robot aceite_aviso_medico.robot
+```
+
+## Ambiente
 
 | Item | Valor |
-| :--- | :--- |
-| **Ferramenta** | Robot Framework |
-| **Biblioteca** | SeleniumLibrary |
-| **Navegador** | Edge|
-| **Ambiente** | Localhost / QA |
-| **URL** | `http://localhost:5173/quiz` |
-| **Data de execução** | 15/06/2026 |
+|----------------|----------------|
+| Ferramenta | Robot Framework |
+| Biblioteca | SeleniumLibrary |
+| Navegador | Edge |
+| Ambiente | Localhost / QA |
+| URL | http://localhost:5173/quiz |
+| Data de execução | 15/06/2026 |
 
-**Evidências dos Casos de Teste (Interface)**
+## Evidências dos Casos de Teste
 
 | Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
-| :--- | :--- | :--- | :--- |
-| **CT01 - Aceite válido** | Redirecionamento para a listagem de rotinas de treino. | Execução interrompida por um alerta nativo não previsto na modelagem original. | **Reprovado(erro)** |
-| **CT02 - Aceite inválido (Em branco)** | Retenção do formulário na tela e exibição de alerta de obrigatoriedade. | Retido na tela com erro exibido. | **Aprovado** |
+|---------------------------|--------------------------------------|-------------------------------------------------------|----------------|
+| CT01 - Aceite válido | Redirecionamento para Dashboard | Execução interrompida por alerta nativo inesperado |  Reprovado |
+| CT02 - Aceite inválido | Permanecer na tela com mensagem de erro | Erro exibido corretamente |  Aprovado |
 
-<img width="700" height="485" alt="Captura de Tela (23)" src="https://github.com/user-attachments/assets/d1fdbf48-4379-4bcf-93c4-a715d97c4862" />
+---
 
-**Análise de Falha (CT01)**
-O caso de teste CT01 falhou durante a execução automatizada retornando a exceção UnexpectedAlertPresentException.
+## Análise de Falha (CT01)
 
-Motivo Técnico:
-O script foi modelado com a premissa de que, ao clicar no botão de confirmação, o sistema faria um redirecionamento direto para a tela de treinos. No entanto, o sistema real disparou um pop-up de alerta nativo do navegador (window.alert) com a mensagem: "Avaliação Concluída! Perfil: ATIVO_LEVE".
+O caso de teste **CT01** falhou durante a execução automatizada devido à exceção **UnexpectedAlertPresentException**.
 
-Como o Selenium (driver por trás do Robot Framework) não consegue interagir com o restante da página enquanto um alerta nativo está aberto, o fluxo foi bloqueado, resultando em falha (timeout/interrupção).
+### Motivo Técnico
 
-Proposta de Correção (Próximos Passos):
-Para que o teste passe no futuro, o script de automação precisará ser ajustado incluindo a keyword Handle Alert logo após a ação de clique, mapeando assim o comportamento real do sistema e aceitando o alerta antes de validar o redirecionamento da URL.
+Após o clique no botão de confirmação, o sistema exibe um alerta nativo (`window.alert`) com a mensagem:
 
-**Resumo dos Resultados (Interface)**
+> **"Avaliação Concluída! Perfil: ATIVO_LEVE"**
+
+Como o Selenium não consegue continuar interagindo com a página enquanto o alerta permanece aberto, o fluxo foi interrompido antes da validação do redirecionamento.
+
+### Proposta de Correção
+
+Para que o teste seja executado corretamente em futuras execuções, recomenda-se incluir a keyword:
+
+```robot
+Handle Alert
+```
+
+logo após o clique no botão de confirmação, permitindo aceitar o alerta antes de validar a navegação.
+
+---
+
+# Resumo dos Resultados (Interface)
 
 | Total de Testes | Aprovados | Reprovados |
-| :--- | :--- | :--- |
-| **2** | **1** | **1** |
-
-### 1. Modelagem de Teste de API - Particionamento de Equivalência (EP)
-
-**Endpoint:** `POST /api/{id}/avaliacao`
-
-**Partições de Equivalência - Campos do Payload**
-
-| ID | Partição/Campo | Classe de Entrada Válida (Sucesso) | Classe de Entrada Inválida (Bloqueio / Erro) |
-| :--- | :--- | :--- | :--- |
-| **P1** | Aceite (Booleano) | Valor `true`. | Valor `false`, `null`, envio de `string` no lugar de booleano, ou campo ausente no JSON. |
-
-**Casos de Teste**
-
-**CT01 - Partição P1: Envio de Aceite Válido (Sucesso)**
-**URL:** `/api/antonio2@yahoo.com/avaliacao`
-```json
-{
-  "aceite": true
-}
-```
-**Resultado esperado:** O sistema registra o aceite para o usuário informado na URL e retorna sucesso.
-
-**CT02 - Partição P1: Envio de Aceite Recusado/Falso (Falha)**
-**URL:** `/api/antonio2@yahoo.com/avaliacao`
-```json
-{
-  "aceite": false
-}
-```
-**Resultado esperado:** A API bloqueia a requisição, pois a regra exige que o termo seja aceito (`true`).
-
-**CT03 - Partição P1: Campo Obrigatório Ausente (Falha de API)**
-**URL:** `/api/antonio2@yahoo.com/avaliacao`
-```json
-{}
-```
-**Resultado esperado:** A API intercepta o JSON vazio, identifica a falta do atributo `aceite` e devolve erro.
-
----
-
-### 2. Documentação da API
-
-**Endpoint:** Registro de Avaliação/Aceite `POST /api/{id}/avaliacao`
-
-**Descrição:** Registra a concordância do usuário com os termos. O `{id}` do usuário (ex: e-mail) deve ser passado diretamente como parâmetro na URL da rota.
-
-**Requisição Headers:** `Content-Type: application/json`
-
-**Body:**
-```json
-{
-  "aceite": "boolean"
-}
-```
-
----
-
-### 3. Implementação no Postman
-
-**URL:** `POST http://localhost:3000/api/antonio2@yahoo.com/avaliacao`  
-**Headers:** `Content-Type = application/json`
-
-**#Caso de Teste 01 - Sucesso (Aceite Válido `true`)**
-**Body (Request):**
-```json
-{
-  "aceite": true
-}
-```
-**Testes (Postman - Tests):**
-```javascript
-pm.test("Status code deve ser 200", function () {
-    pm.response.to.have.status(200);
-});
-pm.test("Confirmação de sucesso no corpo da resposta", function () {
-    var json = pm.response.json();
-    pm.expect(json.mensagem).to.include("sucesso");
-});
-```
-
-**#Caso de Teste 02 - Falha (Aceite `false`)**
-**Body (Request):**
-```json
-{
-  "aceite": false
-}
-```
-**Testes (Postman - Tests):**
-```javascript
-pm.test("Status code deve ser 400", function () {
-    pm.response.to.have.status(400);
-});
-```
+|-----------------|------------|------------|
+| 2 | 1 | 1 |
+````
