@@ -5,7 +5,7 @@
 **Objetivo:** Validação funcional e integridade de dados (Backend e Frontend) dos fluxos críticos de usuários (Idosos e Administradores).
 
 ---
-
+Testes de Interface de Usuários: https://github.com/endyyxs/Vida-Ativa/tree/main/frontend/tests
 ## 1. Modelagem de Teste de API - Partição de Equivalência (PE)
 
 Endpoints: `POST /API/usuarios/:id/historico` e `POST /API/exercicios`
