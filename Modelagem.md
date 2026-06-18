@@ -10,7 +10,7 @@ Documentação de testes de caixa-preta elaborada com base nas Regras de Negóci
 * [T1 — Feedback do Usuário (Responsável: Brenda Leal)](#t1)
 * [T2 — Classificação de Perfil (Responsável: Brenda Leal)](#t2)
 * [T3 — Preenchimento de Dados do Exercício (Responsável: Douglas S.)](#t3)
-* [T4 — Definição de Nível de Dificuldade (Responsável: Douglas S.)](#t4)
+* [T4 — Definição de Nível de Dificuldade (Responsável: Henrique Medeiros.)](#t4)
 * [T5 — Definição de Perfil da Rotina (Responsável: Enã Araújo)](#t5)
 * [T6 — Status de Conclusão do Treino (Responsável: Enã Araújo)](#t6)
 * [T7 — Questionário Inicial de Avaliação (Responsável: Eduardo Lopes)](#t7)
