@@ -235,15 +235,4 @@ Comando de execução utilizado: `robot visual_avaliacao_inicial.robot`
 | 2 | 2 | 0 |
 
 ### Saída do Terminal (Interface Visual)
-```text
-==============================================================================
-Visual Avaliacao Inicial                                                         
-==============================================================================
-CT01 - T7 Visual: Deve bloquear submissao sem aceitar o termo medico... | PASS |
-------------------------------------------------------------------------------
-CT02 - T7 Visual: Deve processar avaliacao com sucesso com todas as...  | PASS |
-------------------------------------------------------------------------------
-Visual Avaliacao Inicial                                                | PASS |
-2 tests, 2 passed, 0 failed
-==============================================================================
-```
+<img width="808" height="295" alt="image" src="https://github.com/user-attachments/assets/562e6cd4-9b37-4b05-847a-fad3255c09db" />
