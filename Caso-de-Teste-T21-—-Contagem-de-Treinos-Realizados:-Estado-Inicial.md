@@ -255,6 +255,8 @@ robot contagem_treinos_inicial.robot
 | CT01 | Dashboard carregada com título "Painel Vida Ativa" | Validado |  Aprovado |
 | CT02 | Tela de histórico exibindo mensagem de estado vazio | Validado |  Aprovado |
 
+<img width="629" height="151" alt="Captura de tela 2026-06-18 011939" src="https://github.com/user-attachments/assets/3157c7f1-7829-4cf8-867c-06b81c1dc1f9" />
+
 ## Resumo Final
 
 | Total de Testes | Aprovados | Reprovados |
