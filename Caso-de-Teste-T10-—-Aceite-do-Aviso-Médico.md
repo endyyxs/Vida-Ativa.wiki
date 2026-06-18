@@ -103,10 +103,21 @@ Fazer Login No Sistema
 
 | Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
 | :--- | :--- | :--- | :--- |
-| **CT01 - Aceite válido** | Redirecionamento para a listagem de rotinas de treino. | Redirecionou com sucesso. | **Aprovado** |
+| **CT01 - Aceite válido** | Redirecionamento para a listagem de rotinas de treino. | Execução interrompida por um alerta nativo não previsto na modelagem original. | **Reprovado(erro)** |
 | **CT02 - Aceite inválido (Em branco)** | Retenção do formulário na tela e exibição de alerta de obrigatoriedade. | Retido na tela com erro exibido. | **Aprovado** |
 
 > *(Cole aqui os prints gerados pelo log.html do Robot Framework mostrando os testes passando)*
+
+**Análise de Falha (CT01)**
+O caso de teste CT01 falhou durante a execução automatizada retornando a exceção UnexpectedAlertPresentException.
+
+Motivo Técnico:
+O script foi modelado com a premissa de que, ao clicar no botão de confirmação, o sistema faria um redirecionamento direto para a tela de treinos. No entanto, o sistema real disparou um pop-up de alerta nativo do navegador (window.alert) com a mensagem: "Avaliação Concluída! Perfil: ATIVO_LEVE".
+
+Como o Selenium (driver por trás do Robot Framework) não consegue interagir com o restante da página enquanto um alerta nativo está aberto, o fluxo foi bloqueado, resultando em falha (timeout/interrupção).
+
+Proposta de Correção (Próximos Passos):
+Para que o teste passe no futuro, o script de automação precisará ser ajustado incluindo a keyword Handle Alert logo após a ação de clique, mapeando assim o comportamento real do sistema e aceitando o alerta antes de validar o redirecionamento da URL.
 
 **Resumo dos Resultados (Interface)**
 
