@@ -236,15 +236,4 @@ Comando de execução utilizado: `robot visual_contagem_dias_ativos.robot`
 | 2 | 2 | 0 |
 
 ### Saída do Terminal (Interface Visual)
-```text
-==============================================================================
-Visual Contagem Dias Ativos                                                      
-==============================================================================
-CT01 - T20 Visual: Deve exibir mensagem de historico vazio antes d... | PASS |
-------------------------------------------------------------------------------
-CT02 - T20 Visual: Deve exibir 1 entrada no historico apos complet... | PASS |
-------------------------------------------------------------------------------
-Visual Contagem Dias Ativos                                           | PASS |
-2 tests, 2 passed, 0 failed
-==============================================================================
-```
+<img width="808" height="283" alt="image" src="https://github.com/user-attachments/assets/9f314f41-b21b-495b-a991-34604c309750" />
