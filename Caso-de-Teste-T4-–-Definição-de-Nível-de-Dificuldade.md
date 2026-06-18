@@ -100,7 +100,7 @@ json
   "descricao": "Executar agachamento sumo com halteres leves de 2kg.",
   "dificuldade": "DIFICIL",
   "contraindicacoes": "joelho",
-  "video_url": "https://youtube.com/video-agachamento"
+  "video_url": "https://www.youtube.com/watch?v=L9zJMtE6lPA"
 }
 
 *Resultado esperado:* 201 Created — Exercício cadastrado com sucesso.
