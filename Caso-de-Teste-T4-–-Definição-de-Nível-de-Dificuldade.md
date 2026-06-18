@@ -390,20 +390,7 @@ robot testeT4_visual.robot
 | *CT05 — Descrição em branco* | Retenção do formulário na tela | Formulário retido | ✅ *Aprovado* |
 
 ### Saída do Terminal (Robot Framework)
-
-
-==============================================================================
-T4 Dificuldade Exercicio :: Suite de testes de interface para o T4
-==============================================================================
-CT01 - T4: Deve cadastrar exercicio com dificuldade selecionada (FACIL)  | PASS |
-CT02 - T4: Deve cadastrar exercicio com dificuldade selecionada (MODERADO)| PASS |
-CT03 - T4: Deve cadastrar exercicio com dificuldade selecionada (DIFICIL) | PASS |
-CT04 - T4: Deve bloquear cadastro se nome estiver em branco              | PASS |
-CT05 - T4: Deve bloquear cadastro se descricao estiver em branco         | PASS |
-==============================================================================
-T4 Dificuldade Exercicio                                                 | PASS |
-5 tests, 5 passed, 0 failed
-==============================================================================
+<img width="858" height="324" alt="image" src="https://github.com/user-attachments/assets/2cbe8afb-3192-42fd-afdf-fd82aafe654d" />
 Output:  output.xml
 Log:     log.html
 Report:  report.html
