@@ -329,8 +329,17 @@ Comando de execução utilizado: robot feedbacktreino.robot
 
 A partição inválida foi validada por teste de API no Postman, pois a interface utiliza um componente <select> com opções pré-definidas e valor padrão, impossibilitando a inserção de valores inválidos pelo usuário.
 
+<img width="488" height="106" alt="image" src="https://github.com/user-attachments/assets/ed0d1139-19c7-431b-b4ab-4c98f56a7dce" />
+
 |Arquivo|	Descrição|	Link|
 |-------|----------|-------|
 |report.html|	Resumo executivo da execução dos testes|	Abrir report.html|
 |log.html|	Log detalhado da execução dos testes|	Abrir log.html|
 |output.xml|	Resultado bruto da execução dos testes|	Abrir output.xml|
+
+### Comando de execução utilizado
+`robot feedbacktreino.robot`
+### Resumo dos Resultados
+|Total de testes|	Aprovados|	Reprovados|
+|---------------|------------|------------|
+|1	|1|	0|
