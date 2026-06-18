@@ -25,31 +25,42 @@
   "respostas": [3, 4],
   "limitacoesFisicas": []
 }
-Resultado esperado: O sistema bloqueia a submissão e exige o aceite do termo de responsabilidade médica.
+```
+> **Resultado esperado:** O sistema bloqueia a submissão e exige o aceite do termo de responsabilidade médica.
 
-CT02 - Partição P1 e P2: Inserção de Dados Válidos (Sucesso)
+**CT02 - Partição P1 e P2: Inserção de Dados Válidos (Sucesso)**
+```json
 {
   "aceitouAvisoMedico": true,
   "respostas": [3, 4],
   "limitacoesFisicas": []
 }
-Resultado esperado: Avaliação processada com sucesso, perfil clínico definido no banco Neon e acesso às rotinas liberado.
-2. Documentação da API
-Endpoint: Avaliação Inicial POST /api/usuarios/:id/avaliacao
+```
+> **Resultado esperado:** Avaliação processada com sucesso, perfil clínico definido no banco Neon e acesso às rotinas liberado.
 
-Descrição: Submete as respostas do quiz de saúde de um usuário idoso, aceita o termo médico e define seu perfil clínico. O endpoint intercepta payloads que não possuam o aceite do termo de segurança.
+---
 
-Requisição Headers: Content-Type: application/json
+### 2. Documentação da API
 
-Body:
+**Endpoint:** Avaliação Inicial `POST /api/usuarios/:id/avaliacao`
+
+**Descrição:** Submete as respostas do quiz de saúde de um usuário idoso, aceita o termo médico e define seu perfil clínico. O endpoint intercepta payloads que não possuam o aceite do termo de segurança.
+
+* **Requisição Headers:** `Content-Type: application/json`
+
+**Body:**
+```json
 {
   "aceitouAvisoMedico": "boolean",
   "respostas": "array",
   "limitacoesFisicas": "array"
 }
-Respostas
+```
 
-200 - Sucesso
+**Respostas**
+
+* **200 - Sucesso**
+```json
 {
   "mensagem": "Avaliação processada com sucesso!",
   "perfil": "ATIVO_LEVE",
@@ -58,12 +69,22 @@ Respostas
       "perfil_clinico": "ATIVO_LEVE" 
   }
 }
-400 - Requisição Inválida (Termo não aceito)
+```
+
+* **400 - Requisição Inválida (Termo não aceito)**
+```json
 {
   "error": "É obrigatório aceitar o aviso de responsabilidade médica para prosseguir."
 }
-3. Implementação dos Testes de API (Robot Framework)
-Suite de Teste: api_avaliacao_inicial.robot
+```
+
+---
+
+### 3. Implementação dos Testes de API (Robot Framework)
+
+**Suite de Teste:** `api_avaliacao_inicial.robot`
+
+```robot
 *** Settings ***
 Library         RequestsLibrary
 Library         Collections
@@ -102,36 +123,30 @@ Criar Sessao API
     ${usuario}=    Get From Dictionary    ${login_resp.json()}    usuario
     ${id}=         Get From Dictionary    ${usuario}              id
     Set Suite Variable    ${USUARIO_ID}    ${id}
+```
 
-4. Relatório de Execução de Testes de API (Evidências)
-Ambiente: Local (localhost / Banco Neon)
+---
 
-Data de execução: 17/06/2026
+### 4. Relatório de Execução de Testes de API (Evidências)
 
-Resultados por Caso de Teste
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Caso de Teste | Expected | Obtained | Status
--- | -- | -- | --
-CT01 (Termo Não Aceito) | 400 | 400 | APROVADO
-CT02 (Dados Válidos) | 200 | 200 | APROVADO
+* **Ambiente:** Local (localhost / Banco Neon)
+* **Data de execução:** 17/06/2026
 
-</body></html><!--EndFragment-->
-</body>
-</html>
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Total de Testes | Aprovados | Reprovados
--- | -- | --
-2 | 2 | 0
+**Resultados por Caso de Teste**
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+| Caso de Teste | Expected | Obtained | Status |
+| :--- | :--- | :--- | :--- |
+| **CT01 (Termo Não Aceito)** | 400 | 400 | **APROVADO** |
+| **CT02 (Dados Válidos)** | 200 | 200 | **APROVADO** |
 
-Saída do Terminal (API)
+**Resumo Geral**
+
+| Total de Testes | Aprovados | Reprovados |
+| :--- | :--- | :--- |
+| 2 | 2 | 0 |
+
+**Saída do Terminal (API)**
+```text
 ==============================================================================
 Api Avaliacao Inicial
 ==============================================================================
@@ -142,27 +157,29 @@ CT02 - T7: Deve processar a avaliacao com sucesso com todas as per... | PASS |
 Api Avaliacao Inicial                                                 | PASS |
 2 tests, 2 passed, 0 failed
 ==============================================================================
+```
 
-5. Teste de Interface (Robot)
+---
+
+### 5. Teste de Interface (Robot)
+
 A nível de interface, validamos se o bloqueio nativo do backend reflete corretamente na exibição da mensagem de erro na tela ao tentar submeter o formulário sem o aceite médico, bem como o correto redirecionamento quando tudo está válido.
 
-Tabela de Decisão
+**Tabela de Decisão**
 
-Interface: Tela de Avaliação Inicial (http://localhost:5173/quiz)
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Condição / Regra | CT01 (Bloqueio) | CT02 (Sucesso)
--- | -- | --
-R1 - Termo médico marcado | N | S
-R2 - Perguntas respondidas | S | S
-Resultado Esperado | Exibe erro e barra submissão | Avaliação concluída com redirecionamento
+* **Interface:** Tela de Avaliação Inicial (`http://localhost:5173/quiz`)
 
-</body></html><!--EndFragment-->
-</body>
-</html>
-Implementação dos testes (Robot Framework)
-Suite de Teste: visual_avaliacao_inicial.robot
+| Condição / Regra | CT01 (Bloqueio) | CT02 (Sucesso) |
+| :--- | :--- | :--- |
+| **R1 - Termo médico marcado** | N | S |
+| **R2 - Perguntas respondidas** | S | S |
+| **Resultado Esperado** | Exibe erro e barra submissão | Avaliação concluída com redirecionamento |
+
+#### Implementação dos testes (Robot Framework)
+
+**Suite de Teste:** `visual_avaliacao_inicial.robot`
+
+```robot
 *** Settings ***
 Library         SeleniumLibrary
 Suite Setup     Logar no Sistema como Idoso Sem Quiz
@@ -216,42 +233,32 @@ Logar no Sistema como Idoso Sem Quiz
 
 Fechar o Navegador
     Close Browser
+```
 
-Relatório de Execução de Testes
-Comando de execução utilizado: robot visual_avaliacao_inicial.robot
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Item | Valor
--- | --
-Ferramenta | Robot Framework
-Biblioteca | SeleniumLibrary
-Navegador | Google Chrome
-Ambiente | Localhost
-URL | http://localhost:5173/quiz
-Data de execução | 17/06/2026
+---
 
-</body></html><!--EndFragment-->
-</body>
-</html>
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Caso de Teste | Resultado Esperado | Resultado Obtido | Status
--- | -- | -- | --
-CT01 - Termo em branco | Retenção do formulário e exibição de erro | Formulário retido e erro exibido | Aprovado
-CT02 - Avaliação válida | Redirecionamento para o dashboard | Redirecionou com sucesso | Aprovado
+#### Relatório de Execução de Testes
 
-</body></html><!--EndFragment-->
-</body>
-</html>
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Total de Testes | Aprovados | Reprovados
--- | -- | --
-2 | 2 | 0
+* **Comando de execução utilizado:** `robot visual_avaliacao_inicial.robot`
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+| Item | Valor |
+| :--- | :--- |
+| **Ferramenta** | Robot Framework |
+| **Biblioteca** | SeleniumLibrary |
+| **Navegador** | Google Chrome |
+| **Ambiente** | Localhost |
+| **URL** | `http://localhost:5173/quiz` |
+| **Data de execução** | 17/06/2026 |
+
+**Evidências dos Casos de Teste (Interface)**
+
+| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
+| :--- | :--- | :--- | :--- |
+| **CT01 - Termo em branco** | Retenção do formulário e exibição de erro | Formulário retido e erro exibido | **Aprovado** |
+| **CT02 - Avaliação válida** | Redirecionamento para o dashboard | Redirecionou com sucesso | **Aprovado** |
+
+**Resumo dos Resultados (Interface)**
+
+| Total de Testes | Aprovados | Reprovados |
+| :--- | :--- | :--- |
+| 2 | 2 | 0 |
