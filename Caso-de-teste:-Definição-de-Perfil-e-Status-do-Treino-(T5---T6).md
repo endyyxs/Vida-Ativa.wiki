@@ -4,7 +4,7 @@
 **Foco:** RN-A02 e RN05 – Validação de Obrigatoriedade: Partições de dados estritas para classificação de Rotinas e Histórico de Treinos.
 
 ---
-
+Testes de Interface de Usuários: https://github.com/endyyxs/Vida-Ativa/tree/main/frontend/tests
 ## 1. Modelagem de Teste de API - Partição de Equivalência (PE)
 
 Endpoints: `POST /API/rotinas` e `POST /API/usuarios/:id/historico`
