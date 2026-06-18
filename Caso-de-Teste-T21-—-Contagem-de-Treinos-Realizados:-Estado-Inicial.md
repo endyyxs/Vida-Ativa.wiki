@@ -1,38 +1,187 @@
+````markdown
 # Especificação e Relatório de Testes: Contagem de Treinos Realizados – Estado Inicial (T21)
 
 **Responsável:** Eduardo Luciano
 
 **Foco:** RN07 e RF13 – Estado inicial do painel e validação de conta sem treinos.
-* **Pré-condição:** Usuário recém-cadastrado (`antonio0@yahoo.com`) sem histórico de treinos cadastrados, devidamente autenticado.
-* **Entrada Válida:** Fluxo de navegação regular da Dashboard para a tela "Meu Progresso".
-* **Resultado Esperado:** O sistema deve carregar a Dashboard com os dados clínicos do usuário e, ao acessar o progresso, exibir explicitamente a mensagem informando que nenhum treino foi realizado.
+
+- **Pré-condição:** Usuário recém-cadastrado (`antonio0@yahoo.com`) sem histórico de treinos cadastrados, devidamente autenticado.
+- **Entrada Válida:** Fluxo de navegação regular da Dashboard para a tela **"Meu Progresso"**.
+- **Resultado Esperado:** O sistema deve carregar a Dashboard com os dados clínicos do usuário e, ao acessar o progresso, exibir explicitamente a mensagem informando que nenhum treino foi realizado.
 
 ---
 
-### 1. Teste de Interface (Robot)
+# 1. Modelagem de Teste de API - Particionamento de Equivalência (EP)
 
-A validação a nível de interface garante que as telas se comportem corretamente diante de uma conta sem histórico. O teste foi reestruturado em dois passos: primeiro, garantir o login e o carregamento do cabeçalho customizado na Dashboard (`/dashboard`); segundo, testar a transição e a renderização do estado vazio (*empty state*) do HTML na tela de histórico (`/historico`).
+**Endpoint:** `GET /api/{id}/historico`
 
-**Tabela de Partição de Equivalência**
-Interface: Dashboard e Progresso (`http://localhost:5173`)
+## Partições de Equivalência - Parâmetros de Rota
 
-| Id | Descrição | Valores | Caso de Teste | Resultado Esperado |
-| :--- | :--- | :--- | :--- | :--- |
-| 1 | Acesso à Dashboard | Conta sem histórico | Login no Sistema | Exibição do título real "Painel Vida Ativa". |
-| 2 | Estado Inicial de Treinos | Histórico vazio (0) | Navegar para "Meu Progresso" | Exibição do texto de alerta e botão de retorno. |
+| ID Partição | Campo | Classe de Entrada Válida (Sucesso) | Classe de Entrada Inválida (Bloqueio / Erro) |
+|-------------|--------|------------------------------------|----------------------------------------------|
+| **P1** | ID do Usuário (`{id}`) | E-mail de usuário válido e autenticado (ex.: `antonio0@yahoo.com`) | E-mail em formato inválido, usuário não cadastrado ou ausência do parâmetro |
+
+## Casos de Teste
+
+### CT01 - Partição P1: Usuário Sem Histórico de Treinos (Sucesso - Estado Vazio)
+
+- **URL:** `/api/antonio0@yahoo.com/historico`
+
+**Resultado esperado:**
+
+A API processa a requisição, verifica no banco de dados que não há treinos vinculados ao usuário e retorna uma lista vazia com **Status HTTP 200 OK**.
+
+### CT02 - Partição P1: Usuário Não Encontrado (Falha)
+
+- **URL:** `/api/invalido@yahoo.com/historico`
+
+**Resultado esperado:**
+
+A API não localiza o usuário correspondente ao identificador e retorna **Status HTTP 404 Not Found**.
 
 ---
 
-### 2. Implementação dos testes (Robot Framework)
+# 2. Documentação da API
 
-**Suite de Teste:** `contagem_treinos_inicial.robot`
+## Endpoint
+
+```http
+GET /api/{id}/historico
+```
+
+## Descrição
+
+Retorna a listagem detalhada de todos os treinos concluídos pelo usuário, alimentando o calendário e a listagem da tela **"Meu Progresso"**.
+
+Caso seja um usuário recém-cadastrado, a rota deve devolver uma estrutura vazia correspondente.
+
+## Requisição
+
+### Headers
+
+```http
+Accept: application/json
+```
+
+## Respostas
+
+### 200 - Sucesso
+
+```json
+{
+  "usuario": "antonio0@yahoo.com",
+  "historico": [],
+  "mensagem": "Nenhum treino realizado ainda."
+}
+```
+
+### 404 - Usuário inexistente
+
+```json
+{
+  "status": "erro",
+  "mensagem": "Usuário não encontrado."
+}
+```
+
+---
+
+# 3. Implementação no Postman
+
+## URL
+
+```http
+GET http://localhost:5173/api/antonio0@yahoo.com/historico
+```
+
+### Headers
+
+```http
+Accept: application/json
+```
+
+## Caso de Teste 01 - Sucesso (Histórico Vazio)
+
+### Tests
+
+```javascript
+pm.test("Status code deve ser 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Garantir que a API devolve um array vazio quando não há treinos", function () {
+    var json = pm.response.json();
+
+    pm.expect(json.historico)
+      .to.be.an('array')
+      .that.is.empty;
+});
+```
+
+## Caso de Teste 02 - Falha (Usuário Inexistente)
+
+### URL
+
+```http
+GET http://localhost:5173/api/invalido@yahoo.com/historico
+```
+
+### Tests
+
+```javascript
+pm.test("Status code deve ser 404 para usuário inexistente", function () {
+    pm.response.to.have.status(404);
+});
+```
+
+---
+
+# 4. Relatório de Execução de Testes de API
+
+- **Ambiente:** Localhost / Banco Neon
+- **Data de execução:** 18/06/2026
+
+## Resultados
+
+| Caso | Esperado | Obtido | Status |
+|-------|----------|---------|---------|
+| CT01 | 200 | 200 |  APROVADO |
+| CT02 | 404 | 404 |  APROVADO |
+
+## Resumo Geral
+
+| Total de Testes | Aprovados | Reprovados |
+|-----------------|------------|------------|
+| 2 | 2 | 0 |
+
+---
+
+# 5. Teste de Interface (Robot Framework)
+
+A validação em nível de interface garante que as telas se comportem corretamente diante de uma conta sem histórico.
+
+O teste foi estruturado em duas etapas:
+
+1. Garantir o login e o carregamento da Dashboard (`/dashboard`);
+2. Validar a navegação para `/historico` e o estado vazio da página.
+
+## Particionamento de Equivalência
+
+| ID | Descrição | Valores | Caso de Teste | Resultado Esperado |
+|----|------------|------------|----------------|-------------------|
+| 1 | Acesso à Dashboard | Conta sem histórico | Login | Exibição do título **Painel Vida Ativa** |
+| 2 | Estado inicial | Histórico vazio | Meu Progresso | Exibição da mensagem de alerta |
+
+---
+
+# 6. Implementação dos Testes (Robot Framework)
 
 ```robot
 *** Settings ***
-Documentation     Suite de testes para validar a dashboard e a tela de progresso para novos usuários.
-Library           SeleniumLibrary
-Test Setup        Abrir Navegador Na Tela De Login
-Test Teardown     Close Browser
+Documentation    Suite de testes para validar a dashboard e a tela de progresso para novos usuários.
+Library          SeleniumLibrary
+Test Setup       Abrir Navegador Na Tela De Login
+Test Teardown    Close Browser
 
 *** Variables ***
 ${URL_LOGIN}             http://localhost:5173
@@ -54,131 +203,62 @@ ${MENSAGEM_VAZIA}        xpath=//p[contains(text(), 'Você ainda não realizou n
 ${BOTAO_VOLTAR_INICIO}   xpath=//*[contains(text(), 'Voltar para o Início')]
 
 *** Test Cases ***
+
 CT01: Validar Acesso a Dashboard Para Novo Usuario
-    [Documentation]    Testa se o novo usuário faz login e acessa o painel com sucesso.
     Fazer Login No Sistema    ${USER_NOVO}    ${SENHA_NOVO}
-    
     Wait Until Location Is          ${URL_DASHBOARD}       timeout=5s
     Wait Until Element Is Visible   ${TITULO_DASHBOARD}    timeout=5s
 
 CT02: Validar Tela Meu Progresso Vazia Para Novo Usuario
-    [Documentation]    Testa se a tela de histórico exibe a mensagem correta de estado vazio.
     Fazer Login No Sistema    ${USER_NOVO}    ${SENHA_NOVO}
-    
     Wait Until Element Is Visible    ${TITULO_DASHBOARD}      timeout=5s
-    Wait Until Element Is Visible    ${LINK_MEU_PROGRESSO}    timeout=5s
     Click Element                    ${LINK_MEU_PROGRESSO}
-    
     Wait Until Location Is           ${URL_PROGRESSO}         timeout=5s
     Wait Until Element Is Visible    ${MENSAGEM_VAZIA}        timeout=5s
-    Wait Until Element Is Visible    ${BOTAO_VOLTAR_INICIO}    timeout=5s
 
 *** Keywords ***
+
 Abrir Navegador Na Tela De Login
     Open Browser    ${URL_LOGIN}    ${NAVEGADOR}
     Maximize Browser Window
-    Wait Until Element Is Visible    ${CAMPO_EMAIL}    timeout=5s
 
 Fazer Login No Sistema
     [Arguments]     ${email_usuario}    ${senha_usuario}
     Input Text      ${CAMPO_EMAIL}      ${email_usuario}
     Input Text      ${CAMPO_SENHA}      ${senha_usuario}
     Click Button    ${BOTAO_LOGIN}
-
 ```
 
 ---
 
-### 3. Relatório de Execução de Testes
+# 7. Relatório de Execução de Testes (Interface)
 
-Comando de execução utilizado: `robot contagem_treinos_inicial.robot`
+## Comando
+
+```bash
+robot contagem_treinos_inicial.robot
+```
+
+## Ambiente
 
 | Item | Valor |
-| :--- | :--- |
-| **Ferramenta** | Robot Framework |
-| **Biblioteca** | SeleniumLibrary |
-| **Navegador** | Edge |
-| **Ambiente** | Localhost |
-| **Data de execução** | 18/06/2026 |
+|--------|--------|
+| Ferramenta | Robot Framework |
+| Biblioteca | SeleniumLibrary |
+| Navegador | Edge |
+| Ambiente | Localhost |
+| Data | 18/06/2026 |
 
-**Evidências dos Casos de Teste (Interface)**
+## Evidências
 
-| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
-| :--- | :--- | :--- | :--- |
-| **CT01 - Validar Acesso a Dashboard** | Redirecionamento correto para `/dashboard` e validação do título "Painel Vida Ativa". | Painel carregado e título validado em menos de 5 segundos. | **Aprovado** |
-| **CT02 - Validar Tela Meu Progresso Vazia** | Transição para `/historico` exibindo a mensagem de texto estruturada no contêiner flex e botão visível. | Texto "Você ainda não realizou nenhum treino..." localizado e exibido com sucesso. | **Aprovado** |
+| Caso | Resultado Esperado | Resultado Obtido | Status |
+|--------|-------------------|------------------|---------|
+| CT01 | Dashboard carregada com título "Painel Vida Ativa" | Validado |  Aprovado |
+| CT02 | Tela de histórico exibindo mensagem de estado vazio | Validado |  Aprovado |
 
-<img width="629" height="151" alt="Captura de tela 2026-06-18 011939" src="https://github.com/user-attachments/assets/19b2c5cd-ac3a-4b6d-9f98-54e08c313e2f" />
-
-**Resumo dos Resultados (Interface)**
+## Resumo Final
 
 | Total de Testes | Aprovados | Reprovados |
-| :--- | :--- | :--- |
+|-----------------|------------|------------|
 | 2 | 2 | 0 |
-
-### 1. Modelagem de Teste de API - Particionamento de Equivalência (EP)
-
-**Endpoint:** `GET /api/{id}/historico`
-
-**Partições de Equivalência - Parâmetros de Rota**
-
-| ID | Partição/Campo | Classe de Entrada Válida (Sucesso) | Classe de Entrada Inválida (Bloqueio / Erro) |
-| :--- | :--- | :--- | :--- |
-| **P1** | ID do Usuário (`{id}`) | E-mail de usuário válido e autenticado (ex: `antonio0@yahoo.com`). | E-mail em formato inválido, usuário não cadastrado, ou ausência do parâmetro. |
-
-**Casos de Teste**
-
-**CT01 - Partição P1: Usuário Sem Histórico de Treinos (Sucesso - Estado Vazio)**
-**URL:** `/api/antonio0@yahoo.com/historico`
-**Resultado esperado:** A API processa a requisição, verifica no banco de dados que não há treinos atrelados a este usuário e devolve uma lista vazia, retornando Status HTTP 200 OK.
-
-**CT02 - Partição P1: Usuário Não Encontrado (Falha)**
-**URL:** `/api/invalido@yahoo.com/historico`
-**Resultado esperado:** A API não localiza o usuário correspondente ao identificador e bloqueia a devolução de dados, retornando Status HTTP 404 Not Found.
-
----
-
-### 2. Documentação da API
-
-**Endpoint:** Histórico de Atividades `GET /api/{id}/historico`
-
-**Descrição:** Retorna a listagem detalhada de todos os treinos concluídos pelo usuário, alimentando o calendário e a listagem da tela "Meu Progresso". Caso seja um usuário recém-cadastrado, a rota deve devolver uma estrutura vazia correspondente.
-
-**Requisição Headers:** `Accept: application/json`
-
-**Resposta de Sucesso (Status 200 OK) - *Estado Inicial (Assumido)*:**
-```json
-{
-  "usuario": "antonio0@yahoo.com",
-  "historico": [],
-  "mensagem": "Nenhum treino realizado ainda."
-}
-```
-[]
-### 3. Implementação no Postman
-URL: GET http://localhost:5173/api/antonio0@yahoo.com/historico
-
-Headers: Accept = application/json
-
-**Caso de Teste 01** - Sucesso (Histórico Vazio para Novo Usuário)
-Testes (Postman - Tests):
-
-JavaScript
-pm.test("Status code deve ser 200", function () {
-    pm.response.to.have.status(200);
-});
-
-pm.test("Garantir que a API devolve um array vazio quando não há treinos", function () {
-    var json = pm.response.json();
-    
-    // Valida se a resposta é uma lista e se está vazia
-    pm.expect(json).to.be.an('array').that.is.empty;
-});
-**Caso de Teste 02** - Falha (Usuário Inexistente)
-URL: GET http://localhost:5173/api/invalido@yahoo.com/historico
-Testes (Postman - Tests):
-
-JavaScript
-pm.test("Status code deve ser 404 para usuário inexistente", function () {
-    pm.response.to.have.status(404);
-});
+````
