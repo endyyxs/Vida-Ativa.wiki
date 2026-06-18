@@ -14,56 +14,45 @@ A regra de negócio exige que atributos fundamentais de classificação do siste
 
 | ID Borda | Tipo de Partição | Valor Avaliado | Resultado Esperado |
 | :---: | :--- | :---: | :--- |
-| **PE-01** | Partição Válida (Perfil) | `"ATIVO_LEVE"` | Válido (Sucesso na persistência - *Ref. T5*) |
-| **PE-02** | Partição Inválida (Perfil) | `""` (Vazio) | Inválido (Erro de obrigatoriedade - *Ref. T5*) |
-| **PE-03** | Partição Válida (Status) | `"CONCLUIDO"` | Válido (Sucesso na persistência - *Ref. T6*) |
-| **PE-04** | Partição Inválida (Status) | `""` (Vazio) | Inválido (Erro de obrigatoriedade - *Ref. T6*) |
-
-### Casos de Teste API
-
-#### CT01 - Validação de Perfil de Rotina Existente (Sucesso - T5)
-```json
-{
-  "nome": "Treino de Adaptação",
-  "duracao_total": 20,
-  "perfil_alvo": "ATIVO_LEVE",
-  "exerciciosIds": ["d05c7856-edeb-4c0a-be7c-e6eb96c28ce8"]
-}
-```
-Resultado esperado: Rotina cadastrada com sucesso no banco Neon.
-
-#### CT02 - Violação por Ausência de Perfil (Falha - T5)
-```json
-{
-  "nome": "Treino Indefinido",
-  "duracao_total": 20,
-  "perfil_alvo": "",
-  "exerciciosIds": ["d05c7856-edeb-4c0a-be7c-e6eb96c28ce8"]
-}
-```
-Resultado esperado: O sistema bloqueia o salvamento e exige a definição do público-alvo.
-
-#### CT03 - Registro de Status Válido no Histórico (Sucesso - T6)
-```json
-{
-  "rotina_id": "6060f9de-6859-4a3d-b132-9b4eb18eebf6",
-  "esforco": "FACIL",
-  "status_conclusao": "CONCLUIDO"
-}
-```
-Resultado esperado: Histórico de treino registrado com sucesso no banco Neon.
-
-#### CT04 - Violação por Ausência de Status no Histórico (Falha - T6)
-```json
-{
-  "rotina_id": "6060f9de-6859-4a3d-b132-9b4eb18eebf6",
-  "esforco": "FACIL",
-  "status_conclusao": ""
-}
-```
-Resultado esperado: O sistema bloqueia a gravação e exige a declaração do status final.
+| **PE-01** | Partição Válida (Perfil) | `"ATIVO_LEVE"` | Sucesso (201) |
+| **PE-02** | Partição Inválida (Perfil) | `""` (Vazio) | Erro (400) |
+| **PE-03** | Partição Válida (Status) | `"CONCLUIDO"` | Sucesso (201) |
+| **PE-04** | Partição Inválida (Status) | `""` (Vazio) | Erro (400) |
 
 ---
+
+## 2. Teste de Interface (Robot Framework)
+
+A automação utiliza o `Robot Framework` com a `SeleniumLibrary` para validar que a interface (`React`) aplica as travas de negócio, impedindo a submissão de payloads nulos ou inválidos.
+
+### Implementação (particoes_equivalencia.robot)
+
+```robot
+*** Settings ***
+Library         SeleniumLibrary
+Library         String
+
+Suite Setup     Dado que o administrador realiza o login e acessa a tela de cadastro de rotinas
+Suite Teardown  Fechar o Navegador
+
+*** Test Cases ***
+CT01 - Deve realizar o cadastro da rotina com o perfil alvo validado
+    [Setup]    Acessar a pagina de cadastro de rotinas
+    Dado que o administrador informa o nome da rotina            Treino com Perfil
+    E informa a duracao total da rotina                          20
+    E seleciona o perfil alvo                                    ATIVO_LEVE
+    E seleciona o primeiro exercicio da lista
+    Quando solicitar o salvamento
+    Entao o sistema deve redirecionar para a listagem de rotinas
+
+CT02 - Deve reter o envio do formulario se o perfil alvo estiver vazio
+    [Setup]    Acessar a pagina de cadastro de rotinas
+    Dado que o administrador informa o nome da rotina            Treino Sem Perfil
+    E informa a duracao total da rotina                          20
+    E seleciona o perfil alvo                                    ${EMPTY}
+    E seleciona o primeiro exercicio da lista
+    Quando solicitar o salvamento
+    Entao a interface deve reter o envio impedindo o redirecionamento
 
 ## 2. Documentação da API
 
