@@ -101,7 +101,9 @@ Entao a interface deve mostrar o alerta de erro "${mensagem}"
     Wait Until Element Is Visible    xpath=//*[contains(text(), '${mensagem}')]    timeout=10s
     Location Should Be        ${URL_ROTINA}
 
-# 3. Implementação no Postman
+
+```
+## 3. Implementação no Postman
 
 ## Headers
 
