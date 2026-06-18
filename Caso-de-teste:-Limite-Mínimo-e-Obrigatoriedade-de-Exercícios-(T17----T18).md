@@ -82,3 +82,15 @@ Entao o sistema deve redirecionar para a listagem
 Entao a interface deve mostrar o alerta de erro "${mensagem}"
     Wait Until Element Is Visible    xpath=//*[contains(text(), '${mensagem}')]    timeout=5s
     Location Should Be        ${URL_ROTINA}
+
+3. Implementação no PostmanHeaders: Content-Type = application/jsonCaso de Teste T17 (Sucesso - Lista com 1 item)URL: POST http://localhost:3000/API/rotinasBody (Request):JSON{
+  "nome": "Treino Minimo",
+  "duracao_total": 15,
+  "exerciciosIds": ["d05c7856-edeb-4c0a-be7c-e6eb96c28ce8"]
+}
+Caso de Teste T18 (Falha - Lista Vazia)URL: POST http://localhost:3000/API/rotinasBody (Request):JSON{
+  "nome": "Treino Vazio",
+  "duracao_total": 15,
+  "exerciciosIds": []
+}
+4. Relatório de Execução (Evidências)Data de execução: 18/06/2026Resultados por Caso de Teste (Interface)Caso de TesteResultado EsperadoResultado ObtidoStatusCT05 (Mínimo 1 Ex.)Sucesso no cadastroRotina criadaPASSCT06 (0 Ex.)Mensagem de erroAlerta exibidoPASSEvidência de ExecuçãoBash2 tests, 2 passed, 0 failed
