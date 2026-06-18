@@ -382,3 +382,6 @@ Comando de execução utilizado: robot cadastro_exercicio.robot
 | Total de Testes | Aprovados | Reprovados |
 | :---: | :---: | :---: |
 | 3 | 3 | 0 |
+
+#### Conclusão
+A suíte de testes do Cadastro de Exercícios (T3) atingiu 100% de aprovação, validando com sucesso a regra RN-A01 tanto na API quanto na Interface. O backend barrou corretamente as requisições inválidas (Status 400), garantindo a integridade do banco Neon, enquanto a interface em React reteve com eficácia os formulários incompletos. O sistema encontra-se estável, seguro e homologado para esta funcionalidade.
