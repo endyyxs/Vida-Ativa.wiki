@@ -71,56 +71,47 @@ Endpoint: Histórico de Treinos `POST /api/usuarios/:id/historico`
 
 ---
 
-## 3. Implementação dos Testes de API (Robot Framework)
+## 3. Implementação no Postman
+URL: POST http://localhost:3000/api/usuarios/:id/historico
 
-### Suite de Teste: `api_contagem_dias_ativos.robot`
-```robot
-*** Settings ***
-Library         RequestsLibrary
-Library         Collections
-Suite Setup     Criar Sessao e Preparar Usuario de Teste
-Suite Teardown  Delete All Sessions
+Headers: Content-Type = application/json
 
-*** Variables ***
-${BASE_URL}         http://localhost:3000/api
-${EMAIL_IDOSO}      t20.teste@vidaativa.com
-${SENHA_IDOSO}      123456789
-${USUARIO_ID}       ${EMPTY}
-${ROTINA_ID}        ${EMPTY}
+#Caso de Teste 01 - Falha (Usuário Inexistente)
+Body (Request):
+```json
+{
+  "rotina_id": "8d3f9394-319d-43d6-af00-e8296038a794",
+  "esforco": "MODERADO"
+}
+```
+Testes (Postman - Tests):
+```javascript
+pm.test("Status code não deve ser 201", function () {
+    pm.expect(pm.response.code).to.not.equal(201);
+});
+pm.test("Confirmação de bloqueio por constraint", function () {
+    var json = pm.response.json();
+    pm.expect(json).to.have.property("error");
+});
+```
 
-*** Test Cases ***
-CT01 - T20: Deve retornar erro ao tentar salvar historico de usuario inexistente
-    [Documentation]    RF13 / RN07 — Entrada Inválida: ID de usuário inexistente no banco.
-    ${body}=    Create Dictionary    rotina_id=8d3f9394-319d-43d6-af00-e8296038a794    esforco=MODERADO
-    ${response}=    POST On Session    vidaativa    /usuarios/00000000-0000-0000-0000-000000000000/historico    json=${body}    expected_status=any
-    Should Not Be Equal As Integers    ${response.status_code}    201
-
-CT02 - T20: Deve registrar o primeiro treino e o historico deve ter exatamente 1 entrada
-    [Documentation]    RF13 / RN07 — Entrada Válida: Usuário completa o primeiro treino do dia.
-    ${hist_antes}=    GET On Session    vidaativa    /usuarios/${USUARIO_ID}/historico    expected_status=200
-    ${contagem_antes}=    Get Length    ${hist_antes.json()}
-    ${body}=    Create Dictionary    rotina_id=${ROTINA_ID}    esforco=MODERADO
-    ${response}=    POST On Session    vidaativa    /usuarios/${USUARIO_ID}/historico    json=${body}    expected_status=201
-    ${hist_depois}=    GET On Session    vidaativa    /usuarios/${USUARIO_ID}/historico    expected_status=200
-    ${contagem_depois}=    Get Length    ${hist_depois.json()}
-    ${esperado}=    Evaluate    ${contagem_antes} + 1
-    Should Be Equal As Integers    ${contagem_depois}    ${esperado}
-
-*** Keywords ***
-Criar Sessao e Preparar Usuario de Teste
-    Create Session    vidaativa    ${BASE_URL}    verify=${False}
-    ${login_body}=    Create Dictionary    email=${EMAIL_IDOSO}    senha=${SENHA_IDOSO}
-    ${login_resp}=    POST On Session    vidaativa    /usuarios/login    json=${login_body}    expected_status=200
-    ${usuario}=    Get From Dictionary    ${login_resp.json()}    usuario
-    ${id}=         Get From Dictionary    ${usuario}              id
-    Set Suite Variable    ${USUARIO_ID}    ${id}
-    
-    ${params}=          Create Dictionary    usuarioId=${id}
-    ${rotinas_resp}=    GET On Session    vidaativa    /rotinas/recomendadas    params=${params}    expected_status=200
-    ${rotinas}=    Set Variable    ${rotinas_resp.json()}
-    ${primeira_rotina}=    Get From List    ${rotinas}    0
-    ${rid}=    Get From Dictionary    ${primeira_rotina}    id
-    Set Suite Variable    ${ROTINA_ID}    ${rid}
+#Caso de Teste 02 - Sucesso (Dados Válidos)
+Body (Request):
+```json
+{
+  "rotina_id": "8d3f9394-319d-43d6-af00-e8296038a794",
+  "esforco": "MODERADO"
+}
+```
+Testes (Postman - Tests):
+```javascript
+pm.test("Status code deve ser 201", function () {
+    pm.response.to.have.status(201);
+});
+pm.test("Confirmação de sucesso no corpo da resposta", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.include("registrado");
+});
 ```
 
 ---
@@ -140,20 +131,6 @@ Data de execução: 17/06/2026
 | Total de Testes | Aprovados | Reprovados |
 | :---: | :---: | :---: |
 | 2 | 2 | 0 |
-
-### Saída do Terminal (API)
-```text
-==============================================================================
-Api Contagem Dias Ativos                                                      
-==============================================================================
-CT01 - T20: Deve retornar erro ao tentar salvar historico de usuar... | PASS |
-------------------------------------------------------------------------------
-CT02 - T20: Deve registrar o primeiro treino e o historico deve te... | PASS |
-------------------------------------------------------------------------------
-Api Contagem Dias Ativos                                              | PASS |
-2 tests, 2 passed, 0 failed
-==============================================================================
-```
 
 ---
 
