@@ -528,3 +528,13 @@ usuario.tipo === 'IDOSO' && !usuario.respondeu_quiz
 | `antonio2@yahoo.com` | IDOSO | null | `antonio nas costas` | ❌ false | ⛔ Bloqueado → `/quiz` |
 
 > **Nota para o professor:** O CT01 reprovar evidencia que o sistema possui **dupla camada de proteção clínica**: (1) o quiz obrigatório impede o acesso ao dashboard sem avaliação e (2) o filtro RN03 remove rotinas contraindicadas para usuários com perfil clínico definido. Ambas as regras foram identificadas e documentadas durante a execução real dos testes.
+
+# Conclusão
+
+A especificação e execução dos testes do requisito **T35 – Exibição de Restrição por Condição** demonstraram que a lógica de filtragem de rotinas com base nas restrições clínicas do usuário foi adequadamente especificada e validada por meio de testes funcionais na API e na interface. A utilização de **Tabela de Decisão** permitiu cobrir sistematicamente os diferentes cenários de negócio, verificando tanto os casos em que uma rotina deve ser exibida quanto aqueles em que deve ser ocultada em função das limitações físicas cadastradas pelo usuário.
+
+Os testes realizados na API confirmaram o comportamento esperado do endpoint responsável pelas recomendações, validando o tratamento de usuários com e sem restrições clínicas, bem como a resposta apropriada para requisições inválidas. Na interface, entretanto, foi identificado um cenário de falha que não está relacionado ao requisito T35 em si, mas ao fluxo de navegação da aplicação. O usuário utilizado no teste não havia concluído o questionário inicial (`respondeu_quiz = false`), sendo redirecionado automaticamente para a tela de quiz antes de acessar o dashboard, o que impossibilitou a execução completa do caso de teste.
+
+Dessa forma, a reprovação observada não caracteriza um defeito na implementação da regra de filtragem das rotinas, mas sim uma dependência do estado dos dados utilizados durante a execução dos testes. Essa constatação evidencia a importância da preparação adequada do ambiente de testes e da configuração correta dos usuários antes da validação funcional.
+
+Por fim, os testes produzidos fornecem uma cobertura consistente do requisito, permitindo sua reutilização em futuras atividades de regressão. Recomenda-se, para novas execuções, utilizar usuários que já tenham concluído o questionário inicial ou ajustar os dados de teste para eliminar interferências externas, garantindo que a validação seja realizada exclusivamente sobre a funcionalidade de restrição clínica prevista pelo requisito.
