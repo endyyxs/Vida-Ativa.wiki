@@ -371,9 +371,9 @@ robot duracao_rotina.robot
 
 | Arquivo     | Descrição                               | Link              |
 | ----------- | --------------------------------------- | ----------------- |
-| report.html | Resumo executivo da execução dos testes | Abrir report.html |
-| log.html    | Log detalhado da execução dos testes    | Abrir log.html    |
-| output.xml  | Resultado bruto da execução dos testes  | Abrir output.xml  |
+| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/endyyxs/Vida-Ativa/blob/main/frontend/tests/T3_Duracaotreino/report.html) |
+| log.html    | Log detalhado da execução dos testes    | [Abrir log.html](https://github.com/endyyxs/Vida-Ativa/blob/main/frontend/tests/T3_Duracaotreino/log.html)    |
+| output.xml  | Resultado bruto da execução dos testes  | [Abrir output.xml](https://github.com/endyyxs/Vida-Ativa/blob/main/frontend/tests/T3_Duracaotreino/output.xml)  |
 
 ### Comando de execução utilizado
 
