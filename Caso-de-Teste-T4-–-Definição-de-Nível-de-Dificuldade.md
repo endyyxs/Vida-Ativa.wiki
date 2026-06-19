@@ -428,3 +428,13 @@ Report:  report.html
 | **Impacto** | Todo exercício cadastrado via `POST` sempre salva dificuldade como `'FACIL'`, independentemente do valor enviado. |
 | **Método afetado** | Apenas `cadastrar()` — o método `atualizar()` usa `dificuldade` corretamente. |
 | **Severidade** | Média — funcionalidade salva o exercício, mas ignora o nível de dificuldade correto. |
+
+# Conclusão
+
+A especificação, implementação e execução dos testes do requisito **T4 – Definição do Nível de Dificuldade no Cadastro de Exercícios** permitiram validar tanto os aspectos funcionais da API quanto o comportamento da interface do sistema. Foram aplicadas técnicas de **Particionamento de Equivalência (EP)** e **Tabela de Decisão**, garantindo uma cobertura sistemática dos cenários válidos e inválidos relacionados ao cadastro de exercícios.
+
+Durante a análise do código-fonte foi identificado um defeito de implementação no método `cadastrar` do controlador de exercícios, causado por um erro de digitação na variável responsável pelo recebimento do campo `dificuldade`. Esse defeito faz com que todas as requisições de cadastro persistam o valor padrão **FACIL**, independentemente do valor informado pelo cliente. Apesar disso, os testes demonstraram que o problema está restrito à implementação do endpoint `POST`, não afetando a modelagem dos testes nem as validações previstas para a funcionalidade.
+
+Os testes executados na API e na interface obtiveram os resultados esperados para todos os cenários planejados, evidenciando o correto funcionamento das validações de obrigatoriedade dos campos, da restrição de seleção do nível de dificuldade na interface e do comportamento esperado diante de entradas inválidas. Além disso, a documentação produzida, juntamente com os exemplos de requisições e a automação utilizando **Robot Framework**, torna o processo de validação reproduzível e facilita futuras atividades de manutenção e regressão.
+
+Por fim, o defeito identificado deve ser corrigido substituindo a variável `diculdade` por `dificuldade` no método de cadastro do controlador. Após essa correção, recomenda-se a reexecução dos testes automatizados para confirmar que os níveis **FACIL**, **MODERADO** e **DIFICIL** passam a ser persistidos corretamente, garantindo conformidade com a regra de negócio estabelecida.
