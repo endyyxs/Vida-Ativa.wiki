@@ -328,9 +328,9 @@ A partição inválida foi validada por teste de API no Postman, pois a interfac
 
 |Arquivo|	Descrição|	Link|
 |-------|----------|-------|
-|report.html|	Resumo executivo da execução dos testes|	Abrir report.html|
-|log.html|	Log detalhado da execução dos testes|	Abrir log.html|
-|output.xml|	Resultado bruto da execução dos testes|	Abrir output.xml|
+|report.html|	Resumo executivo da execução dos testes|	[Abrir report.html](https://github.com/endyyxs/Vida-Ativa/blob/main/frontend/tests/T1_feedbacktreino/report.html)|
+|log.html|	Log detalhado da execução dos testes|	[Abrir log.html](https://github.com/endyyxs/Vida-Ativa/blob/main/frontend/tests/T1_feedbacktreino/log.html)|
+|output.xml|	Resultado bruto da execução dos testes|	[Abrir output.xml](https://github.com/endyyxs/Vida-Ativa/blob/main/frontend/tests/T1_feedbacktreino/output.xml)|
 
 ### Comando de execução utilizado
 `robot feedbacktreino.robot`
