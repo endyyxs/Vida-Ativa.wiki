@@ -338,3 +338,7 @@ A partição inválida foi validada por teste de API no Postman, pois a interfac
 |Total de testes|	Aprovados|	Reprovados|
 |---------------|------------|------------|
 |1	|1|	0|
+
+
+### Conclusão
+A suíte de testes do Feedback do Usuário (T1) validou o comportamento da regra RN06 por meio de testes de API e Interface. A API respondeu adequadamente às entradas válidas e inválidas, garantindo que apenas valores permitidos sejam processados pelo sistema. Na interface, o uso de uma lista de seleção restringe a inserção de valores indevidos, reforçando a consistência dos dados registrados. A funcionalidade encontra-se estável e homologada para o registro do feedback do treino.
