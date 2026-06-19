@@ -384,3 +384,6 @@ robot duracao_rotina.robot
 | Total de testes | Aprovados | Reprovados |
 | --------------- | --------- | ---------- |
 | 1           | 0         | 1          |
+
+### Conclusão
+A suíte de testes do Limite Inferior de Duração da Rotina (T13/T14) permitiu validar parcialmente as regras RN04 e RN-A02. O sistema aceitou corretamente uma rotina com duração de 10 minutos, comprovando o funcionamento do limite inferior estabelecido pela regra de negócio. Também foi observada a rejeição de valores inferiores ao mínimo permitido, retornando mensagem de erro adequada. Entretanto, nem todos os cenários planejados foram aprovados durante a execução dos testes, impedindo a homologação completa da funcionalidade. 
